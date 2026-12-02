@@ -4,6 +4,10 @@
 
 Created in [T3 Code](https://t3.codes).
 
+## Also in this repository
+
+[oeis-a350520](oeis-a350520/README.md): a Lean-checked proof of the power-of-2 step of Pfoertner's conjecture on self-compositions of polynomials over F_2 (OEIS A350520), with a paper proof of the full conjecture.
+
 ## The result
 
 [Erdős Problem #881](https://www.erdosproblems.com/881) asks: if A is an additive basis of order k (every large enough integer is a sum of k elements of A), and A is minimal in the sense that removing any infinite subset destroys that property, must there be an infinite B ⊆ A such that A ∖ B is a basis of order k + 1?

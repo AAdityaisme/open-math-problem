@@ -1,0 +1,42 @@
+GF(4) n=2: 16 monic polynomials, 10 distinct f(f); collision pairs: 6 with f-g constant, 0 with f'=0 and f-g not constant (outside Theorem 1), 0 with f'!=0 and f-g not constant (counterexamples to Theorem 1 over this field)
+GF(4) n=3: 64 monic polynomials, 64 distinct f(f); collision pairs: 0 with f-g constant, 0 with f'=0 and f-g not constant (outside Theorem 1), 0 with f'!=0 and f-g not constant (counterexamples to Theorem 1 over this field)
+GF(4) n=4: 256 monic polynomials, 225 distinct f(f); collision pairs: 24 with f-g constant, 12 with f'=0 and f-g not constant (outside Theorem 1), 12 with f'!=0 and f-g not constant (counterexamples to Theorem 1 over this field)
+   f=[1,0,1,1,0] g=[1,0,2,1,0]  alpha=[1,0,1,1,0] beta=[1,0,2,1,0] c0=[1,0]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,1,1,0] g=[1,0,3,1,0]  alpha=[1,0,1,1,0] beta=[1,0,3,1,0] c0=[1,0]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,2,1,0] g=[1,0,3,1,0]  alpha=[1,0,2,1,0] beta=[1,0,3,1,0] c0=[1,0]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,2,1,0] g=[1,0,1,1,1]  alpha=[1,0,2,1,1] beta=[1,0,1,1,0] c0=[1,1]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,3,1,0] g=[1,0,1,1,1]  alpha=[1,0,3,1,1] beta=[1,0,1,1,0] c0=[1,1]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,1,1,0] g=[1,0,3,1,2]  alpha=[1,0,1,1,2] beta=[1,0,3,1,0] c0=[1,2]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   of these 12 pairs: Lemma 2.1 pattern holds 12; dual (2.2) is a twisted collision 12; j0 histogram {4: 12}
+   Lemma 2.3 on split fibres: tested 48, connected 48
+   Lemma B: Theta_f = Theta_g in 12; J_f = J_g (3.1) in 12; "consequently" deg D^jH < (N-j)Theta holds in 0
+   term bound used in Lemma 4.1 holds in 0; conclusion of Prop 4.2 (Theta_alpha < Theta_f) holds in 0
+GF(4) n=5: 1024 monic polynomials, 1024 distinct f(f); collision pairs: 0 with f-g constant, 0 with f'=0 and f-g not constant (outside Theorem 1), 0 with f'!=0 and f-g not constant (counterexamples to Theorem 1 over this field)
+GF(4) n=6: 4096 monic polynomials, 4000 distinct f(f); collision pairs: 96 with f-g constant, 0 with f'=0 and f-g not constant (outside Theorem 1), 0 with f'!=0 and f-g not constant (counterexamples to Theorem 1 over this field)
+GF(4) n=8: 65536 monic polynomials, 65140 distinct f(f); collision pairs: 384 with f-g constant, 36 with f'=0 and f-g not constant (outside Theorem 1), 32 with f'!=0 and f-g not constant (counterexamples to Theorem 1 over this field)
+   f=[1,0,0,0,1,0,1,1,0] g=[1,0,0,0,0,0,2,1,0]  alpha=[1,0,3,2,0] beta=[1,0,2,2,0] c0=[1,3,0]  Theta_f=0 Theta_g=0 J_f=[1, 2, 4] J_g=[1, 2]  dual-ok=True  (3.1)=False consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,0,0,0,0,1,1,0] g=[1,0,0,0,1,0,2,1,0]  alpha=[1,0,0,0,0,0,1,1,0] beta=[1,0,0,0,1,0,2,1,0] c0=[1,0]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2, 4]  dual-ok=True  (3.1)=False consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,0,0,1,0,1,1,0] g=[1,0,0,0,0,0,3,1,0]  alpha=[1,0,2,3,0] beta=[1,0,3,3,0] c0=[1,2,0]  Theta_f=0 Theta_g=0 J_f=[1, 2, 4] J_g=[1, 2]  dual-ok=True  (3.1)=False consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,0,0,0,0,2,1,0] g=[1,0,0,0,0,0,3,1,0]  alpha=[1,0,0,0,0,0,2,1,0] beta=[1,0,0,0,0,0,3,1,0] c0=[1,0]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,0,0,0,0,1,1,0] g=[1,0,0,0,1,0,3,1,0]  alpha=[1,0,0,0,0,0,1,1,0] beta=[1,0,0,0,1,0,3,1,0] c0=[1,0]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2, 4]  dual-ok=True  (3.1)=False consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,0,0,1,0,2,1,0] g=[1,0,0,0,1,0,3,1,0]  alpha=[1,0,0,0,1,0,2,1,0] beta=[1,0,0,0,1,0,3,1,0] c0=[1,0]  Theta_f=0 Theta_g=0 J_f=[1, 2, 4] J_g=[1, 2, 4]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   of these 32 pairs: Lemma 2.1 pattern holds 32; dual (2.2) is a twisted collision 32; j0 histogram {4: 8, 8: 24}
+   Lemma 2.3 on split fibres: tested 80, connected 80
+   Lemma B: Theta_f = Theta_g in 32; J_f = J_g (3.1) in 8; "consequently" deg D^jH < (N-j)Theta holds in 0
+   term bound used in Lemma 4.1 holds in 0; conclusion of Prop 4.2 (Theta_alpha < Theta_f) holds in 0
+GF(8) n=2: 64 monic polynomials, 36 distinct f(f); collision pairs: 28 with f-g constant, 0 with f'=0 and f-g not constant (outside Theorem 1), 0 with f'!=0 and f-g not constant (counterexamples to Theorem 1 over this field)
+GF(8) n=3: 512 monic polynomials, 512 distinct f(f); collision pairs: 0 with f-g constant, 0 with f'=0 and f-g not constant (outside Theorem 1), 0 with f'!=0 and f-g not constant (counterexamples to Theorem 1 over this field)
+GF(8) n=4: 4096 monic polynomials, 3914 distinct f(f); collision pairs: 224 with f-g constant, 0 with f'=0 and f-g not constant (outside Theorem 1), 0 with f'!=0 and f-g not constant (counterexamples to Theorem 1 over this field)
+GF(16) n=2: 256 monic polynomials, 136 distinct f(f); collision pairs: 120 with f-g constant, 0 with f'=0 and f-g not constant (outside Theorem 1), 0 with f'!=0 and f-g not constant (counterexamples to Theorem 1 over this field)
+GF(16) n=3: 4096 monic polynomials, 4096 distinct f(f); collision pairs: 0 with f-g constant, 0 with f'=0 and f-g not constant (outside Theorem 1), 0 with f'!=0 and f-g not constant (counterexamples to Theorem 1 over this field)
+GF(16) n=4: 65536 monic polynomials, 63996 distinct f(f); collision pairs: 1920 with f-g constant, 48 with f'=0 and f-g not constant (outside Theorem 1), 48 with f'!=0 and f-g not constant (counterexamples to Theorem 1 over this field)
+   f=[1,0,1,1,0] g=[1,0,6,1,0]  alpha=[1,0,1,1,0] beta=[1,0,6,1,0] c0=[1,0]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,1,1,0] g=[1,0,7,1,0]  alpha=[1,0,1,1,0] beta=[1,0,7,1,0] c0=[1,0]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,6,1,0] g=[1,0,7,1,0]  alpha=[1,0,6,1,0] beta=[1,0,7,1,0] c0=[1,0]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,6,1,0] g=[1,0,1,1,1]  alpha=[1,0,6,1,1] beta=[1,0,1,1,0] c0=[1,1]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,7,1,0] g=[1,0,1,1,1]  alpha=[1,0,7,1,1] beta=[1,0,1,1,0] c0=[1,1]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   f=[1,0,6,1,1] g=[1,0,1,1,2]  alpha=[1,0,6,1,3] beta=[1,0,1,1,0] c0=[1,2]  Theta_f=0 Theta_g=0 J_f=[1, 2] J_g=[1, 2]  dual-ok=True  (3.1)=True consequently=False  Theta_alpha=0  4.2=False
+   of these 48 pairs: Lemma 2.1 pattern holds 48; dual (2.2) is a twisted collision 48; j0 histogram {4: 48}
+   Lemma 2.3 on split fibres: tested 12288, connected 12288
+   Lemma B: Theta_f = Theta_g in 48; J_f = J_g (3.1) in 48; "consequently" deg D^jH < (N-j)Theta holds in 0
+   term bound used in Lemma 4.1 holds in 0; conclusion of Prop 4.2 (Theta_alpha < Theta_f) holds in 0

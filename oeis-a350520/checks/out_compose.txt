@@ -1,0 +1,22 @@
+GF(2): 1 base pairs (A,B) of degree 4 with separable least common composite of degree 2..8
+  deg R = 2 (N = 8): hypothesis true in 0 ordered cases, conclusion false in 0; hypothesis false in 2, conclusion also false in 2
+     (Theta_P, Theta_alpha) seen with true hypothesis: {}
+  deg R = 4 (N = 16): hypothesis true in 8 ordered cases, conclusion false in 0; hypothesis false in 4, conclusion also false in 4
+     (Theta_P, Theta_alpha) seen with true hypothesis: {('2/3', '0'): 8}
+  deg R = 8 (N = 32): hypothesis true in 232 ordered cases, conclusion false in 0; hypothesis false in 8, conclusion also false in 8
+     (Theta_P, Theta_alpha) seen with true hypothesis: {('2/3', '0'): 56, ('2/7', '0'): 16, ('4/7', '0'): 32, ('6/7', '0'): 128}
+GF(2): 6 base pairs (A,B) of degree 8 with separable least common composite of degree 2..16
+  deg R = 2 (N = 16): hypothesis true in 0 ordered cases, conclusion false in 0; hypothesis false in 12, conclusion also false in 12
+     (Theta_P, Theta_alpha) seen with true hypothesis: {}
+  deg R = 4 (N = 32): hypothesis true in 48 ordered cases, conclusion false in 0; hypothesis false in 24, conclusion also false in 24
+     (Theta_P, Theta_alpha) seen with true hypothesis: {('2/3', '0'): 48}
+GF(4): 3 base pairs (A,B) of degree 2 with separable least common composite of degree 2..8
+  deg R = 2 (N = 4): hypothesis true in 0 ordered cases, conclusion false in 0; hypothesis false in 18, conclusion also false in 18
+     (Theta_P, Theta_alpha) seen with true hypothesis: {}
+  deg R = 4 (N = 8): hypothesis true in 288 ordered cases, conclusion false in 0; hypothesis false in 72, conclusion also false in 72
+     (Theta_P, Theta_alpha) seen with true hypothesis: {('2/3', '0'): 288}
+GF(4): 78 base pairs (A,B) of degree 4 with separable least common composite of degree 2..8
+  deg R = 2 (N = 8): hypothesis true in 0 ordered cases, conclusion false in 0; hypothesis false in 468, conclusion also false in 468
+     (Theta_P, Theta_alpha) seen with true hypothesis: {}
+  deg R = 4 (N = 16): hypothesis true in 6336 ordered cases, conclusion false in 0; hypothesis false in 3024, conclusion also false in 3024
+     (Theta_P, Theta_alpha) seen with true hypothesis: {('2/3', '0'): 6336}
