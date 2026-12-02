@@ -1,0 +1,247 @@
+<title>Erdős #881 Attempt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Layout: single reading column; theorem blocks set off like notebook pages; status chips up top. */
+:root{
+  --bg:#f6f7f9; --fg:#1b2230; --muted:#5a6475; --rule:#d9dee6; --panel:#ffffff;
+  --accent:#2f5d8a; --ok:#2e7d4f; --warn:#a15c00; --no:#a33a3a;
+  --serif:"Source Serif 4","STIX Two Text","Cambria Math","DejaVu Serif","Noto Sans Math","DejaVu Sans",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --fg:#e3e7ee; --muted:#9aa4b4; --rule:#2a313c; --panel:#191e27;
+  --accent:#7fb0e0; --ok:#6cc896; --warn:#e3a54a; --no:#e98585; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --fg:#e3e7ee; --muted:#9aa4b4; --rule:#2a313c; --panel:#191e27;
+  --accent:#7fb0e0; --ok:#6cc896; --warn:#e3a54a; --no:#e98585; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--serif);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2rem 4rem}
+main{max-width:44rem;margin:0 auto;display:flex;flex-direction:column;gap:1.3rem}
+h1,h2{font-family:var(--sans);text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:1.85rem} h2{font-size:1.2rem;margin-top:.5rem;padding-top:1rem;border-top:1px solid var(--rule)}
+p,ul{margin:0} ul{padding-left:1.3rem;display:flex;flex-direction:column;gap:.35rem}
+.eyebrow{font:600 .78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:600 .8rem var(--sans);padding:.2rem .6rem;border-radius:999px;border:1px solid currentColor}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .no{color:var(--no)}
+.verdict{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--warn);padding:1rem 1.1rem;border-radius:4px}
+blockquote{margin:0;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--panel);font-style:italic}
+.thm{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.thm b,.lbl{font-family:var(--sans)}
+code{font-family:var(--mono);font-size:.88em}
+table{border-collapse:collapse;width:100%;font:.9rem var(--sans)} .tw{overflow-x:auto}
+th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:600} td.n{font-variant-numeric:tabular-nums}
+.small{font:.85rem var(--sans);color:var(--muted)}
+</style>
+<main>
+  <div class="eyebrow">Open-problem attempt · updated 2 Dec 2026</div>
+  <h1>Erdős Problem #881: deleting infinitely many elements from a minimal basis</h1>
+  <div class="chips"><span class="chip ok">k = 2: settled, the answer is yes (checked in Lean 4, 2 Dec)</span><span class="chip warn">k ≥ 3: not resolved</span><span class="chip ok">All k: yes if a three-term progression recurs</span><span class="chip ok">All k: yes if a small set of differences recurs jointly (Theorem V)</span><span class="chip ok">k = 3: two further regimes settled</span><span class="chip ok">All k: five earlier sufficient conditions</span><span class="chip warn">k = 3: shape of a counterexample pinned down, none found, none excluded</span><span class="chip no">unrefereed</span></div>
+
+  <div class="verdict"><p><b class="lbl">Where this stands.</b> For k = 2 the answer is <b>yes, for every basis of order 2</b> (Theorem 2 below). The proof splits on whether some difference occurs infinitely often in A, and each half takes a few lines. Minimality is not used. For k ≥ 3 the problem is <b>not resolved</b>. The answer is yes whenever some three-term progression a − u, a, a + u recurs in A with a fixed u (Theorem AP), which covers every set of positive upper Banach density, and under the five earlier conditions. A second all-orders criterion (Theorem V) asks only that a finite set of differences recurs jointly and that two elements of A can be walked down in k − 1 such steps. At k = 3 two further regimes are settled (Theorems R3 and U). What is left at k = 3 are bases in which no difference recurs and sums of two elements are, along every infinite subset, eventually uniquely represented (Sidon-type bases), and bases in which infinitely many differences recur but no progression does. I found neither a proof nor a counterexample there. An earlier computer search that looked like evidence against counterexamples failed for a local reason and says nothing about large sets (corrected 2026-11-28). The last section describes the exact shape a counterexample would have at k = 3 and the complete searches of finite analogues; they narrow the question but do not settle it.</p></div>
+
+  <blockquote>Let A ⊂ ℕ be an additive basis of order k which is minimal, in the sense that if B ⊂ A is any infinite set then A \ B is not a basis of order k. Must there exist an infinite B ⊂ A such that A \ B is a basis of order k + 1? [Er98]</blockquote>
+  <p class="small">The formal statement counts sums of <i>exactly</i> k elements and does not require 0 ∈ A. Translating A by its least element s turns exact h-fold sums of A into exact h-fold sums of A − s ∋ 0, shifted by hs, so I take 0 ∈ A without loss and "exactly k" and "at most k" agree. A forum post from May 2026 claims an AI-generated "no for every k ≥ 2", which was flagged as having major gaps. Theorem 2 below proves "yes" at k = 2, so that claim cannot hold there. I have not read that post or any later solution.</p>
+
+
+  <h2>Order 2: the answer is yes (new)</h2>
+  <p class="small">Here 0 ∈ A, A′ = A \ {0}, and 2A ⊇ [N₀, ∞). A number n is <i>blocked</i> by B if every way of writing n as a sum of at most three elements of A′ uses an element of B. Only D = B ∩ [1, n] matters; write j = |D|.</p>
+  <div class="thm">
+    <p><b>Theorem R (a difference that recurs).</b> Suppose some u ≥ 1 has infinitely many t ∈ A′ with t − u ∈ A′. Then some infinite B has 3(A \ B) ⊇ [N₀, ∞).</p>
+    <p><i>Proof.</i> Let G be the set of such t and H = G − u. Take B = {b<sub>1</sub> &lt; b<sub>2</sub> &lt; …} ⊆ H with gaps larger than u and with more than 2j + j(j+1)/2 elements of G below b<sub>j</sub> − N₀. Let n be blocked and take t ∈ G \ D with t ≤ n − N₀. Write n − t = x + y. One of x, y is in D, say x = b<sub>i</sub>. Then</p>
+    <p style="text-align:center">n = (t − u) + (b<sub>i</sub> + u) + y,</p>
+    <p>and b<sub>i</sub> + u is in A but not in B. So t − u ∈ D or y ∈ D, that is, t ∈ D + u or t = n − b<sub>i</sub> − b<sub>l</sub>. That allows at most 2j + j(j+1)/2 values of t, fewer than G has below n − N₀. ∎</p>
+  </div>
+  <div class="thm">
+    <p><b>Theorem G (no difference recurs).</b> Suppose every u ≥ 1 has only finitely many a ∈ A′ with a + u ∈ A′. Then every sufficiently sparse infinite B has 3(A \ B) ⊇ [N₀, ∞).</p>
+    <p><i>Proof.</i> Let n be blocked and m<sub>i</sub> = n − b<sub>i</sub>. Each s ∈ A′ \ D below n − N₀ has an index i with m<sub>i</sub> − s ∈ A, because n − s = x + y and one summand is some b<sub>i</sub>. If two elements s ≠ s′ ≤ Y share an index, then m<sub>i</sub> − s and m<sub>i</sub> − s′ are elements of A less than Y apart, so m<sub>i</sub> is bounded in terms of Y. Take 2j + 1 small elements: two share an index, and for a sparse B only the top index j can have m<sub>j</sub> bounded. So n lies within a bounded distance Z of b<sub>j</sub>. Now take 2j elements just above Z. They are larger than m<sub>j</sub>, so they use indices below j, two of them share one, and that forces some m<sub>i</sub> with i &lt; j to be bounded. But m<sub>i</sub> ≥ b<sub>j</sub> − b<sub>j−1</sub>, which B was chosen to make large. ∎</p>
+  </div>
+  <div class="thm">
+    <p><b>Theorem 2.</b> Every basis A of order 2 has an infinite B ⊆ A with A \ B a basis of order 3. So the answer to #881 is yes for k = 2.</p>
+    <p><i>Proof.</i> Either some difference occurs infinitely often in A (Theorem R) or none does (Theorem G). ∎</p>
+    <p class="small">Both proofs also work for sums of exactly two and exactly three positive elements. Check (<code>thmR.py</code>): with B built as in Theorem R, as densely as the proof allows, six complete sum-free sets up to 60 000 lost no n ≥ N₀. B had 79 to 209 elements. Two of the sets are the Calkin–Finch sets {1, 3, 8, 20, 26, …} and {2, 15, 16, 23, 27, …}, which are not known to be periodic.</p>
+  </div>
+
+  <h2>Every order: a recurring three-term progression (new)</h2>
+  <div class="thm">
+    <p><b>Theorem AP.</b> Let kA ⊇ [N₀, ∞). Suppose some u ≥ 1 has infinitely many a with a − u, a, a + u ∈ A′. Then some infinite B has A \ B a basis of order k + 1.</p>
+    <p><i>Proof.</i> Let t₀ be the least such middle element, and let B consist of later middle elements more than 2u apart. Take a representation n − t₀ = y<sub>1</sub> + … + y<sub>k</sub>. Pair up the summands that lie in B and replace each pair (β, β′) by (β + u, β′ − u). If one β is left over, replace (t₀, β) by (t₀ − u, β + u). The new summands are in A \ B and the sum is still n. ∎</p>
+    <p><b>Corollary.</b> If A has positive upper Banach density, the answer is yes for every k, since some u then has a − u, a, a + u ∈ A for a set of a of positive density (Szemerédi, Furstenberg). This contains Theorem X.</p>
+    <p class="small">The same argument works for any infinite B in which every pair sum b + b′ is also a sum of two elements outside B, given one fixed element t₀ with the same property against every b.</p>
+  </div>
+
+  <h2>Every order: telescoping donors (new)</h2>
+  <div class="thm">
+    <p><b>Theorem V.</b> Let kA ⊇ [N₀, ∞). Let Δ be a finite set of differences such that infinitely many h ∈ A have h + δ ∈ A for every δ ∈ Δ. Call t ∈ A a <i>donor</i> if t can be walked down inside A ∪ {0} in k − 1 steps, each step in Δ. If there are two donors, some infinite B has A \ B a basis of order k + 1.</p>
+    <p><i>Proof.</i> Take B sparse among those h, above both donors. Write the walk from a donor t as t = τ<sub>0</sub> &gt; τ<sub>1</sub> &gt; … &gt; τ<sub>k−1</sub>. In a representation n − t = y<sub>1</sub> + … + y<sub>k</sub> let y<sub>1</sub>, …, y<sub>d</sub> be the summands in B. If d ≤ k − 1, then</p>
+    <p style="text-align:center">n = τ<sub>d</sub> + Σ<sub>i ≤ d</sub> (y<sub>i</sub> + (τ<sub>i−1</sub> − τ<sub>i</sub>)) + Σ<sub>i &gt; d</sub> y<sub>i</sub>,</p>
+    <p>which has at most k + 1 summands, none in B. Otherwise n − t is a sum of k elements of B. That cannot hold for both donors, because sums of k elements of a sparse B differ by more than the distance between the donors. ∎</p>
+    <p class="small">For k = 2 and Δ = {u} this is Theorem R, with a shorter proof. For k = 3 it gives yes when a difference v recurs and A ∪ {0} contains two three-term progressions of difference v (Theorem AP needs infinitely many), and when some parallelogram x, x + δ, x + δ′, x + δ + δ′ recurs. Check (<code>thmV.py</code>): on the binary positional basis of order 3 up to 2²¹ with Δ = {1, 8}, deleting 31 elements loses 332 378 integers at order 3 and none at order 4.</p>
+  </div>
+
+  <h2>Definitions</h2>
+  <p>F(D) is the set of n that are not sums of three elements of A \ D. An element b is <i>free over D</i> if deleting it as well adds no new failures. A <i>witness</i> is a failure created by deleting b; every 3-term representation of it meets D ∪ {b}. r<sub>A</sub>(m) counts the pairs {u, v} ⊆ A with u + v = m.</p>
+
+  <h2>Lemma R: greedy reduction (any k)</h2>
+  <div class="thm"><p>Suppose that at every stage (D finite, built from free elements) arbitrarily large free elements exist. Then the answer for A is yes. Choose b<sub>1</sub> &lt; b<sub>2</sub> &lt; …, each free over the earlier ones. A representation of n uses only summands ≤ n, so F(B) = F(∅).</p></div>
+
+  <h2>Theorem A: free elements exist (k = 2)</h2>
+  <div class="thm">
+    <p><b>Theorem A.</b> If A + A ⊇ [N<sub>0</sub>, ∞), then infinitely many b ∈ A satisfy 3(A \ {b}) = 3A.</p>
+    <p>Suppose every large b has a witness n<sub>b</sub>, and let C<sub>b</sub> = n<sub>b</sub> − b. One sees in turn:</p>
+    <ul>
+      <li>A ∩ [0, C<sub>b</sub>] is symmetric about C<sub>b</sub>/2, apart from b itself.</li>
+      <li>A has a gap of length ≈ b right after C<sub>b</sub>.</li>
+      <li>b has no nontrivial additive quadruple with partners up to C<sub>b</sub>.</li>
+    </ul>
+    <p>A small quadruple f − f′ = g − g′ exists, because a basis is too dense to be Sidon. It forces e = C − f′ to have scale exactly C. Then e + f = (C − g′) + g is a forbidden quadruple. ∎</p>
+  </div>
+
+  <h2>Theorem B: an earlier sufficient condition (superseded by D)</h2>
+  <div class="thm">
+    <p><b>Theorem B.</b> Suppose there is an infinite set H with two properties. (i) Each h ∈ H is p<sub>h</sub> + q<sub>h</sub> with p<sub>h</sub>, q<sub>h</sub> ∈ A \ {0, h}. (ii) r<sub>A</sub>(h + h′) ≥ 2 for all h, h′ ∈ H. Then some infinite B ⊆ H makes A \ B a basis of order 3.</p>
+    <p><b>Choosing B.</b> Each h has at most two parts below it, so a greedy 3-colouring of H gives an infinite class I that contains none of its own parts. Take B ⊂ I with b<sub>j+1</sub> &gt; 2b<sub>j</sub>, so all sums of two elements of B are distinct.</p>
+    <p><b>Checking a large n = u + v.</b></p>
+    <ul>
+      <li>Neither summand in B: n = u + v + 0.</li>
+      <li>One summand b in B: n = p<sub>b</sub> + q<sub>b</sub> + v.</li>
+      <li>Both in B: by (ii) there is a second representation, which would also have to lie in B × B. That contradicts the distinct sums. ∎</li>
+    </ul>
+    <p><b>Corollary B1.</b> If some s ∈ A \ {0} has infinitely many a with a ± s ∈ A, the answer is yes. Take H = {a : a ± s ∈ A}; then h + h′ = (h − s) + (h′ + s). This covers, for example, any basis containing an infinite arithmetic progression with difference in A.</p>
+  </div>
+
+  <h2>Theorem D: "yes" for k = 2 outside complete sum-free bases (new)</h2>
+  <div class="thm">
+    <p><b>Theorem D.</b> If infinitely many elements of A are sums of two positive elements of A, then some infinite B makes A \ B a basis of order 3.</p>
+    <p>A pair b &lt; b′ is <i>good</i> if b + b′ is a sum of at most three elements of A \ {b, b′}. An element b is <i>loop-good</i> if 2b is such a sum avoiding b.</p>
+    <ul>
+      <li><b class="lbl">Lemma 1.</b> At most one large b is not loop-good. If b &lt; b′ both fail, reflection gives y + b′ − b ∈ A and b′ − y ∈ A. Then 2b′ = (b′ − y) + (y + b′ − b) + b.</li>
+      <li><b class="lbl">Lemma 2.</b> No infinite set has all its pairs bad. In a lacunary bad set b₁ &lt; b<sub>j</sub> &lt; b<sub>l</sub> &lt; b<sub>m</sub>, reflection makes y = t + b<sub>l</sub> − b<sub>j</sub> an element of A. Bad pairs force r<sub>A</sub>(b<sub>j</sub> + y) = 1. But b<sub>j</sub> + y = t + b<sub>l</sub>.</li>
+      <li><b class="lbl">Lemma 3 (free sets).</b> Give each element and each pair a finite set of at most c elements. Ramsey on triples then yields an infinite set that meets none of them except trivially.</li>
+    </ul>
+    <p><b>Proof.</b> By Ramsey and Lemma 2, there is an infinite set H of splittable, loop-good elements all of whose pairs are good. Record a split p<sub>b</sub> + q<sub>b</sub> for each element, and a short representation for each pair sum and each double. Lemma 3 gives a free infinite B. For n = u + v:</p>
+    <ul>
+      <li>u, v ∉ B: use u + v + 0.</li>
+      <li>Exactly one of them is b ∈ B: use p<sub>b</sub> + q<sub>b</sub> + v.</li>
+      <li>Both in B: use the recorded representation, which avoids B by freeness. ∎</li>
+    </ul>
+    <p class="small">This replaces Conjecture C and Theorem B. A greedy version of the construction (<code>thmd.py</code>) loses nothing on the base-4, base-9 and random bases up to 20 000.</p>
+  </div>
+
+  <h2>Earlier route to k = 2 (superseded by Theorem 2): complete sum-free bases</h2>
+  <div class="thm">
+    <p>If only finitely many elements are splittable, then P = A \ {0} is a complete sum-free set: n ∈ P exactly when n is not a sum of two smaller elements of P. Example: {0} ∪ odd numbers. Every such A is automatically minimal in Erdős's sense.</p>
+    <ul>
+      <li><b class="lbl">Lemma X1.</b> Every large element is free. A witness would need C ∈ P and C − t ∈ P, so C ∈ P ∩ 2P. That bounds C, and the resulting gap contradicts the basis property.</li>
+      <li><b class="lbl">Theorem X (any k).</b> If A has bounded gaps, any lacunary B works. Let Q be a minimal blocking set with least element q₁. Every element of A in (n − q₁, n − N₀] must lie in Q, but that window is too long to hold only one element of a lacunary B.</li>
+      <li>Theorem X covers every eventually periodic complete sum-free set. 150 lacunary deletions on three such sets lost nothing.</li>
+    </ul>
+    <p class="small">Before Theorem 2, this left k = 2 open exactly for complete sum-free sets with unbounded gaps. Theorem 2 needs none of this section.</p>
+  </div>
+  <div class="thm">
+    <p><b>What a blocked n looks like.</b> Let n ∈ P exactly when n ∉ P + P, for n ≥ M. A set Q ⊆ P <i>blocks</i> n if every representation of n by at most three elements of P meets Q. Write T = P \ Q and S<sub>m</sub> = {t ∈ P : m − t ∈ P}.</p>
+    <ul>
+      <li><b class="lbl">Few representations.</b> For t ∈ T, either n − t ∈ Q, or every pair with sum n − t meets Q. So n − t has at most |Q| representations.</li>
+      <li><b class="lbl">Dead centres.</b> If n − q ∈ P, no t has n − q − t ∈ P, because n − q is not a sum. So T lies in the sets S<sub>n−q</sub> with n − q ∉ P, apart from at most |Q| elements.</li>
+      <li><b class="lbl">Star.</b> If t, t′ are both served by q, then q + t′ − t ∉ P \ Q.</li>
+    </ul>
+    <p><b>Theorem P2 (new).</b> No two-element set {d &lt; b} with d large blocks any n, with no condition on b. In each case at most one centre m is live. Small elements s then lie in S<sub>m</sub>, and m + s can only be written with summands outside S<sub>m</sub>, of which there are at most three. That leaves room for boundedly many s.</p>
+    <p class="small">Clustered triples can block: in P = {3, 4, 5, 11, 12, 13, …} the set {11, 12, 13} blocks 16, 17 and 18.</p>
+  </div>
+  <div class="thm">
+    <p><b>Census of seeds.</b> All 2047 seeds with threshold M ≤ 11 (423 of them sum-free) are eventually periodic by 120 000. The longest period is 179, periodicity starts by 49 at the latest, and no gap exceeds 2M − 1. Larger thresholds are less tame: one M = 13 seed only becomes periodic at 95787.</p>
+    <p><b>Statements I tested and dropped.</b></p>
+    <ul>
+      <li><i>Gaps are at most 2M − 1.</i> True for every seed with M ≤ 12 up to 3000. False for the seed {1, 2, 7, 8, 10, 11, 12}: gaps of 28 and 32 occur before it becomes periodic at 95787 with period 2039.</li>
+      <li><i>Large non-members have many representations.</i> False. For the seed {3} at M = 8, every x ≡ 1 (mod 6) has the single representation 10 + (x − 10).</li>
+      <li><i>If every representation of x passes through q, then x ≤ 2q.</i> False: 66486 = 18593 + 47893 is unique in the period-2039 set.</li>
+      <li><i>SAT evidence for "spaced sets never block".</i> A configuration is fixed by its seed, so those runs covered only the few dozen sets with M ≤ 14. Unrefuted, but thin.</li>
+    </ul>
+    <p class="small">Whether a complete sum-free set can be aperiodic is an old question (Dickson, Guy, Cameron; Calkin and Erdős 1996). It no longer matters for #881.</p>
+  </div>
+
+<h2>Any k: earlier sufficient conditions</h2>
+  <p class="small">Here 0 ∈ A, kA ⊇ [N₀, ∞), r<sub>h</sub>(n) counts h-element multisets from A with sum n, and A(x) = |A ∩ [0, x]|.</p>
+  <div class="thm">
+    <p><b>Theorem M (many disjoint representations).</b> Let τ(n) be the least number of elements of A needed to meet every representation of n by at most k + 1 summands. If |B ∩ [1, n]| &lt; τ(n) for all large n, then A \ B is a basis of order k + 1. So the answer is yes whenever τ(n) → ∞, equivalently whenever the number of pairwise disjoint representations of n tends to infinity.</p>
+    <p><i>Proof.</i> If n is lost, B ∩ [1, n] meets every representation of n. ∎</p>
+    <p class="small">For k = 2 this gives "yes" whenever every large non-member of P has many representations. That hypothesis fails for some periodic sets, which Theorem X covers.</p>
+  </div>
+  <div class="thm">
+    <p><b>Theorem C (one element at a time).</b> For finite D let E(D) be the set of n ≥ N₀ that are not sums of k elements of A \ D. Let B = {b₁ &lt; b₂ &lt; …} and D<sub>i</sub> = {b₁, …, b<sub>i</sub>}. If |E(D<sub>i</sub>) ∩ [N₀, n]| &lt; A(n − N₀) − i whenever b<sub>i</sub> ≤ n &lt; b<sub>i+1</sub>, then A \ B is a basis of order k + 1.</p>
+    <p><i>Proof.</i> If n is lost, then for every t ∈ A \ D<sub>i</sub> below n − N₀ the number n − t has no k-representation avoiding D<sub>i</sub>. So t ↦ n − t embeds A(n − N₀) − i elements into E(D<sub>i</sub>) ∩ [N₀, n]. ∎</p>
+    <p class="small">So it suffices to delete elements one at a time while the integers that lose their k-representation stay fewer than the basis elements. For k = 2 this gives "yes" whenever arbitrarily large elements b have few partners u with b + u poorly represented, which holds in every eventually periodic set without using gaps.</p>
+  </div>
+  <div class="thm">
+    <p><b>Theorem T′ (fractionally free elements).</b> Put σ(b) = sup<sub>n ≥ N₀</sub> r<sub>k</sub>(n − b) / r<sub>k+1</sub>(n). If Σ<sub>b∈B</sub> σ(b) &lt; 1, then A \ B is a basis of order k + 1. So the answer is yes whenever σ(b) → 0 along some sequence of elements.</p>
+    <p><i>Proof.</i> If every (k+1)-representation of n meets Q = B ∩ [0, n], then deleting one copy of q embeds the representations containing q into the k-representations of n − q. So r<sub>k+1</sub>(n) ≤ Σ<sub>q∈Q</sub> r<sub>k</sub>(n − q) &lt; r<sub>k+1</sub>(n). ∎</p>
+    <p><b>Corollary T (thin bases).</b> If max<sub>m ≤ x</sub> r<sub>k</sub>(m) = o(A(x)), the answer is yes, because r<sub>k+1</sub>(n) ≥ A(n − N₀)/(k + 1). This covers random bases and every basis with bounded representation function.</p>
+    <p class="small">Numerically (<code>sigma.py</code>, X = 8000), min σ decays steadily for {0} ∪ odds, periodic complete sum-free sets, random bases and greedy order-3 bases. It stays near 0.1 to 0.17 for positional digit bases, which Theorem D<sub>k</sub> handles instead.</p>
+  </div>
+  <div class="thm">
+    <p><b>Theorem D<sub>k</sub> (multiset shapes).</b> Call a multiset μ of at most k positive elements <i>good</i> if Σμ is a sum of at most |μ| + 1 elements of A outside supp μ. If some infinite H has all its multisets good, then some infinite B ⊆ H works.</p>
+    <p><i>Proof.</i> Store a witness for each μ. A free-set lemma for bounded set mappings (proved by Ramsey on (s+1)-sets) gives an infinite B that avoids every stored witness. In any k-representation of n, replace the B-part μ by its witness. ∎</p>
+    <p>By Ramsey it suffices that, for each multiplicity pattern, no infinite subset of some infinite H₀ has all its instances bad. For k = 2 this is exactly Theorem D. For k ≥ 4, typical thin bases have almost no splittable elements, so the singleton pattern fails. Corollary T covers those bases instead.</p>
+  </div>
+  <h2>Order 3 and above: what is left</h2>
+  <div class="thm">
+    <p><b>Lemma P (order 3).</b> If a set D of j elements blocks n at order 4, then n is a sum of two elements of 2A in at most 2j(A(n) + 1) ways. So the answer is yes at k = 3 whenever |2A ∩ (n − 2A)| / A(n) → ∞.</p>
+    <p><i>Proof.</i> Sums of two elements of A \ D are exactly the elements of 2A that have a pair avoiding D. Each lost element of 2A is some b + a with b ∈ D. If n = w + w′ with w, w′ ∈ 2A, one of them is lost. ∎</p>
+  </div>
+  <div class="thm">
+    <p><b>Theorem R3 (order 3).</b> Suppose some difference u recurs in A, and call t a <i>donor</i> if t − u ∈ A. If only finitely many differences recur among the non-donors, the answer is yes at k = 3.</p>
+    <p><i>Proof idea.</i> Take B among the lower partners. A representation of n − t with one deleted element is cleared by moving u from the donor t to it. With two deleted elements b<sub>p</sub>, b<sub>q</sub> and a third summand a, it is cleared if a is a donor too. So a is a non-donor, and t is tied to one of j(j+1)/2 centres n − b<sub>p</sub> − b<sub>q</sub>. Two small donors tied to the same far centre would give two non-donors at a small distance, which happens only finitely often. Cutting the small donors into more intervals than there are centres gives a contradiction. ∎</p>
+  </div>
+  <div class="thm">
+    <p><b>Theorem U (order 3, new).</b> Call two elements <i>partners</i> if their sum has a second representation as a sum of two elements of A. Suppose A has an infinite set K in which any two elements are partners and no difference of two elements of K recurs in A. Then the answer is yes at k = 3. If no difference recurs in A at all, the second condition is automatic.</p>
+    <p><i>Proof idea.</i> Take donors and deleted elements from K, chosen so that the second representation of each donor-plus-deleted sum avoids the other deleted elements. In a representation of n − t, with t a donor, one deleted summand can then always be rewritten away. So every representation of n − t has two deleted summands b<sub>p</sub>, b<sub>q</sub>, and n − b<sub>p</sub> − b<sub>q</sub> − t ∈ A. Two donors with the same pair (p, q) give two elements of A at a non-recurring distance, which bounds n − b<sub>p</sub> − b<sub>q</sub>. Nested intervals of donors then need more pairs (p, q) than exist. The full proof is in REPORT.md, section 6e″.</p>
+  </div>
+  <div class="thm">
+    <p><b>Lemma RW (rewrites at a needed element).</b> Let a be needed for n: every representation of n by at most four elements contains a. Let s be a partner of a, a + s = c + d. Then n − 2a − s ∈ A. If c is also a partner of a, or if 2a + s is a sum of three elements other than a, then n = 3a + s. If 2a is a sum of two other elements, no such n exists.</p>
+    <p class="small">These obstructions are permanent: adding larger elements never removes them.</p>
+  </div>
+  <p><b>Correction to the earlier search evidence.</b> I had searched by computer for a counterexample at k = 3 built level by level, found second levels and no third level, and read that as evidence against counterexamples. It is not. In the second level found, every new element already has a double rewrite as in Lemma RW (for example 61 + 22 = 70 + 13 with 61 + 13 = 68 + 6, and 61 + 13 = 68 + 6 with 61 + 68 = 129), so none of them can ever be needed, whatever is added later. Sets that small are always full of such rewrites, so the search could not have succeeded either way (<code>adm.py</code>, <code>single.py</code>).</p>
+  <p>What is left at k = 3, by Ramsey's theorem on pairs of elements:</p>
+  <ul>
+    <li><b>No difference recurs.</b> Every infinite subset of A contains an infinite subset whose pair sums are uniquely represented. The model case is a Sidon set that is a basis of order 3; these exist (Pilatte, arXiv:2303.09659).</li>
+    <li><b>Infinitely many differences recur</b>, no progression recurs, no parallelogram recurs, each recurring v has at most one three-term progression of difference v, and for every recurring u the donors of u contain an infinite set whose pairwise differences all recur among the non-donors.</li>
+  </ul>
+  <p class="small">If exactly finitely many differences recur, Theorem R3 already gives yes. A counterexample in which every large element is needed would have to be a structured Sidon-type basis with, for each element a, a centre m such that all other elements below m fall into triples with sum m. A random-looking set cannot do this. I can neither build such a set nor exclude it.</p>
+  <h2>A different approach: the obstruction itself (new, 28 Nov)</h2>
+  <p>Everything above chooses B and tries to show that nothing is blocked. This section asks instead what the simplest "no" at k = 3 would look like. Call a <i>needed for n</i> if n is not a sum of at most four elements of A other than a. If all but finitely many elements are needed for some n (a <i>tower</i>), no infinite B works.</p>
+  <div class="thm">
+    <p><b>Proposition S (shape of a witness).</b> Let a ≥ N₀ be needed for n, and put m = n − a, L = A ∩ [0, m]. Then:</p>
+    <ul>
+      <li>A has no element other than a in (m, n − N₀]. So a sits alone in an interval of length about a, or a gap longer than a − N₀ starts above the largest element of L.</li>
+      <li>Every x ∈ L \ {a} lies in a triple {x, y, z} ⊆ L with x + y + z = m, and a + (m − x) is not a sum of three elements other than a.</li>
+      <li>The set P of sums of two elements other than a is disjoint from n − P, so it has at most (n + 1)/2 elements up to n.</li>
+    </ul>
+    <p><i>Proof.</i> n − x is a sum of three elements for each x ≤ n − N₀, and every such sum must contain a. So n − x ≥ a and n − x − a is a sum of two elements. ∎</p>
+    <p class="small">Whether a + u is a sum of three elements other than a depends only on A below a + u, so this part of the condition is fixed from below and never changes when larger elements are added.</p>
+  </div>
+  <p><b>Witnesses can come arbitrarily late.</b> A tower needs one witness per element and nothing bounds how far above a it sits. So the share of needed elements among the first r may tend to 0, and finite data cannot rule a tower out. I had not taken this into account before.</p>
+  <p><b>A sum identity.</b> If in addition each m − x has exactly one representation as a sum of two elements, with x, y, z distinct and different from a, the triples partition L \ {a}, and the elements below m average exactly m/3. A set with counting function c·x<sup>γ</sup> has average γm/(γ + 1): m/4 for the thinnest bases of order 3 and m/3 only for γ = 1/2. So a thin, regularly growing set has no witnesses of this kind.</p>
+  <p><b>Designs that cannot work.</b> In the Moser–de Bruijn set (sums of distinct powers of 4, a basis of order 3) no element with four or more nonzero digits is needed for any n: write n with four rows of digits and give each row a digit where it differs from a. Sets filled periodically in residue classes fail because the middle of three equally spaced elements is never needed (Lemma RW). Symmetric blocks fail because Lemma RW pins each witness to its first block.</p>
+  <div class="tw"><table>
+    <tr><th>Finite analogue (complete search)</th><th>Result</th></tr>
+    <tr><td>A ⊆ ℤ<sub>p</sub>, sums of three cover ℤ<sub>p</sub>, every nonzero element needed at order 4</td><td>Exist with 3 to 7 nonzero elements (p = 13, …, 73), e.g. {0, 1, 3, 14, 23, 51, 60, 71} mod 73</td></tr>
+    <tr><td>Integers: L covers [0, X] with sums of three, every element needed for some n ≤ X</td><td>9, 22, 22, 13, 3 sets with 3, …, 7 elements; <b>none with 8 or 9</b></td></tr>
+    <tr><td>Largest number of needed elements among r</td><td>r for r ≤ 7; 7 for r = 8; 8 for r = 9</td></tr>
+    <tr><td>Chains with at most T elements still waiting for a witness</td><td>Longest: 1, 5, 9, 10, 12, 13 elements for T = 0, …, 5</td></tr>
+  </table></div>
+  <p class="small">With a bounded number of elements waiting, every chain dies. By the remark on late witnesses this does not exclude a tower; it shows a tower would have unboundedly many elements waiting at once. Programs: <code>cyc.c</code>, <code>intlev.c</code>, <code>nu.c</code>, <code>chain.c</code>.</p>
+  <p><b>Why order 2 differs from order 3.</b> Put every element except a in residues [0, βq) and a at about kβq. Then a is needed for every n with residue at least (k + 1)βq, and sums of k elements still reach every residue when β ≥ 1/(2k − 1). The window 1/(2k − 1) ≤ β &lt; 1/(k + 1) is empty for k = 2 and nonempty for every k ≥ 3 (for k = 3: q = 21, the others in classes 0 to 4, a ≡ 13). So one element can be made costly at order 3 in a way that is impossible at order 2. It cannot be done for all elements: two such regimes that overlap force positive density, and regimes nested by scale force each special element to be more than twice its predecessor (sketch, REPORT.md 6g).</p>
+  <p><b>The cyclic examples are perfect tilings.</b> Among symmetric sets, the only example with six elements (prime moduli 29 to 53) is the sixth roots of unity mod 37: the six unit vectors of the hexagonal lattice, whose three-step ball has exactly 37 points and tiles the plane. With eight elements the prime moduli are 67 and 73, and no prime from 79 to 113 works. These are small-size coincidences, not a family (<code>cycsym.c</code>).</p>
+  <p>Rigid witnesses are easy without covering: lattice points (t, |t|²) on a paraboloid have 4p = p + p + p + p as the only sum of four points. Coded as integers k + Ql + Q²(k² + l²) they keep this, but sums of three cover only 4% to 8% of the range (<code>parab.py</code>). Covering forces carries, and carries produce the rewrites of Lemma RW. Every construction I tried fails there, and every proof attempt fails because Proposition S contains no contradiction: counting alone allows the triples. Over ℤ instead of ℕ I expect a tower to exist (not proved); if so, a proof of "yes" for ℕ has to use the order of ℕ.</p>
+  <p>A counterexample for some k ≥ 3 would need all of the following.</p>
+  <ul>
+    <li>No u with infinitely many progressions a − u, a, a + u (Theorem AP), so upper Banach density 0.</li>
+    <li>No infinite set whose pair sums can all be rewritten outside the set (the remark after Theorem AP).</li>
+    <li>For k = 3, infinitely many n with very few representations as a sum of two elements of 2A (Lemma P).</li>
+    <li>Unbounded gaps, bounded hitting sets, no one-at-a-time deletion with few exceptions, liminf σ &gt; 0, and no infinite set with all multiset shapes good (Theorems X, M, C, T′, D<sub>k</sub>).</li>
+  </ul>
+  <p>Why the k = 2 proof stops at k = 3. After one deleted element is taken out of a representation of n − t, order 2 leaves a single summand, which the two cases control. Order 3 leaves two summands, and a representation can contain two deleted elements whose sum has no other pair. I tried to build a counterexample from a large element or cluster that uses up k − 1 summands and leaves a rigid low-order problem. Each attempt failed in the same way: the integers just below the target need representations, and shifting those gives the target a representation that avoids the element meant to be essential.</p>
+  <p class="small">Related open question: for a basis of order 3, it is not known whether infinitely many single elements can each raise the order to 5 or more when removed (the value S(3) of Grekos's function; Cassaigne and Plagne proved h + 1 ≤ S(h) ≤ 2h). A counterexample to #881 at k = 3 in which every large element is needed at order 4 infinitely often would give S(3) ≥ 5.</p>
+  <p class="small">Repository files: <code>erdos-881/REPORT.md</code> (full proofs) and <code>erdos-881/experiments.py</code> (subcommands free, lemmac, pairs, thmb), <code>erdos-881/thmd.py</code> (Theorem D construction), and <code>erdos-881/sigma.py</code> (σ values for Theorem T′), <code>erdos-881/seeds.py</code> (periodicity census), <code>erdos-881/p2check.py</code> (check of Theorem P2) and <code>erdos-881/satq.py</code> (SAT search for blocked n) and <code>erdos-881/thmR.py</code> (check of Theorem R).</p>
+</main>
