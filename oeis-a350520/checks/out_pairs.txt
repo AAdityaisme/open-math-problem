@@ -1,0 +1,147 @@
+### args 1 7 8  02:39:27
+GF(2) N=7 J=8 maxm=12: OK
+   pairs 2016, with a common composite of degree <= J 2, of those j0>=2: 2 (alpha'=0 in 0, skipped)
+   j0 histogram {8: 2}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 4 ordered cases, conclusion false in 0 of them; hypothesis false in 0, of which conclusion also false in 0
+   Lemma 2.3: split fibres tested 83, connected 83; pairs with no split fibre up to maxm: 1; control fibres 1, with exactly 2 components 1
+   e.g. [1,0,0,0,0,0,0,0] [1,1,1,1,1,1,1,0] alpha=[1,1,1,1,1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=6/7
+   e.g. [1,1,1,1,1,1,1,0] [1,0,0,0,0,0,0,0] alpha=[1,1,1,1,1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=6/7
+   e.g. [1,1,1,0,0,0,0,0] [1,0,0,1,1,0,0,0] alpha=[1,1,0,0,1,1,0,0,0] ThP=1 ThQ=1 ThAlpha=6/7
+   e.g. [1,0,0,1,1,0,0,0] [1,1,1,0,0,0,0,0] alpha=[1,1,0,0,1,1,0,0,0] ThP=1 ThQ=1 ThAlpha=6/7
+### args 1 8 16  02:39:28
+GF(2) N=8 J=16 maxm=12: OK
+   pairs 7140, with a common composite of degree <= J 6, of those j0>=2: 6 (alpha'=0 in 0, skipped)
+   j0 histogram {4: 1, 8: 5}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 0 ordered cases, conclusion false in 0 of them; hypothesis false in 12, of which conclusion also false in 12
+   Lemma 2.3: split fibres tested 130, connected 130; pairs with no split fibre up to maxm: 4; control fibres 65, with exactly 2 components 65
+### args 1 9 6  02:39:30
+GF(2) N=9 J=6 maxm=12: OK
+   pairs 32640, with a common composite of degree <= J 4, of those j0>=2: 4 (alpha'=0 in 0, skipped)
+   j0 histogram {4: 4}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 8 ordered cases, conclusion false in 0 of them; hypothesis false in 0, of which conclusion also false in 0
+   Lemma 2.3: split fibres tested 2, connected 2; pairs with no split fibre up to maxm: 2; control fibres 0, with exactly 2 components 0
+   e.g. [1,0,0,0,0,0,0,0,0,0] [1,0,0,1,0,0,1,0,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,0,0,1,0,0,1,0,0,0] [1,0,0,0,0,0,0,0,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,1,1,1,0,0,0,0,0,0] [1,1,1,0,0,1,1,1,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,1,1,0,0,1,1,1,0,0] [1,1,1,1,0,0,0,0,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+### args 1 10 6  02:39:32
+GF(2) N=10 J=6 maxm=12: OK
+   pairs 122760, with a common composite of degree <= J 0, of those j0>=2: 0 (alpha'=0 in 0, skipped)
+   j0 histogram {}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 0 ordered cases, conclusion false in 0 of them; hypothesis false in 0, of which conclusion also false in 0
+   Lemma 2.3: split fibres tested 0, connected 0; pairs with no split fibre up to maxm: 0; control fibres 0, with exactly 2 components 0
+### args 2 4 8  02:39:37
+GF(4) N=4 J=8 maxm=12: OK
+   pairs 1770, with a common composite of degree <= J 78, of those j0>=2: 78 (alpha'=0 in 0, skipped)
+   j0 histogram {2: 9, 4: 69}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 0 ordered cases, conclusion false in 0 of them; hypothesis false in 156, of which conclusion also false in 156
+   Lemma 2.3: split fibres tested 10562, connected 10562; pairs with no split fibre up to maxm: 0; control fibres 2239, with exactly 2 components 2239
+### args 2 5 6  02:39:39
+GF(4) N=5 J=6 maxm=12: OK
+   pairs 32640, with a common composite of degree <= J 0, of those j0>=2: 0 (alpha'=0 in 0, skipped)
+   j0 histogram {}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 0 ordered cases, conclusion false in 0 of them; hypothesis false in 0, of which conclusion also false in 0
+   Lemma 2.3: split fibres tested 0, connected 0; pairs with no split fibre up to maxm: 0; control fibres 0, with exactly 2 components 0
+### args 3 2 8  02:39:46
+GF(8) N=2 J=8 maxm=12: OK
+   pairs 21, with a common composite of degree <= J 21, of those j0>=2: 21 (alpha'=0 in 0, skipped)
+   j0 histogram {2: 21}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 0 ordered cases, conclusion false in 0 of them; hypothesis false in 42, of which conclusion also false in 42
+   Lemma 2.3: split fibres tested 378, connected 378; pairs with no split fibre up to maxm: 0; control fibres 171, with exactly 2 components 171
+### args 3 3 8  02:39:46
+GF(8) N=3 J=8 maxm=12: OK
+   pairs 2016, with a common composite of degree <= J 28, of those j0>=2: 28 (alpha'=0 in 0, skipped)
+   j0 histogram {4: 28}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 56 ordered cases, conclusion false in 0 of them; hypothesis false in 0, of which conclusion also false in 0
+   Lemma 2.3: split fibres tested 4232, connected 4232; pairs with no split fibre up to maxm: 0; control fibres 280, with exactly 2 components 280
+   e.g. [1,0,0,0] [1,1,1,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,1,1,0] [1,0,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,0,0,0] [1,6,2,0] alpha=[1,7,3,2,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,6,2,0] [1,0,0,0] alpha=[1,7,3,2,0] ThP=1 ThQ=1 ThAlpha=2/3
+### args 4 2 8  02:39:47
+GF(16) N=2 J=8 maxm=12: OK
+   pairs 105, with a common composite of degree <= J 105, of those j0>=2: 105 (alpha'=0 in 0, skipped)
+   j0 histogram {2: 105}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 0 ordered cases, conclusion false in 0 of them; hypothesis false in 210, of which conclusion also false in 210
+   Lemma 2.3: split fibres tested 5796, connected 5796; pairs with no split fibre up to maxm: 0; control fibres 2730, with exactly 2 components 2730
+### args 4 3 6  02:39:47
+GF(16) N=3 J=6 maxm=12: OK
+   pairs 32640, with a common composite of degree <= J 120, of those j0>=2: 120 (alpha'=0 in 0, skipped)
+   j0 histogram {4: 120}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 240 ordered cases, conclusion false in 0 of them; hypothesis false in 0, of which conclusion also false in 0
+   Lemma 2.3: split fibres tested 10824, connected 10824; pairs with no split fibre up to maxm: 0; control fibres 240, with exactly 2 components 240
+   e.g. [1,0,0,0] [1,1,1,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,1,1,0] [1,0,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,0,0,0] [1,5,2,0] alpha=[1,10,8,15,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,5,2,0] [1,0,0,0] alpha=[1,10,8,15,0] ThP=1 ThQ=1 ThAlpha=2/3
+### args 3 4 8  02:39:54
+GF(8) N=4 J=8 maxm=12: OK
+   pairs 126756, with a common composite of degree <= J 1708, of those j0>=2: 1708 (alpha'=0 in 0, skipped)
+   j0 histogram {2: 147, 4: 1561}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 0 ordered cases, conclusion false in 0 of them; hypothesis false in 3416, of which conclusion also false in 3416
+   Lemma 2.3: split fibres tested 155837, connected 155837; pairs with no split fibre up to maxm: 588; control fibres 68348, with exactly 2 components 68348
+### args 1 12 4  02:41:29
+GF(2) N=12 J=4 maxm=12: OK
+   pairs 2031120, with a common composite of degree <= J 10, of those j0>=2: 10 (alpha'=0 in 0, skipped)
+   j0 histogram {4: 10}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 20 ordered cases, conclusion false in 0 of them; hypothesis false in 0, of which conclusion also false in 0
+   Lemma 2.3: split fibres tested 111, connected 111; pairs with no split fibre up to maxm: 8; control fibres 7, with exactly 2 components 7
+   e.g. [1,1,1,1,0,0,0,0,0,0,0,0,0] [1,1,1,1,1,0,1,0,1,1,0,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,1,1,1,1,0,1,0,1,1,0,0,0] [1,1,1,1,0,0,0,0,0,0,0,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,1,0,1,0,1,1,0,0,0,0,0,0] [1,1,0,1,1,1,0,0,0,1,1,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,1,0,1,1,1,0,0,0,1,1,0,0] [1,1,0,1,0,1,1,0,0,0,0,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+### args 2 6 4  02:42:26
+GF(4) N=6 J=4 maxm=12: OK
+   pairs 507528, with a common composite of degree <= J 66, of those j0>=2: 66 (alpha'=0 in 0, skipped)
+   j0 histogram {2: 48, 4: 18}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 132 ordered cases, conclusion false in 0 of them; hypothesis false in 0, of which conclusion also false in 0
+   Lemma 2.3: split fibres tested 1860, connected 1860; pairs with no split fibre up to maxm: 0; control fibres 66, with exactly 2 components 66
+   e.g. [1,0,0,1,0,0,0] [1,0,0,2,0,0,0] alpha=[1,1,0] ThP=1 ThQ=1 ThAlpha=0
+   e.g. [1,0,0,2,0,0,0] [1,0,0,1,0,0,0] alpha=[1,1,0] ThP=1 ThQ=1 ThAlpha=0
+   e.g. [1,0,0,1,0,0,0] [1,0,0,3,0,0,0] alpha=[1,1,0] ThP=1 ThQ=1 ThAlpha=0
+   e.g. [1,0,0,3,0,0,0] [1,0,0,1,0,0,0] alpha=[1,1,0] ThP=1 ThQ=1 ThAlpha=0
+### done 02:43:10
+### args 1 3 8
+GF(2) N=3 J=8 maxm=12: OK
+   pairs 6, with a common composite of degree <= J 1, of those j0>=2: 1 (alpha'=0 in 0, skipped)
+   j0 histogram {4: 1}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 2 ordered cases, conclusion false in 0 of them; hypothesis false in 0, of which conclusion also false in 0
+   Lemma 2.3: split fibres tested 6, connected 6; pairs with no split fibre up to maxm: 0; control fibres 1, with exactly 2 components 1
+   e.g. [1,0,0,0] [1,1,1,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,1,1,0] [1,0,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+### args 1 4 8
+GF(2) N=4 J=8 maxm=12: OK
+   pairs 15, with a common composite of degree <= J 1, of those j0>=2: 1 (alpha'=0 in 0, skipped)
+   j0 histogram {4: 1}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 0 ordered cases, conclusion false in 0 of them; hypothesis false in 2, of which conclusion also false in 2
+   Lemma 2.3: split fibres tested 260, connected 260; pairs with no split fibre up to maxm: 0; control fibres 128, with exactly 2 components 128
+### args 1 5 8
+GF(2) N=5 J=8 maxm=12: OK
+   pairs 120, with a common composite of degree <= J 0, of those j0>=2: 0 (alpha'=0 in 0, skipped)
+   j0 histogram {}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 0 ordered cases, conclusion false in 0 of them; hypothesis false in 0, of which conclusion also false in 0
+   Lemma 2.3: split fibres tested 0, connected 0; pairs with no split fibre up to maxm: 0; control fibres 0, with exactly 2 components 0
+### args 1 6 8
+GF(2) N=6 J=8 maxm=12: OK
+   pairs 378, with a common composite of degree <= J 1, of those j0>=2: 1 (alpha'=0 in 0, skipped)
+   j0 histogram {4: 1}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 2 ordered cases, conclusion false in 0 of them; hypothesis false in 0, of which conclusion also false in 0
+   Lemma 2.3: split fibres tested 90, connected 90; pairs with no split fibre up to maxm: 0; control fibres 3, with exactly 2 components 3
+   e.g. [1,1,1,1,0,0,0] [1,1,0,1,0,1,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,1,0,1,0,1,0] [1,1,1,1,0,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+### args 2 2 8
+GF(4) N=2 J=8 maxm=12: OK
+   pairs 3, with a common composite of degree <= J 3, of those j0>=2: 3 (alpha'=0 in 0, skipped)
+   j0 histogram {2: 3}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 0 ordered cases, conclusion false in 0 of them; hypothesis false in 6, of which conclusion also false in 6
+   Lemma 2.3: split fibres tested 15, connected 15; pairs with no split fibre up to maxm: 0; control fibres 6, with exactly 2 components 6
+### args 2 3 8
+GF(4) N=3 J=8 maxm=12: OK
+   pairs 120, with a common composite of degree <= J 6, of those j0>=2: 6 (alpha'=0 in 0, skipped)
+   j0 histogram {4: 6}  Lemma 2.1 pattern failures 0
+   (X): hypothesis true in 12 ordered cases, conclusion false in 0 of them; hypothesis false in 0, of which conclusion also false in 0
+   Lemma 2.3: split fibres tested 36, connected 36; pairs with no split fibre up to maxm: 0; control fibres 6, with exactly 2 components 6
+   e.g. [1,0,0,0] [1,1,1,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,1,1,0] [1,0,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,0,0,0] [1,3,2,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3
+   e.g. [1,3,2,0] [1,0,0,0] alpha=[1,1,1,1,0] ThP=1 ThQ=1 ThAlpha=2/3

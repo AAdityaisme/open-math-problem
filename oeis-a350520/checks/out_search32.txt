@@ -1,0 +1,1 @@
+n=32 polys=4294967296 (bucketed 4294967296) fingerprint-groups=4294934528 maxgroup=2 fp-equal-pairs=32768 exact-collision-pairs=32768 of-form-g=f+1=32768 (conjecture predicts 32768) other=0 spurious=0

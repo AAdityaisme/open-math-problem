@@ -1,0 +1,3 @@
+direct expansion, exhaustive N=2, deg s <= 5: cumulative checks 124 fails 0
+direct expansion, exhaustive N=4, deg s <= 3: cumulative checks 460 fails 0
+direct expansion, random N=8, deg s <= 2: cumulative checks 702 fails 0

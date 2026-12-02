@@ -1,0 +1,16 @@
+name = "a350520"
+defaultTargets = ["A350520H2"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "OMAStatements"
+
+[[lean_lib]]
+name = "OMAReductions"
+
+[[lean_lib]]
+name = "A350520H2"
