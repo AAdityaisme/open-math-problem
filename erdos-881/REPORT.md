@@ -1,6 +1,24 @@
 # Erdős Problem #881: order 2 settled, higher orders partial
 
-Updated: 2026-12-02
+Updated: 2026-12-07
+
+**Update, 2026-12-07.** #881 has a negative answer at every order k ≥ 6:
+Lean proof in `lean-lower/`, paper proof in `lower-orders-proof.tex`. It uses
+the Guillabert and Camelo method with a B_2 invariant in place of B_5. They
+added every order k ≥ 17 on paper the same day, by dilation. Orders 3, 4 and
+5 are open. Where the text below says orders 3 to 16 are unsettled, read 3 to 5.
+
+**Correction, 2026-12-06.** Two things below are out of date; the text is
+left as written. (1) The k = 2 result is not new: Bruce Lee (GitHub:
+BruceLoveLee000) opened formal-conjectures PR #7858 on 2026-11-08 with a Lean
+proof of the same statement, also without minimality. The proof here was
+found without knowledge of it. (2) #881 as a whole has a negative answer:
+Guillabert and Camelo give a counterexample of order 17 with a Lean proof
+(github.com/max-otc/crx-erdos-881, rebuilt here at commit 67e128c, standard
+axioms only), and formal-conjectures marked #881 disproved on 2026-12-04
+(PR #9223). Their set has no repeated sums of up to five elements, so it
+falls in case (a) of "what is left" below, and none of the "yes" theorems
+here applies to it. Orders 3 to 16 are settled by neither result.
 
 **Status.** #881 is **settled for k = 2: the answer is yes** (section 0).
 The k = 2 proof is **machine-checked in Lean 4** (2026-12-02):
