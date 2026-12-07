@@ -1,0 +1,985 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{problem*}{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\FF}{\mathrm{FF}}
+\newcommand{\Old}{\mathrm{Old}}
+\newcommand{\Cand}{\mathrm{Cand}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\Heads}{\mathrm{Heads}}
+\newcommand{\Bsh}{B_2^{\mathrm{sh}}}
+\newcommand{\cst}{c_{*}}
+\newcommand{\Kc}{\mathcal{K}}
+\newcommand{\Pc}{\mathcal{P}}
+\newcommand{\PP}{\mathbf{P}}
+\newcommand{\Lab}{\mathcal{L}}
+\newcommand{\val}{\mathrm{val}}
+
+\title{A negative answer to Erd\H{o}s Problem \#881 for every order $k \ge 6$}
+\author{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem \#881 asks whether every minimal asymptotic additive basis $A$ of order $k$ admits an infinite subset $B \subseteq A$ such that $A \setminus B$ is an asymptotic additive basis of order $k+1$. Extending the residue-trap construction of Guillabert and Camelo (who settled the case $k = 17$), we prove that the answer is negative for every integer $k \ge 6$, in both the exact-sum and at-most-sum conventions. For each $k \ge 6$ we construct a set $A \subseteq \N$ with $0 \in A$ and $kA \supseteq [t_0, \infty)$ such that every nonzero $a \in A$ has a private target $n_a \notin (k+1)(A \setminus \{a\})$, with all $n_a$ pairwise distinct. The descent from $k = 17$ to $k \ge 6$ replaces the global $B_5$ invariant by a $B_2$ invariant coupled with a scoped shifted-relation invariant on translator pairs, introduces a batch of lacunary fresh heads chosen by the Chinese remainder theorem after an initial filler threshold, and modifies the planting patch to handle groups of mixed sizes $w-1$ and $w-2$ ($w = k - 1 \ge 5$).
+\end{abstract}
+
+%======================================================================
+\section{Introduction and main results}\label{sec:intro}
+%======================================================================
+
+Let $\N = \{0, 1, 2, \dots\}$. Throughout, intervals $[x, y]$ and $(x, y]$ denote the sets of integers $\{z \in \Z : x \le z \le y\}$ and $\{z \in \Z : x < z \le y\}$, even when $x$ or $y$ is real. A finite multiset may contain repeated elements; its cardinality counts multiplicities, and $\Sigma s$ denotes the sum of the elements of $s$. For $X \subseteq \N$, $h \ge 1$, and $Q \ge 1$, we write
+\[
+hX = \{x_1 + \dots + x_h : x_1, \dots, x_h \in X\}
+\]
+for the $h$-fold sumset with repetition allowed, $0X = \{0\}$, $h_{\le} X = \bigcup_{0 \le j \le h} jX$, and $QX = \{Qz : z \in X\}$.
+
+\begin{lemma}[padding]\label{lem:padding}
+For every $X \subseteq \N$ and $h \ge 1$, $h_{\le} X = h(X \cup \{0\})$; in particular, $h_{\le} X = hX$ whenever $0 \in X$.
+\end{lemma}
+
+\begin{proof}
+Any sum of $j \le h$ elements of $X$ becomes an $h$-fold sum in $X \cup \{0\}$ upon adjoining $h - j$ zeros. Conversely, deleting all zeros from an $h$-fold sum in $X \cup \{0\}$ leaves a sum of $j \le h$ elements of $X$ (the empty sum being $0 \in 0X$).
+\end{proof}
+
+\begin{definition*}[asymptotic bases]
+Let $k \ge 1$ and $A \subseteq \N$. In the \emph{exact} convention, $A$ is an asymptotic additive basis of order $k$ if $kA \supseteq [N, \infty)$ for some $N \in \N$; in the \emph{at-most} convention, if $k_{\le} A \supseteq [N, \infty)$ for some $N \in \N$. In either convention, $A$ is \emph{minimal} if it is such a basis and, for every infinite subset $B \subseteq A$, the set $A \setminus B$ fails to be an asymptotic additive basis of order $k$.
+\end{definition*}
+
+\begin{problem*}[Erd\H{o}s Problem \#881]
+Let $A \subseteq \N$ be a minimal asymptotic additive basis of order $k$. Must there exist an infinite subset $B \subseteq A$ such that $A \setminus B$ is an asymptotic additive basis of order $k+1$?
+\end{problem*}
+
+For $k = 1$ the answer is positive (every infinite $B \subseteq [N+2, \infty)$ without consecutive integers leaves $A \setminus B$ a basis of order $2$). For $k = 17$, Guillabert and Camelo gave a negative answer via a finite-stage probabilistic construction called the \emph{residue trap}. We adopt their overall architecture---stages serving one element $b$ at a time, the residue-trap exclusion modulo $Q_b$, iterative levels built by random phases with filtering, a planting patch to cover the remaining targets, and translator preparation for the next stage---and extend it to all orders $k \ge 6$.
+
+\begin{theorem}\label{thm:main}
+For every integer $k \ge 6$, there exist a set $A \subseteq \N$ and an integer $t_0 \in \N$ such that:
+\begin{enumerate}
+\item[(i)] $0 \in A$;
+\item[(ii)] $kA \supseteq [t_0, \infty)$;
+\item[(iii)] for every nonzero $a \in A$, there is a private target $n_a \in \N$ with $n_a \notin (k+1)(A \setminus \{a\})$;
+\item[(iv)] $n_a \ne n_{a'}$ for all distinct nonzero $a, a' \in A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+Let $k \ge 6$, and let $A$ be a set satisfying Theorem~\ref{thm:main}. In both the exact and the at-most conventions, $A$ is a minimal asymptotic additive basis of order $k$, and for every infinite $B \subseteq A$ the set $A \setminus B$ is not an asymptotic additive basis of order $k+1$. Consequently, Erd\H{o}s Problem \#881 has a negative answer at every order $k \ge 6$.
+\end{corollary}
+
+\begin{proof}
+Let $B \subseteq A$ be infinite and set $C = A \setminus B$. By (iv), the targets $\{n_a : a \in B \setminus \{0\}\}$ are pairwise distinct and hence unbounded.
+
+In the exact convention, for each nonzero $a \in B$ we have $C \subseteq A \setminus \{a\}$, so $n_a \notin (k+1)C$ by (iii); thus $(k+1)C$ omits arbitrarily large integers and contains no ray $[N, \infty)$. Moreover, if $kC \supseteq [N, \infty)$ for some $N$, then $C$ would be nonempty and any element $c_0 \in C$ would give $(k+1)C \supseteq c_0 + kC \supseteq [N + c_0, \infty)$, a contradiction. Since $kA \supseteq [t_0, \infty)$ by (ii), $A$ is a minimal asymptotic basis of order $k$ while $A \setminus B$ is not an asymptotic basis of order $k+1$.
+
+In the at-most convention, $0 \in A$ by (i) and Lemma~\ref{lem:padding} gives $k_{\le} A = kA \supseteq [t_0, \infty)$. For any nonzero $a \in B$, we have $C \cup \{0\} \subseteq A \setminus \{a\}$, so Lemma~\ref{lem:padding} yields
+\[
+(k+1)_{\le} C = (k+1)(C \cup \{0\}) \subseteq (k+1)(A \setminus \{a\}),
+\]
+which misses $n_a$. Since $k_{\le} C \subseteq (k+1)_{\le} C$, neither $k_{\le} C$ nor $(k+1)_{\le} C$ contains a ray $[N, \infty)$, establishing the claim in the at-most convention as well.
+\end{proof}
+
+\subsection*{What is new relative to the order-$17$ construction}
+In the order-$17$ proof of Guillabert and Camelo, the parameter $w = k - 1$ is $16$, and the global invariant that the growing set is a $B_5$ set forces the first-moment bound $(|\Old| + wK)^{10} \le E \approx K^w$, restricting the method to $w \ge 11$ ($k \ge 12$). To reach every $w \ge 5$ ($k \ge 6$), we make four structural changes:
+\begin{enumerate}
+\item \emph{$B_2$ plus scoped shifted relations.} We replace the global $B_5$ invariant by the $B_2$ property, which requires only exponent $4$ rather than $10$ in the first-moment test, together with a four-term shifted-relation invariant $\Bsh(O, \Pc)$ tracked only on the current stage's translator pairs $\Pc$ (and proved via a new shifted-codes criterion).
+\item \emph{Lacunary fresh heads in one CRT batch.} Instead of drawing planting heads from small translators inside $O$, each stage inserts a single lacunary batch of $Q - 1$ fresh heads after an initial filler level $m_0$, chosen via the Chinese remainder theorem to avoid the next stage's special class $b^+ \bmod Q^+$ while filling every residue class modulo $Q$ except $b \bmod Q$.
+\item \emph{Extra $T$-type filter $F$.} After the heads are placed, all remaining filler levels up to $m+1$ avoid an additional set $F$ of size at most $|O_{\mathrm{ext}}|^5$ recording quotients from mixed equations in which an uncancelled head remains; all-heads-cancelled equations fail either by $B_2$ (before the heads) or by size (after level $m_0 \ge i_a + 2$).
+\item \emph{Modified planting with mixed group sizes $w-1$ and $w-2$.} Type~$1$ equations use one fresh head and a planted group of size $w-1$, except in the special case $-c \equiv b \pmod Q$, where a naive $h = b$ substitution collapses into a false $B_3$ equation; we repair that case (Type~$1'$) with two distinct fresh heads and a planted group of size $w-2$. Type~$2$ equations use two fresh heads and a planted group of size $w-1$. The planting analysis handles mixed group sizes $\{w-1, w-2\}$ via a signed multiplicity bound in event $P_2$ and the inequality $2(w-2) > w$ in event $P_3$ (both requiring $w \ge 5$), with general-$w$ exponents $(\beta, \theta, \gamma) = (8, 9, 8w-2)$.
+\end{enumerate}
+
+From Section~\ref{sec:overview} onward, we fix an arbitrary integer $w \ge 5$ and set $k = w + 1 \ge 6$.
+
+%======================================================================
+\section{Proof overview: the residue trap}\label{sec:overview}
+%======================================================================
+
+We construct $A = \bigcup_{s \ge 0} S_s$ as the union of an increasing sequence of finite sets $S_0 \subseteq S_1 \subseteq \cdots$. Each transition $S_s \to S_{s+1}$ is a \emph{stage} that serves one nonzero element $b \in S_s$ and assigns it a private target $n_b$.
+
+At the start of a stage, the current set $O = S_s$ satisfies $0 \in O \subseteq [0, v]$ and is equipped with a modulus $Q = Q_b \ge 1024$ such that $0 < b < Q$ and $b$ is the unique element of $O$ in its residue class modulo $Q$. Every other residue class modulo $Q$ contains two small translators in $O$. Put $O' = O \setminus \{b\}$.
+
+Before creating the large multiples of $Q$, the stage fixes an intermediate filler threshold $m_0$ and builds an initial batch of multiples $Q X_1^{\le m_0}$ below $n_b$. It then inserts a single lacunary batch $\Heads$ of $Q - 1$ fresh elements, one in each residue class $r \not\equiv b \pmod Q$, all exceeding $6 w Q \hi(m_0)$ (and hence exceeding $6v$). Set $O_{\mathrm{ext}} = O \cup \Heads$ and $O_{\mathrm{ext}}' = O_{\mathrm{ext}} \setminus \{b\}$; notice that $b$ remains alone in its class modulo $Q$ in $O_{\mathrm{ext}}$. After $\Heads$ is fixed, the stage chooses a private target $n_b$ satisfying
+\[
+n_b \equiv b \pmod Q \qquad\text{and}\qquad n_b > (w + 2)\max O_{\mathrm{ext}},
+\]
+and adds further multiples of $Q$ (the remaining filler quotients $X_1^{> m_0} \cup X_2$ and a planting patch $P$; some elements of $Q X_2$ exceed $n_b$, and those play no part in representations of $n_b$), followed above $n_b$ by new translators $\Tr$ modulo the next modulus $Q^+$ and an upper run of multiples $Q X_3$.
+
+Every element of $A$ thus falls into one of three disjoint regimes relative to the stage of $b$:
+\begin{enumerate}
+\item Elements of $O_{\mathrm{ext}}$ (the old set $O$ together with the fresh heads of the stage).
+\item Other new elements of the stage that are at most $n_b$: all of these belong to $Q(X_1 \cup X_2 \cup P)$ and are multiples of $Q$.
+\item All remaining elements, each strictly larger than $n_b$: the elements of $Q X_2$ above $n_b$, the set $\Tr \cup Q X_3$, and all elements introduced in later stages.
+\end{enumerate}
+
+Consider any representation of $n_b$ as a sum of $k + 1 = w + 2$ elements of $A \setminus \{b\}$. No summand can exceed $n_b$, so every summand belongs to regime~(1) or regime~(2). Let $\Gamma$ be the multiset of summands from $O_{\mathrm{ext}}'$ (regime~(1)). Since every summand in regime~(2) is congruent to $0$ modulo $Q$, we have $\Sigma \Gamma \equiv n_b \equiv b \pmod Q$.
+\begin{itemize}
+\item If $|\Gamma| = 0$, then $0 \equiv b \pmod Q$, contradicting $0 < b < Q$.
+\item If $|\Gamma| = 1$, its sole element lies in $O_{\mathrm{ext}}'$ and is congruent to $b$ modulo $Q$, impossible since $b$ is alone in its class modulo $Q$ in $O_{\mathrm{ext}}$.
+\item If $|\Gamma| = w + 2$, then $\Sigma \Gamma \le (w + 2)\max O_{\mathrm{ext}} < n_b$, impossible.
+\end{itemize}
+Therefore $2 \le |\Gamma| \le w + 1 = k$, so every $(w+2)$-fold representation of $n_b$ in $A \setminus \{b\}$ uses at least $1$ and at most $w$ elements from regime~(2), whose quotients sum to $(n_b - \Sigma \Gamma)/Q$. The stage constructs $X_1 \cup X_2$ so that $w$-fold sums avoid all such quotients with $|\Gamma| = 2$ (the set $H$) and nonempty sums of fewer than $w$ elements avoid all such quotients with $3 \le |\Gamma| \le w + 1$ (the set $T_{\mathrm{stage}}$), while covering every large integer minus $H$ with $w$-fold sums. A planting patch $P$ then supplies representations for the finitely many targets in $(v, v^+]$ missed by $H$, without creating a $(w+2)$-fold representation of $n_b$.
+
+%======================================================================
+\section{Definitions and combinatorial tools}\label{sec:tools}
+%======================================================================
+
+\subsection{Additive invariants and lacunary cancellation}
+
+\begin{definition}[$B_2$ set]\label{def:b2}
+A set $S \subseteq \N$ is a \emph{$B_2$ set} if, for all multisets $s, t$ of at most $2$ nonzero elements of $S$, $\Sigma s = \Sigma t$ implies $s = t$. Clearly every subset of a $B_2$ set is a $B_2$ set.
+\end{definition}
+
+\begin{definition}[shifted-relation invariant]\label{def:bsh}
+Let $S \subseteq \N$ and let $\Pc$ be a set of pairs $\{c, c'\} \subseteq S \setminus \{0\}$ with $c < c'$. We say that $(S, \Pc)$ satisfies the \emph{shifted-relation property}, written $\Bsh(S, \Pc)$, if for every $\{c, c'\} \in \Pc$ and all $c_1, c_2, c_3, c_4 \in S$ (zeros allowed),
+\[
+c_1 + c_2 + c' = c_3 + c_4 + c \implies \{c_1, c_2, c'\} = \{c_3, c_4, c\} \text{ as multisets.}
+\]
+\end{definition}
+
+\begin{lemma}[$B_2$ toolkit]\label{lem:b2}
+Let $S$ be a $B_2$ set.
+\begin{enumerate}
+\item[(a)] \emph{(membership and zero deletion)} If $s, t$ are multisets of at most $2$ elements of $S$ (zeros allowed) with $\Sigma s = \Sigma t$, then removing all copies of $0$ from $s$ and $t$ produces the same multiset. In particular, every nonzero $x \in t$ belongs to $s$ with the same multiplicity.
+\item[(b)] \emph{(lacunary insertion)} If $x \in \N$ satisfies $x > 0$ and $x > 2y$ for every $y \in S$, then $S \cup \{x\}$ is a $B_2$ set.
+\item[(c)] \emph{(codes criterion)} Let $S$ be finite, $\Lab$ a finite set of labels, and $\val : \Lab \to \N \setminus \{0\}$. Define the value of an atom in $S \sqcup \Lab \sqcup \{\varnothing\}$ to be itself for $a \in S$, $\val(l)$ for $l \in \Lab$, and $0$ for $\varnothing$. Suppose that whenever $p, p' \in (S \sqcup \Lab \sqcup \{\varnothing\})^2$ have equal value sums, every label $l \in \Lab$ occurs equally often in $p$ and $p'$. Then $S \cup \val(\Lab)$ is a $B_2$ set.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Deleting zeros leaves multisets $s_0, t_0$ of at most $2$ nonzero elements of $S$ with $\Sigma s_0 = \Sigma t_0$; Definition~\ref{def:b2} gives $s_0 = t_0$.
+
+(b) Let $s, t$ be multisets of at most $2$ nonzero elements of $S \cup \{x\}$ with $\Sigma s = \Sigma t$, and write $\Sigma s = a x + r_s$, $\Sigma t = b x + r_t$, where $a, b \in \{0, 1, 2\}$ are the multiplicities of $x$ and $r_s, r_t$ are sums of at most $2$ elements of $S$. By hypothesis, $r_s, r_t \le 2\max(S \cup \{0\}) < x$, so division by $x$ gives $a = b$ and $r_s = r_t$. Since $S$ is a $B_2$ set, the parts in $S$ also match, whence $s = t$.
+
+(c) For each $y \in \val(\Lab) \setminus S$, fix one label $l_y \in \Lab$ with $\val(l_y) = y$. Let $s, t$ be multisets of at most $2$ nonzero elements of $S \cup \val(\Lab)$ with $\Sigma s = \Sigma t$. Map each element $y \in s$ (respectively $t$) to the atom $y \in S$ if $y \in S$, and to $l_y \in \Lab$ if $y \notin S$; pad each to length $2$ with $\varnothing$ to obtain $p, p' \in (S \sqcup \Lab \sqcup \{\varnothing\})^2$ with equal value sums. By hypothesis, every label occurs equally often in $p$ and $p'$. Deleting those matching labels and all $\varnothing$ atoms leaves multisets $s_0, t_0$ of nonzero elements of $S$ with $\Sigma s_0 = \Sigma t_0$, so $s_0 = t_0$ because $S$ is a $B_2$ set. Restoring the matching label values gives $s = t$.
+\end{proof}
+
+\begin{lemma}[lacunarity cancellation]\label{lem:lac}
+Let $r \ge 1$ be an integer, and let $B \subseteq \N$ and $H_0 = \{h_1, \dots, h_t\} \subseteq \N$ with $h_1 < \dots < h_t$ satisfy
+\[
+h_j > r \max\bigl(B \cup \{0, h_1, \dots, h_{j-1}\}\bigr) \qquad (1 \le j \le t).
+\]
+In particular, factor $6$ suffices whenever $r \le 5$, and factor $5$ suffices whenever $r \le 4$. If $s, t'$ are multisets of at most $r$ elements of $B \cup H_0$ with $\Sigma s = \Sigma t'$, then every $h \in H_0$ occurs with the same multiplicity in $s$ and $t'$. Removing all elements of $H_0$ from $s$ and $t'$ therefore yields multisets $s_0, t'_0$ of elements of $B$ with $\Sigma s_0 = \Sigma t'_0$ and $|s_0| - |t'_0| = |s| - |t'|$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that some element of $H_0$ has different multiplicities in $s$ and $t'$, and let $h_j$ be the largest such element. Without loss of generality, $h_j$ has multiplicity $m_s > m_{t'}$ in $s$ and $t'$, respectively. Cancelling all elements strictly larger than $h_j$ (which occur equally often on both sides) together with $m_{t'}$ copies of $h_j$ from both sides leaves multisets $\tilde s, \tilde t'$ with $\Sigma \tilde s = \Sigma \tilde t'$, where $h_j \in \tilde s$ and $\tilde t'$ consists of at most $r$ elements strictly smaller than $h_j$, all lying in $B \cup \{h_1, \dots, h_{j-1}\}$. Then
+\[
+\Sigma \tilde t' \le r \max\bigl(B \cup \{0, h_1, \dots, h_{j-1}\}\bigr) < h_j \le \Sigma \tilde s,
+\]
+a contradiction.
+\end{proof}
+
+\begin{lemma}[shifted-relation codes criterion]\label{lem:shift_codes}
+Let $S \subseteq \N$ be a finite $B_2$ set with $0 \in S$, let $\Pc$ be a finite set of pairs $\{c, c'\} \subseteq S \setminus \{0\}$ with $c < c'$ satisfying $\Bsh(S, \Pc)$, let $\Lab$ be a finite set of labels, and let $\val : \Lab \to \N \setminus \{0\}$. For $p, p' \in (S \sqcup \Lab)^2$, define the value sum $\val(p)$ by assigning each $a \in S$ value $a$ and each $l \in \Lab$ value $\val(l)$. Suppose that whenever $p, p' \in (S \sqcup \Lab)^2$ and $\{c, c'\} \in \Pc$ satisfy $\val(p) - \val(p') = c' - c$, every label $l \in \Lab$ occurs equally often in $p$ and $p'$. Then $\Bsh(S \cup \val(\Lab), \Pc)$ holds.
+\end{lemma}
+
+\begin{proof}
+For each $y \in \val(\Lab) \setminus S$, fix one label $l_y \in \Lab$ with $\val(l_y) = y$. Suppose $\{c, c'\} \in \Pc$ ($c < c'$) and $c_1, c_2, c_3, c_4 \in S \cup \val(\Lab)$ satisfy $c_1 + c_2 + c' = c_3 + c_4 + c$. Replacing each $c_j \in S$ by $c_j \in S$ and each $c_j \notin S$ by $l_{c_j} \in \Lab$ yields pairs $p = (a_1, a_2)$ and $p' = (a_3, a_4)$ in $(S \sqcup \Lab)^2$ with $\val(p') - \val(p) = c' - c$. By hypothesis (applied to the pair $(p', p)$), every label $l \in \Lab$ occurs with the same multiplicity in $p$ and $p'$; let $u \in \{0, 1, 2\}$ be the total number of label slots in $p$ (and in $p'$).
+\begin{itemize}
+\item If $u = 2$, then $p$ and $p'$ contain the same two labels, so $\val(p) = \val(p')$ and $0 = c' - c$, contradicting $c < c'$.
+\item If $u = 1$, then $p$ and $p'$ share the same label $l$ and each has one element of $S$, say $s_1 \in S$ in $p$ and $s_2 \in S$ in $p'$. Then $s_1 + c' = s_2 + c$. Since $0 < c < c'$ and $S$ is a $B_2$ set: if $s_1 = 0$, then $c' = s_2 + c$ with $s_2 > 0$ (since $c \ne c'$), contradicting Lemma~\ref{lem:b2}(a) applied to $\{c'\}$ and $\{s_2, c\}$; if $s_2 = 0$, then $s_1 + c' = c < c'$, impossible; if $s_1, s_2 > 0$, then $B_2$ of $S$ gives $\{s_1, c'\} = \{s_2, c\}$, and $c \ne c'$ forces $s_1 = c$ and $s_2 = c'$. Thus $\{c_1, c_2, c'\} = \{\val(l), c, c'\} = \{\val(l), c', c\} = \{c_3, c_4, c\}$.
+\item If $u = 0$, then $c_1, c_2, c_3, c_4 \in S$, and $\Bsh(S, \Pc)$ gives $\{c_1, c_2, c'\} = \{c_3, c_4, c\}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[translators]\label{lem:tr}
+Let $S \subseteq \N$ be a finite $B_2$ set, and let $q \ge 1$, $M \in \N$, and $R \subseteq [0, q)$. There exists a finite set $\Tr \subseteq \N$ with $|\Tr| \le 2|R|$ such that:
+\begin{enumerate}
+\item[(i)] $x > M$ and $x \bmod q \in R$ for every $x \in \Tr$;
+\item[(ii)] for each $r \in R$, $\Tr$ contains a pair $\{c_r, c_r'\}$ of distinct elements ($c_r < c_r'$) with $c_r \equiv c_r' \equiv r \pmod q$;
+\item[(iii)] $S \cup \Tr$ is a $B_2$ set;
+\item[(iv)] letting $\Pc_{\Tr} = \{\{c_r, c_r'\} : r \in R\}$, we have $\Bsh(S \cup \Tr, \Pc_{\Tr})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Construct $\Tr$ iteratively by adding, twice for each $r \in R$, the element
+\[
+x = r + q\bigl(M + 5\max(S' \cup \{0\}) + 1\bigr),
+\]
+where $S'$ is the current set ($S$ together with the elements of $\Tr$ added so far). Since $q \ge 1$ and $r \ge 0$, every added element $x$ satisfies $x \equiv r \pmod q$, $x > M$, $x > 0$, and $x > 5\max(S' \cup \{0\})$. Ordering $\Tr = \{x_1 < x_2 < \dots < x_t\}$ in order of insertion, we obtain $|\Tr| = 2|R|$ and (i)--(ii), and Lemma~\ref{lem:b2}(b) inductively gives (iii).
+
+To prove (iv), take any $\{c, c'\} \in \Pc_{\Tr}$ with $0 < c < c'$ and any $c_1, c_2, c_3, c_4 \in S \cup \Tr$ satisfying $c_1 + c_2 + c' = c_3 + c_4 + c$. Set $B_{\le c'} = S \cup \{x_j \in \Tr : x_j \le c'\}$ and $H_{> c'} = \{x_j \in \Tr : x_j > c'\}$. Every $x \in H_{> c'}$ exceeds $5\max(B_{\le c'} \cup \{0\} \cup \{x' \in H_{> c'} : x' < x\})$, so Lemma~\ref{lem:lac} with $r = 3$ (factor $5 > 3$) applied to $\{c_1, c_2, c'\}$ and $\{c_3, c_4, c\}$ shows that every element of $H_{> c'}$ occurs equally often in $\{c_1, c_2\}$ and $\{c_3, c_4\}$. Cancelling all elements of $H_{> c'}$ leaves multisets $s_0, t_0'$ in $B_{\le c'}$ of equal sum and equal size $m \in \{1, 2, 3\}$.
+\begin{itemize}
+\item If $m = 1$, then $s_0 = \{c'\}$ and $t_0' = \{c\}$, impossible since $c < c'$.
+\item If $m = 2$, say $c_2 + c' = c_4 + c$ with $c_2, c_4 \in B_{\le c'}$, set $B_{< c'} = B_{\le c'} \setminus \{c'\}$. Since $c' > 5\max(B_{< c'} \cup \{0\})$ and $c < c'$, Lemma~\ref{lem:lac} with $r = 2$ and $H_0 = \{c'\}$ forces $c_4 = c'$, hence $c_2 = c$, so $\{c_1, c_2, c'\} = \{c_3, c_4, c\}$.
+\item If $m = 3$, Lemma~\ref{lem:lac} with $r = 3$, $B = B_{< c'}$, and $H_0 = \{c'\}$ forces $c'$ to occur in $\{c_3, c_4, c\}$; as $c < c'$, we have $c' \in \{c_3, c_4\}$, say $c_3 = c'$. Cancelling $c'$ leaves $c_1 + c_2 = c_4 + c$ in the $B_2$ set $B_{\le c'}$. Since $c > 0$, Lemma~\ref{lem:b2}(a) shows that removing zeros from $\{c_1, c_2\}$ and $\{c_4, c\}$ gives equal multisets: if $c_4 = 0$, one of $c_1, c_2$ is $c$ and the other is $0 = c_4$; if $c_4 > 0$, then $\{c_1, c_2\} = \{c_4, c\}$. In either case $\{c_1, c_2, c'\} = \{c_3, c_4, c\}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Allowed quotients, levels, constants, and forbidden sums}
+
+\emph{Allowed quotients.}
+In Sections~\ref{sec:phase}--\ref{sec:plant} we fix integers $Q \ge 1$, $Q^+ \ge 1024$, and $b^+ \in \N$ with $\gcd(Q, Q^+) = 1$. An integer $z \in \N$ is \emph{allowed} if $Qz \not\equiv b^+ \pmod{Q^+}$. Since $\gcd(Q, Q^+) = 1$, the forbidden quotients form a single residue class modulo $Q^+$.
+
+\begin{lemma}[allowed-quotient density]\label{lem:allowed}
+Let $0 \le x < y$ be real numbers.
+\begin{enumerate}
+\item[(a)] Every residue class modulo $Q^+$ contains at most $(y - x)/Q^+ + 1$ integers in $(x, y]$.
+\item[(b)] If $y - x \ge 8$ (or if $x, y \in \Z$ and $y - x \ge 4$), then $(x, y]$ contains at least $(y - x)/2$ allowed integers.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $a_1 < \dots < a_m$ are integers in $(x, y]$ in the same residue class modulo $Q^+$, then $(m - 1)Q^+ \le a_m - a_1 < y - x$, so $m < (y - x)/Q^+ + 1$.
+
+(b) The number of integers in $(x, y]$ is $\lfloor y \rfloor - \lfloor x \rfloor > y - x - 1$ (and equals $y - x$ when $x, y \in \Z$). Subtracting the at most $(y - x)/Q^+ + 1 \le (y - x)/1024 + 1$ forbidden integers leaves strictly more than $(y - x)(1 - 1/1024) - 2 \ge (y - x)/2$ integers when $y - x \ge 8$. When $x, y \in \Z$ and $y - x \ge 4$, the same bound gives at least $(y - x) - (\lfloor (y - x)/1024 \rfloor + 1) \ge (y - x)/2$ allowed integers (for $4 \le y - x < 1024$, $(y-x) - 1 \ge (y-x)/2$; for $y - x \ge 1024$, $(y - x)(1 - 1/1024) - 1 \ge (y - x)/2$).
+\end{proof}
+
+\emph{Parameters and levels (for $w \ge 5$).}
+We fix the exponents
+\[
+\beta = 8, \qquad \theta = 9, \qquad \gamma = 8w - 2,
+\]
+and define the $w$-dependent constants:
+\[
+\Lambda = 2^\gamma = 2^{8w - 2}, \qquad
+D_E = 2^{\lceil \log_2(8w) \rceil}, \qquad
+M_Q = \frac{D_E}{2}, \qquad
+D = \max(64, 2w + 4), \qquad
+\cst = D_E \Lambda = 2 M_Q \Lambda,
+\]
+\[
+A_1 = w(\gamma + 1) = w(8w - 1), \qquad
+A_2 = 2 A_1 = 2w(8w - 1), \qquad
+i_0 = 3w^2 + 8w + 20, \qquad
+C_1 = 2^{i_0}.
+\]
+Notice that $D_E$ is a power of $2$ satisfying $8w \le D_E < 16w$, and $M_Q$ is a power of $2$ satisfying $4w \le M_Q < 8w$. For every level $i \in \N$, we set
+\[
+\lo(i) = \Lambda^i = 2^{\gamma i}, \qquad
+\hi(i) = \lo(i+1) = \Lambda \lo(i), \qquad
+\nu = \nu_i = 2^i, \qquad
+K = K_i = 2^{\beta i} = \nu^8.
+\]
+All numerical inequalities (N1)--(N8), (St1)--(St3), and (a)--(d) used in Sections~\ref{sec:phase}--\ref{sec:assembly} are stated and proved for all $w \ge 5$ and $i \ge i_0$ in Appendix~\ref{rem:const}.
+
+\begin{definition}[forbidden sums]\label{def:ff}
+For finite sets $H, T, G \subseteq \N$, we write $\FF(H, T, G)$ if:
+\begin{enumerate}
+\item no nonempty multiset $s$ of fewer than $w$ elements of $G$ has $\Sigma s \in T$; and
+\item no multiset $s$ of exactly $w$ elements of $G$ has $\Sigma s \in H$.
+\end{enumerate}
+\end{definition}
+
+%======================================================================
+\section{Covering levels while avoiding forbidden sums}\label{sec:phase}
+%======================================================================
+
+\begin{proposition}[one phase]\label{prop:phase}
+Let $i, \sigma \in \N$ satisfy $C_1(\sigma + 1) \le \nu = 2^i$ (so $i \ge i_0$). Let $H, T, \Old, G, U \subseteq \N$ be finite sets and $\Pc$ a finite set of pairs $\{c, c'\} \subseteq \Old \setminus \{0\}$ with $c < c'$ such that:
+\begin{enumerate}
+\item $0 \in \Old$, $\Old$ is a $B_2$ set, and $\Bsh(\Old, \Pc)$ holds;
+\item $|H|, |T|, |\Pc| \le \sigma$, $|\Old| \le \nu^9$, $Q G \subseteq \Old$, $|G| \le 2 A_1 K$, and $\FF(H, T, G)$;
+\item every $u \in U$ satisfies $\lo(i) \le u \le \hi(i)$ and $u \notin H$.
+\end{enumerate}
+Then there exist finite sets $V \subseteq \N$ and $\Bad \subseteq U$ such that:
+\begin{enumerate}
+\item[(i)] every $z \in V$ is allowed and satisfies $\lo(i) < M_Q z \le M_Q \hi(i)$;
+\item[(ii)] $|V| \le w K$;
+\item[(iii)] $\Old \cup Q V$ is a $B_2$ set and $\Bsh(\Old \cup Q V, \Pc)$ holds;
+\item[(iv)] $\FF(H, T, G \cup V)$;
+\item[(v)] $\nu |\Bad| \le |U|$;
+\item[(vi)] $U \setminus \Bad \subseteq w V$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Labels and ranges.}
+Put $E = \lo(i) / D_E = \lo(i)/(2 M_Q)$; since $D_E$ is a power of $2$ with $D_E < 16w < \Lambda$, $E$ is an integer and $E \ge 512$ (Appendix~\ref{rem:const}). Let $J_s$ be the set of allowed quotients in $(2E, 4E]$, and $J_b$ the set of allowed quotients in $(4w E, \hi(i)]$. Because $2E \ge 4$ and $\hi(i) - 4w E = (\Lambda - 4w/D_E)\lo(i) \ge (\Lambda - 1/2)\lo(i) \ge 4$, Lemma~\ref{lem:allowed} implies $|J_s| \ge E$, $|J_b| \ge E$, and every residue class modulo $Q^+$ meets $J_s$ in at most $c = 2E/Q^+ + 1 \le 2E/1024 + 1$ points.
+
+Consider the label set $\Lab = \bigl(\{1, \dots, w - 1\} \times \{1, \dots, K\}\bigr) \sqcup \{1, \dots, K\}$, consisting of $w - 1$ rows of $K$ \emph{small} labels $(r, a)$ with range $J_s$ and one row of $K$ \emph{big} labels $a$ with range $J_b$, so $|\Lab| = w K$. Write $J_l$ for the range of $l \in \Lab$. Let $\Omega = \prod_{l \in \Lab} J_l$ be the set of labellings $z = (z_l)_{l \in \Lab}$, equipped with the uniform probability measure $\PP(B) = |B|/|\Omega|$. Since $|J_l| \ge E > 0$ for every $l$, $\Omega$ is nonempty.
+
+A \emph{selection} is a map $\rho : \{1, \dots, w - 1\} \to \{1, \dots, K\}$; there are $N = K^{w-1}$ selections. For a labelling $z$ and selection $\rho$, define $y_z(\rho) = \sum_{r=1}^{w-1} z_{(r, \rho(r))}$. Since each small label lies in $(2E, 4E]$, we have $2(w-1)E < y_z(\rho) \le 4(w-1)E$. A \emph{representation} $(\rho, a)$ uses the $w$ labels $R(\rho, a) = \{(r, \rho(r)) : 1 \le r \le w-1\} \cup \{a\}$ and has sum $y_z(\rho) + z_a$. For every $u \in U$, since $u \ge \lo(i) = D_E E \ge 8w E$ and $u \le \hi(i)$, we have
+\[
+4w E < 8w E - 4(w-1)E \le u - y_z(\rho) < u \le \hi(i).
+\]
+Let $\Cand(u, z)$ be the set of $x \in J_b$ such that $x = u - y_z(\rho)$ for some selection $\rho$.
+
+\emph{Elementary counting bounds.}
+Fix any linear form $\sum_{l \in \Lab} \alpha_l z_l$ with integer coefficients.
+\begin{enumerate}
+\item[(C1)] If $\alpha_l \ne 0$ for some $l \in \Lab$, then for every $\tau \in \Z$, $\PP\bigl(\sum_{l' \in \Lab} \alpha_{l'} z_{l'} = \tau\bigr) \le 1/|J_l| \le 1/E$, because fixing all coordinates $z_{l'}$ ($l' \ne l$) uniquely determines $z_l$.
+\item[(C2)] If two linear forms $\sum \alpha_l z_l$ and $\sum \beta_l z_l$ have $\alpha_l \beta_{l'} - \alpha_{l'} \beta_l \ne 0$ for some $l \ne l'$, then for all $\sigma_1, \sigma_2 \in \Z$,
+\[
+\PP\Bigl(\sum \alpha_l z_l = \sigma_1 \text{ and } \sum \beta_l z_l = \sigma_2\Bigr) \le \frac{1}{|J_l||J_{l'}|} \le \frac{1}{E^2},
+\]
+because fixing all coordinates outside $\{l, l'\}$ uniquely determines $(z_l, z_{l'})$.
+\item[(C3)] If $\alpha_l = \pm 1$ for some small label $l$, then for any $q \ge 1$ and $r \in \Z$, $\PP\bigl(q \mid \sum_{l'} \alpha_{l'} z_{l'} - r\bigr) \le c/|J_s| \le c/E$, since fixing all other coordinates restricts $z_l$ to a single residue class modulo $q$ (at most $c$ elements of $J_s$ when $q = Q^+$).
+\item[(C4)] For any nonempty subset $C \subseteq J_b$, the number of maps $\{1, \dots, K\} \to J_b \setminus C$ is $(|J_b| - |C|)^K$. By the binomial theorem, $|J_b|^{K+1} = \bigl((|J_b| - |C|) + |C|\bigr)^{K+1} \ge (K+1)(|J_b| - |C|)^K |C| \ge K |C| (|J_b| - |C|)^K$, so
+\[
+\frac{(|J_b| - |C|)^K}{|J_b|^K} \le \frac{|J_b|}{K|C|}.
+\]
+\item[(C5)] For any $f : \Omega \to \N$ and $M > 0$, Markov's inequality gives $\PP(f \ge M) \le \frac{1}{M|\Omega|}\sum_{z \in \Omega} f(z)$.
+\end{enumerate}
+
+\emph{Four bad events.}
+We define four bad events $B_1, B_2, B_3, B_4 \subseteq \Omega$ and show that each has probability at most $1/8$.
+
+\smallskip
+\emph{Event $B_1$ ($B_2$ and shifted-relation codes).}
+Assign each atom in $\Old \sqcup \Lab \sqcup \{\varnothing\}$ a value depending on $z$: $a \in \Old$ has value $a$, $l \in \Lab$ has value $Q z_l$, and $\varnothing$ has value $0$. Let $B_1$ be the union of:
+\begin{itemize}
+\item $B_{1,\mathrm{pair}}$: there exist $p, p' \in (\Old \sqcup \Lab \sqcup \{\varnothing\})^2$ with equal value sums such that some label $l \in \Lab$ occurs with different multiplicities in $p$ and $p'$;
+\item $B_{1,\mathrm{sh}}$: there exist $p, p' \in (\Old \sqcup \Lab)^2$ and $\{c, c'\} \in \Pc$ ($c < c'$) with $\val_z(p) - \val_z(p') = c' - c$ such that some label $l \in \Lab$ occurs with different multiplicities in $p$ and $p'$.
+\end{itemize}
+There are at most $(|\Old| + w K + 1)^4$ choices for $(p, p')$ in $B_{1,\mathrm{pair}}$, and at most $(|\Old| + w K)^4 |\Pc|$ choices for $(p, p', \{c, c'\})$ in $B_{1,\mathrm{sh}}$. In every choice, if $d_l \ne 0$ is the multiplicity difference at $l$, the equality condition is a linear equation in $(z_{l'})_{l' \in \Lab}$ with coefficient $Q d_l \ne 0$ at $z_l$, which by (C1) has probability at most $1/E$. Since $|\Pc| \le \sigma$, inequality~(N1) yields
+\[
+\PP(B_1) \le \frac{(|\Old| + w K + 1)^4 (1 + \sigma)}{E} \le \frac{1}{8}.
+\]
+
+\smallskip
+\emph{Event $B_2$ (collisions among small-label sums).}
+Let $\mathrm{coll}(z)$ count ordered pairs $(\rho, \rho')$ of distinct selections with $y_z(\rho) = y_z(\rho')$, and let $B_2 = \{z \in \Omega : 4\,\mathrm{coll}(z) \ge N\}$. For each $\rho \ne \rho'$, there is a row $r$ with $\rho(r) \ne \rho'(r)$, so the label $(r, \rho(r))$ has coefficient $1$ in $y_z(\rho) - y_z(\rho')$. By (C1), $\PP(y_z(\rho) = y_z(\rho')) \le 1/E$, so the expectation of $\mathrm{coll}$ is at most $N^2/E$. By (C5) with $M = N/4$ and inequality~(N2),
+\[
+\PP(B_2) \le \frac{4 N^2 / E}{N} = \frac{4 N}{E} \le \frac{1}{8}.
+\]
+
+\smallskip
+\emph{Event $B_3$ (congruences modulo $Q^+$).}
+Let $\mathrm{cong}(z)$ count ordered pairs $(\rho, \rho')$ of selections with $Q^+ \mid y_z(\rho) - y_z(\rho')$, and let $B_3 = \{z \in \Omega : 16\,\mathrm{cong}(z) \ge N^2\}$. The $N$ diagonal pairs always count, while for each of the at most $N^2$ off-diagonal pairs $\rho \ne \rho'$, some small label has coefficient $1$ in $y_z(\rho) - y_z(\rho')$, so (C3) gives probability at most $c/E$. Thus the expectation of $\mathrm{cong}$ is at most $N + N^2 c / E$. By (C5) with $M = N^2 / 16$ and inequality~(N3),
+\[
+\PP(B_3) \le \frac{16(N + N^2 c / E)}{N^2} \le \frac{1}{8}.
+\]
+
+\smallskip
+\emph{Lower bound on candidates.}
+Suppose $z \notin B_2 \cup B_3$ and $u \in U$. Let $e$ be the number of selections $\rho$ such that $u - y_z(\rho) \notin J_b$. Since $u - y_z(\rho) \in (4w E, \hi(i)]$, the failure $u - y_z(\rho) \notin J_b$ means that $u - y_z(\rho)$ is not allowed, i.e.\ $Q(u - y_z(\rho)) \equiv b^+ \pmod{Q^+}$. Hence any two such selections $\rho, \rho'$ satisfy $Q \bigl(y_z(\rho) - y_z(\rho')\bigr) \equiv 0 \pmod{Q^+}$, and since $\gcd(Q, Q^+) = 1$, $Q^+ \mid y_z(\rho) - y_z(\rho')$. Therefore $e^2 \le \mathrm{cong}(z) < N^2/16$, so $e < N/4$.
+
+Each of the remaining $N - e$ selections $\rho$ maps to an element $u - y_z(\rho) \in \Cand(u, z)$. If a value $x \in \Cand(u, z)$ has $m_x \ge 1$ preimages among these $N - e$ selections, it contributes $m_x(m_x - 1) \ge m_x - 1$ to $\mathrm{coll}(z)$, so $(N - e) - |\Cand(u, z)| = \sum_{x \in \Cand(u, z)} (m_x - 1) \le \mathrm{coll}(z) < N/4$. Consequently,
+\[
+|\Cand(u, z)| > N - \frac{N}{4} - \frac{N}{4} = \frac{N}{2}.
+\]
+
+\smallskip
+\emph{Event $B_4$ (too many bad targets).}
+For each $u \in U$ and $z \in \Omega$, define three sub-events:
+\begin{itemize}
+\item $P_m(u, z)$: $z \notin B_2 \cup B_3$ and no big label $a \in \{1, \dots, K\}$ has $z_a \in \Cand(u, z)$;
+\item $P_h(u, z)$: there exist a representation $(\rho, a)$ with $y_z(\rho) + z_a = u$, a label $o \in R(\rho, a)$, a code $c' \in (G \sqcup \Lab \sqcup \{\varnothing\})^{w-1}$, and $h \in H$ such that $z_o + \val_z'(c') = h$ (where $\val_z'$ evaluates $g \in G$ as $g$, $l \in \Lab$ as $z_l$, and $\varnothing$ as $0$);
+\item $P_t(u, z)$: the same as $P_h(u, z)$ with $h \in T$ in place of $h \in H$ and at least one slot of $c'$ equal to $\varnothing$.
+\end{itemize}
+Let $B_4$ be the event that more than $|U|/\nu$ targets $u \in U$ satisfy $P_m(u, z) \lor P_h(u, z) \lor P_t(u, z)$. (If $U = \emptyset$, then $B_4 = \emptyset$.)
+
+Fix $u \in U$. Since $B_2$, $B_3$, and $\Cand(u, z)$ depend only on the small labels, conditioning on any small-label assignment outside $B_2 \cup B_3$ gives $|\Cand(u, z)| > N/2 > 0$, so (C4) with $C = \Cand(u, z)$ and inequality~(N4) give
+\[
+\PP\bigl(P_m(u, \cdot)\bigr) \le \frac{2 |J_b|}{K N} = \frac{2 |J_b|}{K^w} \le \frac{2 \hi(i)}{K^w} \le \frac{1}{16 \nu}.
+\]
+
+For $P_h(u, \cdot)$, fix a tuple $(\rho, a, o, c', h)$; there are at most $N K \cdot w (|G| + w K + 1)^{w-1} |H| \le w K^w (|G| + w K + 1)^{w-1} \sigma$ such tuples. Write $R = R(\rho, a)$ (note $|R| = w$), set $\alpha = \mathbf{1}_R$, and set $\beta_l = [l = o] + \#\{\text{slots of } c' \text{ equal to } l\}$. The two conditions $y_z(\rho) + z_a = u$ and $z_o + \val_z'(c') = h$ read $\sum_l \alpha_l z_l = u$ and $\sum_l \beta_l z_l = \tau$ for a constant $\tau$ depending only on $(c', h)$.
+\begin{itemize}
+\item If $\beta_{l'} \ne 0$ for some $l' \notin R$, then $\alpha_o \beta_{l'} - \alpha_{l'} \beta_o = \beta_{l'} \ne 0$.
+\item If $\beta_{l'} = 0$ for all $l' \notin R$ and $\beta$ is not constant on $R$, then there is $o' \in R$ with $\beta_{o'} \ne \beta_o$, so $\alpha_o \beta_{o'} - \alpha_{o'} \beta_o = \beta_{o'} - \beta_o \ne 0$.
+\item If $\beta = t \cdot \mathbf{1}_R$ for some $t \in \N$, then $t = \beta_o \ge 1$ and $w t = \sum_{l \in R} \beta_l = \sum_{l \in \Lab} \beta_l \le 1 + (w - 1) = w$, forcing $t = 1$. Hence every slot of $c'$ is occupied by a label (no $g \in G$, no $\varnothing$), and $\beta = \alpha$, which implies $u = \sum_l \alpha_l z_l = \sum_l \beta_l z_l = h \in H$, contradicting $u \notin H$.
+\end{itemize}
+In the only feasible cases, (C2) yields probability at most $1/E^2$. Summing over all tuples and using~(N5) gives $\PP(P_h(u, \cdot)) \le \frac{1}{32 \nu}$. The identical argument applies to $P_t(u, \cdot)$ (the third case is excluded directly because $\varnothing$ occupies at least one slot of $c'$, so $\sum_l \beta_l < w$), and~(N6) gives $\PP(P_t(u, \cdot)) \le \frac{1}{32 \nu}$.
+
+Thus each $u \in U$ is bad with probability at most $\frac{1}{16\nu} + \frac{1}{32\nu} + \frac{1}{32\nu} = \frac{1}{8\nu}$, so the expected number of bad targets is at most $|U|/(8\nu)$. Applying (C5) with $M = \lfloor |U|/\nu \rfloor + 1 > |U|/\nu$ gives $\PP(B_4) < \frac{|U|/(8\nu)}{|U|/\nu} = \frac{1}{8}$.
+
+\emph{Choice and verification of (i)--(vi).}
+Since $\PP(B_1 \cup B_2 \cup B_3 \cup B_4) \le 4 \cdot \frac{1}{8} = \frac{1}{2} < 1$, we may pick $z \in \Omega \setminus (B_1 \cup B_2 \cup B_3 \cup B_4)$. Define $V$ to be the set of values $z_l$ ($l \in \Lab$) that belong to no multiset $s$ of at most $w$ elements of $G \cup \{z_{l'} : l' \in \Lab\}$ satisfying either ($0 < |s| < w$ and $\Sigma s \in T$) or ($|s| = w$ and $\Sigma s \in H$). Let $\Bad$ be the set of $u \in U$ satisfying $P_m(u, z)$, $P_h(u, z)$, or $P_t(u, z)$.
+
+Every $z_l \in J_s \cup J_b$ is allowed and satisfies $2E < z_l \le \hi(i)$, i.e.\ $\lo(i) < M_Q z_l \le M_Q \hi(i)$, giving (i); and $|V| \le |\Lab| = w K$, giving (ii). Letting $\Lab_V = \{l \in \Lab : z_l \in V\}$ with $\val(l) = Q z_l > 0$, the avoidance of $B_{1,\mathrm{pair}}$ gives $\Old \cup Q V$ is a $B_2$ set via Lemma~\ref{lem:b2}(c), and the avoidance of $B_{1,\mathrm{sh}}$ gives $\Bsh(\Old \cup Q V, \Pc)$ via Lemma~\ref{lem:shift_codes}, proving (iii). Any multiset $s$ in $G \cup V$ violating $\FF(H, T, G \cup V)$ cannot lie wholly in $G$ (since $\FF(H, T, G)$ holds), so it must contain some $z_l \in V \setminus G$, contradicting the filtering definition of $V$; this proves (iv). Since $z \notin B_4$, $|\Bad| \le |U|/\nu$, giving (v). Finally, for any $u \in U \setminus \Bad$, $\neg P_m(u, z)$ and $z \notin B_2 \cup B_3$ ensure that some representation $(\rho, a)$ has $\sum_{o \in R(\rho, a)} z_o = u$. If some $o \in R(\rho, a)$ had $z_o \notin V$, then $z_o$ would belong to a violating multiset $\{z_o\} \cup t'$ with $t'$ a multiset of at most $w - 1$ elements of $G \cup \{z_{l'} : l' \in \Lab\}$; writing $t'$ as a code $c' \in (G \sqcup \Lab \sqcup \{\varnothing\})^{w-1}$ (padded with $\varnothing$ whenever $|t'| < w - 1$, which occurs iff the violation is against $T$) would witness $P_h(u, z)$ or $P_t(u, z)$, contradicting $u \notin \Bad$. Hence $z_o \in V$ for all $o \in R(\rho, a)$, so $u \in w V$, proving (vi).
+\end{proof}
+
+\begin{proposition}[one level]\label{prop:lev}
+Assume the hypotheses of Proposition~\ref{prop:phase} without $U$, strengthening $|\Old| \le \nu^9$ and $|G| \le 2 A_1 K$ to $2|\Old| \le \nu^9$ and $|G| \le A_1 K$. Then there exists a finite set $X \subseteq \N$ of allowed quotients such that:
+\begin{enumerate}
+\item[(i)] $\lo(i) < M_Q z \le M_Q \hi(i)$ for every $z \in X$;
+\item[(ii)] $|X| \le A_1 K$;
+\item[(iii)] $\Old \cup Q X$ is a $B_2$ set and $\Bsh(\Old \cup Q X, \Pc)$ holds;
+\item[(iv)] $\FF(H, T, G \cup X)$;
+\item[(v)] $[\lo(i), \hi(i)] \setminus H \subseteq w X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Set $U_0 = [\lo(i), \hi(i)] \setminus H$, $X_0 = \emptyset$, and $W_0 = U_0$. Recursively for $j = 0, 1, \dots, \gamma$, apply Proposition~\ref{prop:phase} to $\Old_j = \Old \cup Q X_j$, $G_j = G \cup X_j$, and $U = W_j$, and set $X_{j+1} = X_j \cup V_j$ and $W_{j+1} = \Bad_j$. Let us verify the size hypotheses at step $j \le \gamma$: since $|V_r| \le w K$ at each step, $|X_j| \le j w K \le \gamma w K$, so
+\[
+|G_j| \le |G| + |X_j| \le A_1 K + \gamma w K \le 2 A_1 K
+\]
+(as $A_1 = w(\gamma + 1)$), and
+\[
+|\Old_j| \le |\Old| + |X_j| \le \frac{1}{2}\nu^9 + A_1 \nu^8 \le \nu^9
+\]
+by inequality~(St1) (since $2 A_1 \le 2^{i_0} \le \nu$). Proposition~\ref{prop:phase} thus preserves $B_2$, $\Bsh(\cdot, \Pc)$, and $\FF(H, T, \cdot)$ at every step, and gives $\nu |W_{j+1}| \le |W_j|$ and $W_j \setminus W_{j+1} \subseteq w V_j \subseteq w X_{j+1}$. By induction, $\nu^{\gamma + 1} |W_{\gamma + 1}| \le |U_0|$ and $U_0 \setminus W_{\gamma + 1} \subseteq w X_{\gamma + 1}$. Since $i \ge i_0 > \gamma$, we have $|U_0| \le \hi(i) = 2^{\gamma(i+1)} < 2^{i(\gamma+1)} = \nu^{\gamma + 1}$ (Appendix~\ref{rem:const}, step~(a)), forcing $W_{\gamma + 1} = \emptyset$. Taking $X = X_{\gamma + 1}$ yields $|X| \le (\gamma + 1) w K = A_1 K$ and all claimed properties.
+\end{proof}
+
+\begin{proposition}[a run of levels]\label{prop:low}
+Let $i_a \le i_b$ and $\sigma \in \N$ satisfy $C_1(\sigma + 1) \le 2^{i_a}$. Let $T, \Old, G_0 \subseteq \N$ be finite sets and $\Pc$ a finite set of pairs $\{c, c'\} \subseteq \Old \setminus \{0\}$ with $c < c'$ such that:
+\begin{enumerate}
+\item $0 \in \Old$, $\Old$ is a $B_2$ set, and $\Bsh(\Old, \Pc)$ holds;
+\item $|T|, |\Pc| \le \sigma$, $4|\Old| \le 512^{i_a}$, $Q G_0 \subseteq \Old$, $|G_0| \le A_2 \cdot 256^{i_a - 1}$, and $\FF(\emptyset, T, G_0)$.
+\end{enumerate}
+Then there exists a finite set $X \subseteq \N$ of allowed quotients such that:
+\begin{enumerate}
+\item[(i)] $\lo(i_a) < M_Q z \le M_Q \hi(i_b)$ for every $z \in X$;
+\item[(ii)] $|X| \le A_2 \cdot 256^{i_b}$;
+\item[(iii)] $\Old \cup Q X$ is a $B_2$ set and $\Bsh(\Old \cup Q X, \Pc)$ holds;
+\item[(iv)] $\FF(\emptyset, T, G_0 \cup X)$;
+\item[(v)] $[\lo(i_a), \hi(i_b)] \subseteq w X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Set $Y_{i_a - 1} = \emptyset$, and for $j = i_a, i_a + 1, \dots, i_b$ recursively apply Proposition~\ref{prop:lev} at level $j$ with $H = \emptyset$, $T$, $\sigma$, $\Pc$, $\Old_j = \Old \cup Q Y_{j-1}$, and $G_j = G_0 \cup Y_{j-1}$, putting $Y_j = Y_{j-1} \cup X^{(j)}$ where $X^{(j)}$ is the output of Proposition~\ref{prop:lev}. Note that $C_1(\sigma + 1) \le 2^{i_a} \le 2^j$. Using $|X^{(r)}| \le A_1 \cdot 256^r$ for $i_a \le r < j$, we have
+\[
+|Y_{j-1}| \le \sum_{r = i_a}^{j - 1} A_1 \cdot 256^r < \frac{A_1}{255} \cdot 256^j,
+\]
+and hence
+\[
+|G_j| \le |G_0| + |Y_{j-1}| \le 2 A_1 \cdot 256^{i_a - 1} + \frac{A_1}{255} \cdot 256^j \le \Bigl(\frac{2}{256} + \frac{1}{255}\Bigr) A_1 \cdot 256^j < A_1 \cdot 256^j,
+\]
+while by inequality~(St1) ($4 A_1 \le 255 \cdot 2^{i_0} \le 255 \cdot 2^j$),
+\[
+2|\Old_j| \le 2|\Old| + 2|Y_{j-1}| \le \frac{1}{2} \cdot 512^{i_a} + \frac{2 A_1}{255} \cdot 256^j \le \frac{1}{2} \cdot 512^j + \frac{1}{2} \cdot 512^j = 512^j.
+\]
+Hence Proposition~\ref{prop:lev} applies at every level $j$, preserving $B_2$, $\Bsh(\cdot, \Pc)$, and $\FF(\emptyset, T, \cdot)$, and giving $[\lo(j), \hi(j)] \subseteq w X^{(j)}$. Because $\hi(j - 1) = \lo(j)$, induction on $j$ yields $[\lo(i_a), \hi(j)] \subseteq w Y_j$ for all $i_a \le j \le i_b$. Taking $X = Y_{i_b}$ gives
+\[
+|X| \le \sum_{r = i_a}^{i_b} A_1 \cdot 256^r < \frac{256}{255} A_1 \cdot 256^{i_b} \le 2 A_1 \cdot 256^{i_b} = A_2 \cdot 256^{i_b},
+\]
+completing the proof.
+\end{proof}
+
+%======================================================================
+\section{Planting with mixed group sizes}\label{sec:plant}
+%======================================================================
+
+\begin{proposition}[planting]\label{prop:plant}
+Let $i \in \N$, $\nu = 2^i$, and $L = \lo(i)$. Let $b, n \in \N$, let $O, X_s \subseteq \N$ be finite sets, and let $\Kc \subseteq \N \times \{w - 1, w - 2\}$ be a finite set of pairs $\eta = (\kappa, g)$ such that:
+\begin{enumerate}
+\item $64|\Kc| \le Q^+$ and $C_1(1 + |O|)^{w+2}(1 + |\Kc|)^w \le \nu$ (so $i \ge i_0$ and $|O|, |\Kc| \le \nu$);
+\item $b \in O$, $0 < b < Q$, $n \equiv b \pmod Q$, and $b$ is the unique element of $O$ in its residue class modulo $Q$;
+\item $O \cup Q X_s$ is a $B_2$ set, $|X_s| \le A_2 K$, and $n \notin (w + 2)\bigl((O \cup Q X_s) \setminus \{b\}\bigr)$;
+\item every $\eta = (\kappa, g) \in \Kc$ satisfies $(D - \frac{1}{2}) L \le \kappa \le (D + \frac{1}{2}) L$ and
+\begin{equation}\tag{R4}\label{eq:R4}
+\text{there are no } f_1, \dots, f_{w + 2 - g} \in (O \cup Q X_s) \setminus \{b\} \text{ with } f_1 + \dots + f_{w + 2 - g} + Q\kappa = n.
+\end{equation}
+\end{enumerate}
+Then there exists a finite set $P \subseteq \N$ of allowed quotients in $(L, D L)$ such that:
+\begin{enumerate}
+\item[(i)] $|P| \le (w - 1)|\Kc|$;
+\item[(ii)] $\kappa \in g P$ for every $(\kappa, g) \in \Kc$;
+\item[(iii)] $O \cup Q(X_s \cup P)$ is a $B_2$ set;
+\item[(iv)] $n \notin (w + 2)\bigl((O \cup Q(X_s \cup P)) \setminus \{b\}\bigr)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $J$ be the set of allowed quotients in $\bigl(\frac{D - 1/4}{w - 1} L, \frac{D}{w - 1} L\bigr]$. The interval has length $\frac{L}{4(w-1)} \ge \frac{2^{(8w-2)i_0}}{4(w-1)} \ge 8$ (Appendix~\ref{rem:const}), so Lemma~\ref{lem:allowed} ensures $|J| \ge \frac{L}{8(w-1)} > 0$ and at most $\frac{L}{4(w-1)Q^+} + 1$ elements of $J$ in any residue class modulo $Q^+$.
+
+Introduce the planted label set $\Lab_{\mathrm{pl}} = \{(\eta, j) : \eta = (\kappa, g) \in \Kc,\ 1 \le j \le g\}$, of size $|\Lab_{\mathrm{pl}}| \le (w - 1)|\Kc|$, and the free label set $\Lab_{\mathrm{free}} = \{(\eta, j) : \eta = (\kappa, g) \in \Kc,\ 1 \le j \le g - 1\}$ (since $g \ge w - 2 \ge 3$, every group has $g - 1 \ge 2$ free labels). Let $\Omega = J^{\Lab_{\mathrm{free}}}$ with the uniform probability measure $\PP$. For $z \in \Omega$ and $\eta = (\kappa, g) \in \Kc$, define the planted values
+\[
+\ell_z(\eta, j) = z_{(\eta, j)} \quad (1 \le j \le g - 1), \qquad
+\ell_z(\eta, g) = \kappa - \sum_{j=1}^{g-1} z_{(\eta, j)},
+\]
+and set $P_z = \{\ell_z(l) : l \in \Lab_{\mathrm{pl}}\}$. For every $z \in \Omega$ and $\eta = (\kappa, g) \in \Kc$:
+\begin{itemize}
+\item if $1 \le j \le g - 1$, then since $D \ge 2w + 4$ and $w - 1 \ge 4$, we have $\frac{D - 1/4}{w - 1} \ge \frac{2w + 3.75}{w - 1} > 2$, so $2 L < \ell_z(\eta, j) \le \frac{D}{w - 1} L < D L$;
+\item if $g = w - 1$, then $\sum_{j=1}^{w-2} z_{(\eta, j)} \in \bigl(\frac{w-2}{w-1}(D - \frac{1}{4})L,\, \frac{w-2}{w-1} D L\bigr]$, so
+\[
+\ell_z(\eta, w - 1) \ge \Bigl(\frac{D}{w - 1} - \frac{1}{2}\Bigr) L > \frac{3}{2} L > L, \qquad
+\ell_z(\eta, w - 1) < \Bigl(\frac{D}{w - 1} + \frac{3}{4}\Bigr) L < D L;
+\]
+\item if $g = w - 2$, then $\sum_{j=1}^{w-3} z_{(\eta, j)} \in \bigl(\frac{w-3}{w-1}(D - \frac{1}{4})L,\, \frac{w-3}{w-1} D L\bigr]$, and since $w \ge 5$ and $D \ge 64$,
+\[
+\ell_z(\eta, w - 2) \ge \Bigl(\frac{2D}{w - 1} - \frac{1}{2}\Bigr) L > 3 L > L, \qquad
+\ell_z(\eta, w - 2) < \Bigl(\frac{2D}{w - 1} + \frac{3}{4}\Bigr) L \le \Bigl(\frac{D}{2} + \frac{3}{4}\Bigr) L < D L.
+\]
+\end{itemize}
+Thus $P_z \subseteq (L, D L)$ is a set of at most $(w - 1)|\Kc|$ positive integers, and $\sum_{j=1}^g \ell_z(\eta, j) = \kappa$ gives $\kappa \in g P_z$ for every $(\kappa, g) \in \Kc$.
+
+We bound the probabilities of three bad events $P_1, P_2, P_3 \subseteq \Omega$.
+
+\smallskip
+\emph{Event $P_1$ (last value not allowed).}
+Let $P_1$ be the event that $\ell_z(\eta, g)$ is not allowed for some $\eta = (\kappa, g) \in \Kc$. Fix $\eta = (\kappa, g)$; since $g - 1 \ge 2 \ge 1$, fixing $(z_{(\eta, j)})_{2 \le j \le g-1}$ restricts $z_{(\eta, 1)}$ to a single residue class modulo $Q^+$, which meets $J$ in at most $\frac{L}{4(w-1)Q^+} + 1$ points. Dividing by $|J| \ge \frac{L}{8(w-1)}$ and summing over $\Kc$ gives
+\[
+\PP(P_1) \le |\Kc|\Bigl(\frac{2}{Q^+} + \frac{8(w-1)}{L}\Bigr) \le \frac{1}{32} + \frac{1}{32} = \frac{1}{16},
+\]
+since $64|\Kc| \le Q^+$ and $256(w-1)|\Kc| \le 256(w-1)\nu \le \lo(i) = L$ (as $256(w-1) < C_1 \le \nu$ and $L = \nu^{8w-2} \ge \nu^2$).
+
+\smallskip
+\emph{Event $P_2$ ($B_2$ codes failure, signed bound).}
+Let $S = O \cup Q X_s$, and apply the setup of Lemma~\ref{lem:b2}(c) to $S$ and $\Lab_{\mathrm{pl}}$ with $\val_z(l) = Q \ell_z(l) > 0$. Let $P_2$ be the event that some pair $p, p' \in (S \sqcup \Lab_{\mathrm{pl}} \sqcup \{\varnothing\})^2$ has equal value sums while some label occurs with different multiplicities in $p$ and $p'$. Since $|S| \le |O| + |X_s|$ and $|\Lab_{\mathrm{pl}}| \le (w - 1)|\Kc|$, there are at most $\bigl(|O| + |X_s| + (w - 1)|\Kc| + 1\bigr)^4$ pairs $(p, p')$.
+
+Fix such a pair $(p, p')$, let $c, c' : \Lab_{\mathrm{pl}} \to \N$ be its label multiplicity vectors, and set $d = c - c' \ne 0$. Because $p$ and $p'$ have length $2$, we have $\sum_l c(l) \le 2$ and $\sum_l c'(l) \le 2$. We claim that there exist $\eta = (\kappa, g) \in \Kc$ and $1 \le j \le g - 1$ with $d(\eta, j) \ne d(\eta, g)$. Otherwise, $d$ is constant on each group, say $d(\eta, j) = e_\eta$ for all $1 \le j \le g$; picking $\eta = (\kappa, g)$ with $e_\eta \ne 0$, if $e_\eta \ge 1$ then $c(\eta, j) = c'(\eta, j) + e_\eta \ge 1$ for all $1 \le j \le g$, giving $\sum_l c(l) \ge g \ge w - 2 \ge 3 > 2$, while if $e_\eta \le -1$ then $c'(\eta, j) = c(\eta, j) - e_\eta \ge 1$ for all $1 \le j \le g$, giving $\sum_l c'(l) \ge g \ge w - 2 \ge 3 > 2$, a contradiction in both cases.
+
+With $\eta$ and $j \le g - 1$ as in the claim, substituting $\ell_z(\eta, g) = \kappa - \sum_{r=1}^{g-1} z_{(\eta, r)}$ into $\val_z(p) = \val_z(p')$ yields a linear equation in $\Lab_{\mathrm{free}}$ whose coefficient at $z_{(\eta, j)}$ is $Q\bigl(d(\eta, j) - d(\eta, g)\bigr) \ne 0$. Fixing all other coordinates in $\Lab_{\mathrm{free}}$ uniquely determines $z_{(\eta, j)}$, so this pair holds with probability at most $1/|J| \le \frac{8(w-1)}{L}$. By inequality~(N7), $\PP(P_2) \le \frac{1}{8}$.
+
+\smallskip
+\emph{Event $P_3$ (creating a representation of $n$).}
+Let $P_3$ be the event that $n \in (w + 2)\bigl((O \cup Q X_s \cup Q P_z) \setminus \{b\}\bigr)$. Suppose $z \in P_3$ and write $n = f_1 + \dots + f_{w+2}$ with $f_r \in (O \cup Q X_s \cup Q P_z) \setminus \{b\}$. Call a summand $f_r$ \emph{type~1} if $f_r \in O$, \emph{type~2} if $f_r \in (Q X_s) \setminus O$, and \emph{type~3} (planted) otherwise (in which case $f_r \in Q P_z \setminus (O \cup Q X_s)$); let $n_1, n_2, n_3$ be the numbers of summands of types~1, 2, 3, so $n_1 + n_2 + n_3 = w + 2$.
+
+Because $n \notin (w + 2)\bigl((O \cup Q X_s) \setminus \{b\}\bigr)$, we have $n_3 \ge 1$. Every type-2 and type-3 summand is a multiple of $Q$, so the $n_1$ type-1 summands (which belong to $O \setminus \{b\}$) sum to $n \equiv b \pmod Q$. Since $0 < b < Q$ and $b$ is alone in its residue class modulo $Q$ in $O$, we cannot have $n_1 = 0$ or $n_1 = 1$. Hence $n_1 \ge 2$, which implies $n_2 + n_3 \le w$, so $n_2 \le w - 1$ and $n_3 \le w$.
+
+For each $p \in P_z$, pick one label $l_p \in \Lab_{\mathrm{pl}}$ with $\ell_z(l_p) = p$. Packing the type-1, type-2, and type-3 summands into slots padded with $\varnothing$ (value $0$) produces a code
+\[
+(c_1, c_2, c_3) \in (O \sqcup \{\varnothing\})^{w+2} \times (X_s \sqcup \{\varnothing\})^{w-1} \times (\Lab_{\mathrm{pl}} \sqcup \{\varnothing\})^w
+\]
+with planted multiplicities $M(l) = \#\{r : c_3(r) = l\}$ satisfying $1 \le \sum_l M(l) = n_3 \le w$ and
+\[
+\val(c_1) + Q\,\val(c_2) + Q \sum_{l \in \Lab_{\mathrm{pl}}} M(l)\,\ell_z(l) = n.
+\]
+Suppose $M$ were constant on every group $\eta = (\kappa, g) \in \Kc$, say $M(\eta, j) = m_\eta \in \N$ for $1 \le j \le g$. Then $1 \le \sum_{\eta = (\kappa, g) \in \Kc} g \, m_\eta = n_3 \le w$. Because $g \ge w - 2$ for every $\eta \in \Kc$ and $2(w - 2) > w$ (using $w \ge 5$), at most one $m_\eta$ can be nonzero, and that $m_\eta$ must equal $1$. Hence there is a unique group $\eta_0 = (\kappa_0, g_0) \in \Kc$ with $m_{\eta_0} = 1$ and $m_\eta = 0$ for $\eta \ne \eta_0$. Then $n_3 = g_0$, and the remaining $n_1 + n_2 = w + 2 - g_0$ summands belong to $(O \cup Q X_s) \setminus \{b\}$ and sum to $n - Q \kappa_0$, contradicting~\eqref{eq:R4} for $\eta_0$.
+
+Consequently, for any code $(c_1, c_2, c_3)$ arising from $z \in P_3$, there exist $\eta = (\kappa, g) \in \Kc$ and $1 \le j \le g - 1$ with $M(\eta, j) \ne M(\eta, g)$. Fixing the code $(c_1, c_2, c_3)$ and substituting $\ell_z(\eta, g) = \kappa - \sum_{r=1}^{g-1} z_{(\eta, r)}$ makes $z_{(\eta, j)}$ appear with nonzero coefficient $Q\bigl(M(\eta, j) - M(\eta, g)\bigr)$, so a fixed code satisfies the equation with probability at most $1/|J| \le \frac{8(w-1)}{L}$. There are at most $(|O| + 1)^{w+2} (|X_s| + 1)^{w-1} \bigl((w-1)|\Kc| + 1\bigr)^w$ such codes, so inequality~(N8) yields $\PP(P_3) \le \frac{1}{8}$.
+
+\smallskip
+\emph{Conclusion.}
+Since $\PP(P_1 \cup P_2 \cup P_3) \le \frac{1}{16} + \frac{1}{8} + \frac{1}{8} = \frac{5}{16} < 1$, there exists $z \in \Omega \setminus (P_1 \cup P_2 \cup P_3)$. Setting $P = P_z$ gives a set of allowed quotients in $(L, D L)$ satisfying (i)--(ii), Lemma~\ref{lem:b2}(c) gives (iii) since $z \notin P_2$, and $z \notin P_3$ gives (iv).
+\end{proof}
+
+%======================================================================
+\section{The stage}\label{sec:stage}
+%======================================================================
+
+\begin{definition}[state]\label{def:state}
+Fix $T_0 \in \N$. A \emph{state} is a tuple $(O, v, b, Q, i_a, \Pc)$ with $O \subseteq \N$ finite, $v, b, Q, i_a \in \N$, and $\Pc$ a finite set of pairs $\{c, c'\} \subseteq O \setminus \{0\}$ with $c < c'$, such that:
+\begin{enumerate}
+\item[(S1)] $0 \in O \subseteq [0, v]$;
+\item[(S2)] $O$ is a $B_2$ set and $\Bsh(O, \Pc)$ holds;
+\item[(S3)] $[T_0, v] \subseteq k O$;
+\item[(S4)] $b \in O$, $0 < b < Q$, and $b$ is the only element of $O$ in its residue class modulo $Q$;
+\item[(S5)] $\Pc$ consists of one pair $\{c, c'\}$ in each residue class $r \in [0, Q) \setminus \{b\}$, and every $\{c, c'\} \in \Pc$ satisfies $0 < c < c'$ and $4c, 4c' \le v$ (so $|\Pc| = Q - 1$);
+\item[(S6)] $Q \ge 1024$;
+\item[(S7)] $4 Q \lo(i_a) \le 3v \le 6 \Lambda Q \lo(i_a)$;
+\item[(S8)] $4|O| \le 512^{i_a}$;
+\item[(S9)] $C_1 \le 2^{i_a}$ (equivalently, $i_a \ge i_0$).
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[one stage]\label{prop:stage}
+Let $(O, v, b, Q, i_a, \Pc)$ be a state and let $b^+ \in O$ be nonzero. Then there exist $n_b \in \N$ and a state $(O^+, v^+, b^+, Q^+, i_a^+, \Pc^+)$ such that:
+\begin{enumerate}
+\item[(a)] $v \le n_b$;
+\item[(b)] $O \subseteq O^+$;
+\item[(c)] $v < \cst x$ for every $x \in O^+ \setminus O$;
+\item[(d)] $\cst n_b < v^+$;
+\item[(e)] $n_b \notin (k + 1)\bigl(\{x \in O^+ : x \le n_b\} \setminus \{b\}\bigr)$.
+\end{enumerate}
+\end{proposition}
+
+The remainder of this section proves Proposition~\ref{prop:stage}. Fix the state $(O, v, b, Q, i_a, \Pc)$ and the nonzero element $b^+ \in O$, and write $O' = O \setminus \{b\}$. By~(S7) and~(S9), we have $4Q \le 4 Q \lo(i_a) \le 3v$, so $4b < 4Q \le 3v$ and $\lo(i_a) \le v$; moreover $i_a \ge i_0$.
+
+\subsection{Next modulus, initial filler run, and the batch of fresh heads}
+Set $Q^+ = v Q + 1$. Then $\gcd(Q, Q^+) = 1$, $Q^+ > v \ge b^+$, and $Q^+ \ge 1024$. Throughout this section, \emph{allowed} refers to the parameters $(Q, Q^+, b^+)$.
+
+Choose an integer $m_0 \ge i_a + 2$ large enough that
+\begin{equation}\label{eq:m0}
+2^{m_0 + 1} \ge C_1\bigl((2|O|)^5 + 1\bigr).
+\end{equation}
+First, apply Proposition~\ref{prop:low} on levels $i_a, \dots, m_0$ with $\sigma = 0$, $T = \emptyset$, $\Pc_{\mathrm{sh}} = \emptyset$, $G_0 = \emptyset$, and $\Old = O$ (whose hypotheses hold by~(S2), (S8), and~(S9)). We obtain a finite set $X_1^{\le m_0}$ of allowed quotients with $\lo(i_a) < M_Q z \le M_Q \hi(m_0)$ for all $z \in X_1^{\le m_0}$, $|X_1^{\le m_0}| \le A_2 \cdot 256^{m_0}$, $O \cup Q X_1^{\le m_0}$ a $B_2$ set, and $[\lo(i_a), \hi(m_0)] \subseteq w X_1^{\le m_0}$.
+
+Next, list the classes $[0, Q) \setminus \{b\}$ in increasing order as $r_1 < r_2 < \dots < r_{Q-1}$, and construct a batch of $Q - 1$ fresh heads $\Heads = \{h_{r_1}, \dots, h_{r_{Q-1}}\}$ sequentially. Put $B_0 = O \cup Q X_1^{\le m_0}$. For $t = 1, \dots, Q - 1$, let
+\[
+M_{t-1} = \max\bigl(B_{t-1} \cup \{w Q \hi(m_0)\}\bigr).
+\]
+Since $\gcd(Q, Q^+) = 1$, the Chinese remainder theorem provides a unique residue class $u_t \bmod (Q Q^+)$ satisfying
+\[
+u_t \equiv r_t \pmod Q \qquad\text{and}\qquad u_t \equiv b^+ + 1 \pmod{Q^+}.
+\]
+Let $h_{r_t}$ be the least integer in the residue class $u_t \bmod (Q Q^+)$ strictly greater than $6 M_{t-1}$, and set $B_t = B_{t-1} \cup \{h_{r_t}\}$. Put
+\[
+O_{\mathrm{ext}} = O \cup \Heads, \qquad O_{\mathrm{ext}}' = O_{\mathrm{ext}} \setminus \{b\}, \qquad h_{\max} = h_{r_{Q-1}} = \max O_{\mathrm{ext}}.
+\]
+Let us record the properties of $\Heads$ and $O_{\mathrm{ext}}$:
+\begin{enumerate}
+\item By~(S7) and $m_0 \ge i_a + 2$, we have $v \le 2 \Lambda Q \lo(i_a) = 2 Q \lo(i_a + 1) < w Q \lo(m_0 + 1) = w Q \hi(m_0)$, and every element of $O \cup Q X_1^{\le m_0}$ is at most $\max\{v, Q \hi(m_0)\} \le w Q \hi(m_0)$. Hence $h_{r_1} < \dots < h_{r_{Q-1}}$ satisfy
+\[
+h_{r_1} > 6 w Q \hi(m_0) > 6v \qquad\text{and}\qquad h_{r_t} > 6 \max\bigl(O \cup Q X_1^{\le m_0} \cup \{h_{r_1}, \dots, h_{r_{t-1}}\}\bigr).
+\]
+\item Inductively by Lemma~\ref{lem:b2}(b), $O_{\mathrm{ext}} \cup Q X_1^{\le m_0}$ (and hence $O_{\mathrm{ext}}$) is a $B_2$ set.
+\item Since $h_r \equiv r \not\equiv b \pmod Q$, $b$ remains the sole element of $O_{\mathrm{ext}}$ in its class modulo $Q$. Since $Q^+ \ge 1024 > 1$, every $h_r \equiv b^+ + 1 \not\equiv b^+ \pmod{Q^+}$.
+\item The shifted-relation property $\Bsh(O_{\mathrm{ext}}, \Pc)$ holds: if $\{c, c'\} \in \Pc$ ($0 < c < c' \le v/4 < h_{r_1}/6$) and $c_1 + c_2 + c' = c_3 + c_4 + c$ with $c_1, \dots, c_4 \in O_{\mathrm{ext}}$, then Lemma~\ref{lem:lac} with $r = 3$ (factor $6 > 3$), $B = O$, and $H_0 = \Heads$ shows that every head appears equally often in $\{c_1, c_2\}$ and $\{c_3, c_4\}$. Cancelling all heads leaves either $c' = c$ (impossible), or $c_2 + c' = c_4 + c$ in $O$ (which, as in the $u = 1$ case of Lemma~\ref{lem:shift_codes}, forces $c_2 = c$ and $c_4 = c'$ by $B_2$ of $O$ and $0 < c < c'$), or a relation in $O$ (settled by $\Bsh(O, \Pc)$); thus $\{c_1, c_2, c'\} = \{c_3, c_4, c\}$ in all cases.
+\item By~(S5), $|O| \ge 2(Q - 1) + 1$, so $|O_{\mathrm{ext}}| = |O| + Q - 1 < \frac{3}{2}|O| < 2|O|$.
+\end{enumerate}
+
+For each $c \in O_{\mathrm{ext}}'$ with $-c \not\equiv b \pmod Q$, let $h(c)$ be the unique element of $\Heads$ with $h(c) \equiv -c \pmod Q$. Also fix once and for all a pair of distinct heads $h_1^*, h_2^* \in \Heads$ with $h_1^* + h_2^* \equiv b \pmod Q$: since $Q \ge 1024 > 4$, the maps $r_1 \mapsto r_1 \bmod Q$ and $r_1 \mapsto 2r_1 \bmod Q$ are injective on $\{1, 2, 3\}$, so at least one $r_1 \in \{1, 2, 3\}$ satisfies $r_1 \not\equiv b \pmod Q$ and $2r_1 \not\equiv b \pmod Q$; choosing $r_2 = (b - r_1) \bmod Q$ gives $r_2 \not\equiv b \pmod Q$ (as $r_1 \not\equiv 0$) and $r_2 \ne r_1$, so $h_1^* = h_{r_1}$ and $h_2^* = h_{r_2}$ work.
+
+\subsection{The extra filter $F$, target $n_b$, and post-head filler levels}
+Before choosing $m$, define $F$ to be the set of all integers $y > 2w \hi(m_0)$ such that $Q y$ equals at least one of the following expressions with $c, c_1, c_2, f_1, f_2, f_3 \in O_{\mathrm{ext}}'$:
+\begin{enumerate}
+\item[(F1)] $b + c + h(c) - f_1 - f_2$, where $-c \not\equiv b \pmod Q$;
+\item[(F2)] $b + c + h_1^* + h_2^* - f_1 - f_2 - f_3$ or $b + c + h_1^* + h_2^* - f_1 - f_2$, where $-c \equiv b \pmod Q$;
+\item[(F3)] $c_1 + c_2 + h_1^* + h_2^* - b - f_1 - f_2$, where $c_1 + c_2 \equiv b \pmod Q$.
+\end{enumerate}
+Because $|O_{\mathrm{ext}}| \ge Q \ge 1024$, we have $|F| \le 2|O_{\mathrm{ext}}|^4 + 2|O_{\mathrm{ext}}|^3 \le |O_{\mathrm{ext}}|^5 < (2|O|)^5$, and hence~\eqref{eq:m0} gives $C_1(|F| + 1) \le 2^{m_0 + 1}$. Furthermore, $\FF(\emptyset, F, X_1^{\le m_0})$ holds because every nonempty multiset of fewer than $w$ elements of $X_1^{\le m_0}$ has sum at most $(w - 1)\hi(m_0) < 2w \hi(m_0) < \min F$.
+
+Now choose an integer $m \ge m_0 + 1$ such that
+\begin{equation}\label{eq:m}
+2^{m+1} \ge \max\Bigl\{ C_1(1 + |O_{\mathrm{ext}}|)^{w+2}(1 + |O_{\mathrm{ext}}| + |O_{\mathrm{ext}}|^2)^w,\ C_1\bigl(|O_{\mathrm{ext}}|^{w+2} + |O_{\mathrm{ext}}|^5 + 1\bigr),\ 8(w+2) h_{\max},\ (w-1)(|O_{\mathrm{ext}}| + |O_{\mathrm{ext}}|^2) + 2 Q^+,\ C_1 Q^+ \Bigr\}.
+\end{equation}
+Set $L = \lo(m + 1)$ and define the private target $n_b = Q \cdot D L + b$. Since $L = 2^{\gamma(m+1)} \ge 2^{m+1} \ge 8(w+2) h_{\max}$ and $D \ge 64$, we have $n_b \equiv b \pmod Q$ and $n_b > Q L > 8(w+2) h_{\max} > (w + 2) v$. Define the stage avoidance sets
+\[
+H = \{y \in \N : Q y + c_1 + c_2 = n_b \text{ for some } c_1, c_2 \in O_{\mathrm{ext}}'\}, \qquad
+T_{\mathrm{stage}} = \{y \in \N : Q y + t = n_b \text{ for some } t \in (w + 2) O_{\mathrm{ext}}\}.
+\]
+Clearly $|H| \le |O_{\mathrm{ext}}|^2$ and $|T_{\mathrm{stage}}| \le |O_{\mathrm{ext}}|^{w+2}$; since $0 \in O_{\mathrm{ext}}$, any multiset $\Gamma$ of at most $w + 2$ elements of $O_{\mathrm{ext}}'$ with $Q y + \Sigma \Gamma = n_b$ satisfies $\Sigma \Gamma \in (w + 2) O_{\mathrm{ext}}$, so $y \in T_{\mathrm{stage}}$.
+
+Next, apply Proposition~\ref{prop:low} on levels $m_0 + 1, \dots, m$ with $\sigma = |F|$, $T = F$, $\Pc_{\mathrm{sh}} = \emptyset$, $\Old = O_{\mathrm{ext}} \cup Q X_1^{\le m_0}$, and $G_0 = X_1^{\le m_0}$. The hypotheses hold because $C_1(|F| + 1) \le 2^{m_0 + 1}$, $|G_0| \le A_2 \cdot 256^{m_0}$, $\FF(\emptyset, F, G_0)$ holds, and inequality~(St1) yields $4|\Old| \le 6|O| + 4 A_2 \cdot 256^{m_0} \le \frac{3}{2} \cdot 512^{i_a} + 4 A_2 \cdot 256^{m_0} \le 512^{m_0 + 1}$ (as $m_0 \ge i_a + 2$). Let $X_1^{> m_0}$ be the resulting set of allowed quotients, and set $X_1 = X_1^{\le m_0} \cup X_1^{> m_0}$. Then $|X_1^{> m_0}| \le A_2 \cdot 256^m$, $O_{\mathrm{ext}} \cup Q X_1$ is a $B_2$ set, $\FF(\emptyset, F, X_1)$ holds, $[\lo(m_0 + 1), L] \subseteq w X_1^{> m_0}$, and
+\[
+|X_1| \le A_2 \cdot 256^{m_0} + A_2 \cdot 256^m \le \frac{2 A_2}{256} \cdot 256^{m+1} < A_1 \cdot 256^{m+1}
+\]
+(since $A_2 = 2 A_1$). Every $z \in X_1$ satisfies $z \le \hi(m) = L$, whereas every $y \in H \cup T_{\mathrm{stage}}$ satisfies
+\[
+Q y \ge n_b - (w + 2) h_{\max} = Q D L + b - (w + 2) h_{\max} > Q(D - 1) L > w Q L
+\]
+(because $(w+2) h_{\max} < Q L$ by~\eqref{eq:m} and $D - 1 \ge 2w + 3 > w$). Hence $y > w L$, so $\FF(H, T_{\mathrm{stage}}, X_1)$ holds by size; combined with $\FF(\emptyset, F, X_1)$, we obtain $\FF(H, T_{\mathrm{stage}} \cup F, X_1)$.
+
+Now apply Proposition~\ref{prop:lev} at level $m + 1$ with $\sigma = |O_{\mathrm{ext}}|^{w+2} + |O_{\mathrm{ext}}|^5$, $H$, $T = T_{\mathrm{stage}} \cup F$, $\Pc_{\mathrm{sh}} = \emptyset$, $\Old = O_{\mathrm{ext}} \cup Q X_1$, and $G = X_1$. The hypotheses hold by~\eqref{eq:m} and inequality~(St1) ($2|\Old| \le 3|O| + 2|X_1| \le 512^{m+1}$). We obtain allowed quotients $X_2$ with $\lo(m+1) < M_Q z \le M_Q \hi(m+1)$, $|X_2| \le A_1 \cdot 256^{m+1}$, $S_2 = O_{\mathrm{ext}} \cup Q(X_1 \cup X_2)$ a $B_2$ set, $\FF(H, T_{\mathrm{stage}} \cup F, X_1 \cup X_2)$, and $[L, \hi(m+1)] \setminus H \subseteq w X_2$. Note that $|X_1 \cup X_2| \le A_1 \cdot 256^{m+1} + A_1 \cdot 256^{m+1} = A_2 \cdot 256^{m+1}$.
+
+\begin{lemma}[residue trap]\label{lem:trap}
+With $S_2 = O_{\mathrm{ext}} \cup Q(X_1 \cup X_2)$, we have $n_b \notin (w + 2)(S_2 \setminus \{b\})$.
+\end{lemma}
+
+\begin{proof}
+Suppose $n_b = f_1 + \dots + f_{w+2}$ with $f_j \in S_2 \setminus \{b\}$, and let $\Gamma$ be the multiset of summands lying in $O_{\mathrm{ext}}'$. Every remaining summand lies in $Q(X_1 \cup X_2)$, so $\Sigma \Gamma \equiv n_b \equiv b \pmod Q$. Since $0 < b < Q$ and $b$ is alone modulo $Q$ in $O_{\mathrm{ext}}$, we have $|\Gamma| \notin \{0, 1\}$. If $|\Gamma| = w + 2$, then $n_b = \Sigma \Gamma \le (w + 2) h_{\max} < n_b$, impossible. Thus $2 \le |\Gamma| \le w + 1$. If $|\Gamma| = 2$, the $w$ quotients of the remaining summands sum to some $y \in H$; if $3 \le |\Gamma| \le w + 1$, the $w + 2 - |\Gamma| \in [1, w - 1]$ quotients sum to some $y \in T_{\mathrm{stage}}$. Both contradict $\FF(H, T_{\mathrm{stage}} \cup F, X_1 \cup X_2)$.
+\end{proof}
+
+\subsection{Planting groups and verification of \eqref{eq:R4}}
+Define the set of planting groups $\Kc \subseteq \N \times \{w - 1, w - 2\}$ as follows:
+\begin{itemize}
+\item \emph{Type~1:} for each $c \in O_{\mathrm{ext}}'$ with $-c \not\equiv b \pmod Q$, put $\kappa_1(c) = D L - (c + h(c))/Q$ and include $(\kappa_1(c), w - 1) \in \Kc$; then $Q\kappa_1(c) + b + c + h(c) = n_b$.
+\item \emph{Type~$1'$:} for each $c \in O_{\mathrm{ext}}'$ with $-c \equiv b \pmod Q$, put $\kappa_1'(c) = D L - (c + h_1^* + h_2^*)/Q$ and include $(\kappa_1'(c), w - 2) \in \Kc$; then $Q\kappa_1'(c) + b + c + h_1^* + h_2^* = n_b$.
+\item \emph{Type~2:} for each pair $c_1, c_2 \in O_{\mathrm{ext}}'$ ($c_1 = c_2$ allowed) with $c_1 + c_2 \equiv b \pmod Q$, put $\kappa_2(c_1, c_2) = D L + (2b - c_1 - c_2 - h_1^* - h_2^*)/Q$ and include $(\kappa_2(c_1, c_2), w - 1) \in \Kc$; then $Q\kappa_2(c_1, c_2) + c_1 + c_2 + h_1^* + h_2^* = n_b + b$.
+\end{itemize}
+By construction, $|\Kc| \le |O_{\mathrm{ext}}| + |O_{\mathrm{ext}}|^2$, and every $(\kappa, g) \in \Kc$ is an integer. Let us bound $|\kappa - D L|$: in Type~1, $0 \le c + h(c) \le 2 h_{\max}$; in Type~$1'$, $0 \le c + h_1^* + h_2^* \le 3 h_{\max}$; in Type~2, $-4 h_{\max} \le 2b - c_1 - c_2 - h_1^* - h_2^* < 2Q < 2 h_{\max}$. Since $4 h_{\max} < \frac{1}{2} Q L$ by~\eqref{eq:m}, we have $(D - \frac{1}{2}) L \le \kappa \le (D + \frac{1}{2}) L$ for all $(\kappa, g) \in \Kc$.
+
+\begin{lemma}[verification of \eqref{eq:R4}]\label{lem:R4}
+Every $(\kappa, g) \in \Kc$ satisfies condition~\eqref{eq:R4} for $O_{\mathrm{ext}}$ and $X_s = X_1 \cup X_2$: there are no $f_1, \dots, f_{w + 2 - g} \in S_2 \setminus \{b\}$ with $f_1 + \dots + f_{w + 2 - g} + Q\kappa = n_b$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that such $f_1, \dots, f_{w+2-g} \in S_2 \setminus \{b\}$ exist. Put $X_{\mathrm{post}} = X_1^{> m_0} \cup X_2$. The equation reads:
+\begin{itemize}
+\item \emph{Type~1 ($g = w - 1$):} $f_1 + f_2 + f_3 = b + c + h(c)$, with $c \in O_{\mathrm{ext}}'$, $-c \not\equiv b \pmod Q$;
+\item \emph{Type~$1'$ ($g = w - 2$):} $f_1 + f_2 + f_3 + f_4 = b + c + h_1^* + h_2^*$, with $c \in O_{\mathrm{ext}}'$, $-c \equiv b \pmod Q$;
+\item \emph{Type~2 ($g = w - 1$):} $f_1 + f_2 + f_3 + b = c_1 + c_2 + h_1^* + h_2^*$, with $c_1, c_2 \in O_{\mathrm{ext}}'$, $c_1 + c_2 \equiv b \pmod Q$.
+\end{itemize}
+In all three types, $f_1 + \dots + f_{w+2-g} \equiv b \pmod Q$. Every element of $S_2 \setminus O_{\mathrm{ext}}$ is divisible by $Q$, and $b$ is alone modulo $Q$ in $O_{\mathrm{ext}}$ and excluded from $\{f_j\}$, so at least two of the $f_j$ belong to $O_{\mathrm{ext}}'$. Consequently, at most one $f_j$ lies outside $O_{\mathrm{ext}}$ in Types~1 and~2, and at most two $f_j$ lie outside $O_{\mathrm{ext}}$ in Type~$1'$.
+
+Write each $f_j \notin O_{\mathrm{ext}}$ as $Q z$ with $z \in X_1 \cup X_2$, choosing $z \in X_1^{\le m_0}$ whenever $z \in X_1^{\le m_0}$, and $z \in X_{\mathrm{post}} \setminus X_1^{\le m_0}$ otherwise. Notice that every element $z \in X_{\mathrm{post}}$ belongs to level $m_0 + 1$ or higher, so by~(S7), $m_0 \ge i_a + 2$, and step~(b) ($\Lambda / M_Q \ge D + 1 > 4$),
+\begin{equation}\label{eq:qz2v}
+Q z > Q \frac{\lo(m_0 + 1)}{M_Q} \ge \frac{\Lambda^3}{M_Q} Q \lo(i_a) = \frac{\Lambda^2}{2 M_Q} \bigl(2 \Lambda Q \lo(i_a)\bigr) > 2 v.
+\end{equation}
+
+\smallskip
+\emph{Case I: No summand $f_j$ comes from $Q(X_{\mathrm{post}} \setminus X_1^{\le m_0})$.}
+Then every term on both sides lies in $(O \cup Q X_1^{\le m_0}) \cup \Heads$. Since each side has at most $4$ terms and every head $h_r$ exceeds $6\max\bigl(O \cup Q X_1^{\le m_0} \cup \{h' \in \Heads : h' < h_r\}\bigr)$, Lemma~\ref{lem:lac} with $r = 4$ (factor $6 > 4$) forces every head to occur with the same multiplicity on both sides. Cancelling all heads leaves an equality in the $B_2$ set $O \cup Q X_1^{\le m_0}$ (remember $b \in O$ is not a head, whereas $c$ or $c_1, c_2$ may be heads or elements of $O'$, including $0$ or translators, and heads may coincide with $h(c)$, $h_1^*$, or $h_2^*$):
+\begin{itemize}
+\item \emph{Type~1:} If $c \in \Heads$, then the RHS has two heads $c, h(c)$ (possibly $c = h(c)$ when $2c \equiv 0 \pmod Q$, in which case $c$ has multiplicity $2$). Both heads cancel against two of $f_1, f_2, f_3$, leaving $f_1 = b$, contradicting $f_1 \ne b$. If $c \in O'$, then cancelling $h(c)$ leaves $f_1 + f_2 = b + c$ in $O \cup Q X_1^{\le m_0}$ (allowing $f_1 = f_2$, $f_1 = 0$, or $c = 0$). Since $b > 0$, Lemma~\ref{lem:b2}(a) applied to $\{f_1, f_2\}$ and $\{b, c\}$ yields $b \in \{f_1, f_2\}$, contradicting $f_1, f_2 \ne b$.
+\item \emph{Type~$1'$:} If $c \in \Heads$, the RHS has three heads $c, h_1^*, h_2^*$ (counted with multiplicity); cancelling all three against $\{f_1, f_2, f_3, f_4\}$ leaves $f_1 = b$, impossible. If $c \in O'$, cancelling $h_1^*, h_2^*$ leaves $f_1 + f_2 = b + c$ in $O \cup Q X_1^{\le m_0}$; as above, Lemma~\ref{lem:b2}(a) gives $b \in \{f_1, f_2\}$, contradiction.
+\item \emph{Type~2:} If both $c_1, c_2 \in \Heads$, the RHS has $4$ heads while the LHS has at most $3$ heads (as $b \notin \Heads$), contradicting Lemma~\ref{lem:lac}. If exactly one of $c_1, c_2$ is in $\Heads$ (say $c_1 \in \Heads$ and $c_2 \in O'$), all $3$ heads cancel against $f_1, f_2, f_3$, leaving $b = c_2$, contradicting $c_2 \in O_{\mathrm{ext}}'$. If $c_1, c_2 \in O'$, cancelling $h_1^*, h_2^*$ leaves $f_1 + b = c_1 + c_2$ in $O \cup Q X_1^{\le m_0}$; since $b > 0$, Lemma~\ref{lem:b2}(a) yields $b \in \{c_1, c_2\}$ (even when $f_1 = 0$, $c_1 = 0$, $c_2 = 0$, or $c_1 = c_2$), contradicting $c_1, c_2 \in O_{\mathrm{ext}}'$.
+\end{itemize}
+
+\smallskip
+\emph{Case II: At least one summand $f_j$ comes from $Q(X_{\mathrm{post}} \setminus X_1^{\le m_0})$.}
+By the residue count above, at least two of the $f_j$ lie in $O_{\mathrm{ext}}'$. Separating the $Q$-multiples from the $O_{\mathrm{ext}}$ terms, there are three subcases:
+\begin{itemize}
+\item[(IIa)] In Types~1 and~2, or in Type~$1'$ when three $f_j$ lie in $O_{\mathrm{ext}}'$, exactly one summand is $Q z$ with $z \in X_{\mathrm{post}} \setminus X_1^{\le m_0}$. Write $Q z = \Sigma_{\mathrm{RHS}} - \Sigma_{\mathrm{LHS}, O_{\mathrm{ext}}}$, where $\Sigma_{\mathrm{RHS}}$ and $\Sigma_{\mathrm{LHS}, O_{\mathrm{ext}}}$ are sums of at most $4$ elements of $O_{\mathrm{ext}}$ (explicitly: $b + c + h(c) - (f_1 + f_2)$, $b + c + h_1^* + h_2^* - (f_1 + f_2 + f_3)$, or $c_1 + c_2 + h_1^* + h_2^* - (b + f_1 + f_2)$).
+\item[(IIb)] In Type~$1'$, two summands $f_1, f_2 \in O_{\mathrm{ext}}'$, one summand is $Q z_1$ with $z_1 \in X_1^{\le m_0}$, and one summand is $Q z$ with $z \in X_{\mathrm{post}} \setminus X_1^{\le m_0}$. Then $Q(z_1 + z) = b + c + h_1^* + h_2^* - (f_1 + f_2)$.
+\item[(IIc)] In Type~$1'$, two summands $f_1, f_2 \in O_{\mathrm{ext}}'$, and two summands are $Q z_1, Q z$ with $z_1, z \in X_{\mathrm{post}} \setminus X_1^{\le m_0}$. Then again $Q(z_1 + z) = b + c + h_1^* + h_2^* - (f_1 + f_2)$.
+\end{itemize}
+In all three subcases, write the equation as $Q y = \Sigma_{\mathrm{RHS}} - \Sigma_{\mathrm{LHS}, O_{\mathrm{ext}}}$ where $y = z$ in (IIa) and $y = z_1 + z$ in (IIb)--(IIc), and note that $y > 0$ is a sum of $1$ or $2$ elements of $X_1 \cup X_2$ (with $1, 2 < w$ because $w \ge 5$). Compare the multisets of heads in $\Sigma_{\mathrm{RHS}}$ and $\Sigma_{\mathrm{LHS}, O_{\mathrm{ext}}}$, and cancel every head appearing in both:
+\begin{enumerate}
+\item \emph{No uncancelled heads remain in either sum.} Then $\Sigma_{\mathrm{RHS}}$ (after cancellation) consists solely of at most $2$ elements of $O$ (namely $b + c$ or $c_1 + c_2$, each at most $2v$), while $\Sigma_{\mathrm{LHS}, O_{\mathrm{ext}}}$ is nonnegative, so $Q z \le Q y \le 2v$, contradicting~\eqref{eq:qz2v}.
+\item \emph{Some uncancelled head remains, and the largest uncancelled head $h^*$ lies on $\Sigma_{\mathrm{LHS}, O_{\mathrm{ext}}}$.} Since every element of $O_{\mathrm{ext}}$ smaller than $h^*$ is at most $h^*/6$ and $\Sigma_{\mathrm{RHS}}$ has at most $4$ terms, we obtain $\Sigma_{\mathrm{RHS}} - \Sigma_{\mathrm{LHS}, O_{\mathrm{ext}}} \le 4(h^*/6) - h^* = -h^*/3 < 0$, contradicting $Q y > 0$.
+\item \emph{Some uncancelled head remains, and the largest uncancelled head $h^*$ lies on $\Sigma_{\mathrm{RHS}}$.} Then $\Sigma_{\mathrm{RHS}} - \Sigma_{\mathrm{LHS}, O_{\mathrm{ext}}} \ge h^* - 4(h^*/6) = h^*/3 \ge h_{r_1}/3 > 2 w Q \hi(m_0)$. Consequently $y > 2w \hi(m_0)$, so $y \in F$ by~(F1)--(F3). Since $y$ is a sum of $1$ or $2 < w$ elements of $X_1 \cup X_2$, this contradicts $\FF(H, T_{\mathrm{stage}} \cup F, X_1 \cup X_2)$.
+\end{enumerate}
+Every case leads to a contradiction, proving~\eqref{eq:R4}.
+\end{proof}
+
+Apply Proposition~\ref{prop:plant} at level $m + 1$ with $O_{\mathrm{ext}}$, $X_s = X_1 \cup X_2$, $\Kc$, and $n = n_b$. Its hypotheses hold: $64|\Kc| \le 64(|O_{\mathrm{ext}}| + |O_{\mathrm{ext}}|^2) \le \lo(i_a) < Q^+$ by inequality~(St2) and~(S7); $C_1(1 + |O_{\mathrm{ext}}|)^{w+2}(1 + |\Kc|)^w \le 2^{m+1}$ by~\eqref{eq:m}; $|X_s| \le A_2 \cdot 256^{m+1}$; and Lemmas~\ref{lem:trap} and~\ref{lem:R4}. Thus Proposition~\ref{prop:plant} produces a finite set $P$ of allowed quotients in $(L, D L)$ with $|P| \le (w - 1)|\Kc|$, $\kappa \in g P$ for every $(\kappa, g) \in \Kc$, $S_3 = O_{\mathrm{ext}} \cup Q(X_1 \cup X_2 \cup P)$ a $B_2$ set, and $n_b \notin (w + 2)(S_3 \setminus \{b\})$.
+
+\subsection{Translators, upper run $X_3$, coverage, and the next state}
+Apply Lemma~\ref{lem:tr} with $S = S_3$, $q = Q^+$, $M = n_b$, and $R = [0, Q^+) \setminus \{b^+\}$. We obtain a set $\Tr$ with $|\Tr| \le 2 Q^+$, every $x \in \Tr$ exceeding $n_b$ and satisfying $x \not\equiv b^+ \pmod{Q^+}$, a pair $\{c_r, c_r'\}$ ($0 < c_r < c_r'$) in $\Tr$ for each $r \in R$, $S_3 \cup \Tr$ a $B_2$ set, and $\Bsh(S_3 \cup \Tr, \Pc^+)$, where $\Pc^+ = \{\{c_r, c_r'\} : r \in R\}$ has size $Q^+ - 1$.
+
+Put $d = 16 A_2 Q^+ + \cst n_b + 4\max\Tr + 1$ and $i_2 = m + 2 + d$. Apply Proposition~\ref{prop:low} on levels $m + 2, \dots, i_2$ with $\sigma = Q^+ - 1$, $T = \emptyset$, $\Pc_{\mathrm{sh}} = \Pc^+$, $G_0 = \emptyset$, and $\Old_3 = S_3 \cup \Tr$. The hypotheses hold because $C_1(\sigma + 1) = C_1 Q^+ \le 2^{m+1} < 2^{m+2}$ by~\eqref{eq:m}, $|\Pc^+| = Q^+ - 1$, and $4|\Old_3| \le 512^{m+2}$ by inequality~(St1) (as $|P| + |\Tr| \le (w - 1)(|O_{\mathrm{ext}}| + |O_{\mathrm{ext}}|^2) + 2 Q^+ \le 2^{m+1}$ by~\eqref{eq:m}). Let $X_3$ be the output, and define
+\[
+O^+ = \Old_3 \cup Q X_3 = O_{\mathrm{ext}} \cup Q(X_1 \cup X_2 \cup P \cup X_3) \cup \Tr, \qquad v^+ = Q \hi(i_2).
+\]
+Then $|X_3| \le A_2 \cdot 256^{i_2}$, $O^+$ is a $B_2$ set, $\Bsh(O^+, \Pc^+)$ holds, and $[\lo(m+2), \hi(i_2)] \subseteq w X_3$. Every $z \in X_3$ satisfies $M_Q z > \lo(m + 2) = \Lambda L$, so by Appendix~\ref{rem:const}, step~(b) ($\Lambda / M_Q \ge D + 1$), we have $Q z > (D + 1) Q L > Q D L + b = n_b$.
+
+\begin{lemma}[coverage]\label{lem:cover}
+$(v, v^+] \subseteq k O^+$.
+\end{lemma}
+
+\begin{proof}
+Let $g \in (v, v^+]$. We first record four facts:
+\begin{enumerate}
+\item[(F1)] Every $y \in [\lo(i_a), \hi(i_2)] \setminus H$ lies in $w(X_1 \cup X_2 \cup X_3)$: indeed $[\lo(i_a), L] \subseteq w X_1$, $(L, \lo(m+2)) \setminus H \subseteq [L, \hi(m+1)] \setminus H \subseteq w X_2$, and $[\lo(m+2), \hi(i_2)] \subseteq w X_3$.
+\item[(F2)] If $c \in O$ satisfies $c \equiv g \pmod Q$ and $4c \le v$, then $y = (g - c)/Q$ satisfies $\lo(i_a) \le y \le \hi(i_2)$: indeed $g - c > 3v/4 \ge Q \lo(i_a)$ by~(S7), and $g - c \le v^+ = Q \hi(i_2)$.
+\item[(F3)] If $c, y$ in~(F2) also satisfy $y \notin H$, then $g = c + Q y \in (1 + w) O^+ = k O^+$ by~(F1).
+\item[(F4)] If $g + c = n_b$ with $c \in O_{\mathrm{ext}}'$, then $g \in k O^+$: if $-c \not\equiv b \pmod Q$, then $g = Q \kappa_1(c) + b + h(c)$ with $\kappa_1(c) \in (w - 1) P$, giving $(w - 1) + 2 = k$ terms in $O^+$; if $-c \equiv b \pmod Q$, then $g = Q \kappa_1'(c) + b + h_1^* + h_2^*$ with $\kappa_1'(c) \in (w - 2) P$, giving $(w - 2) + 3 = k$ terms in $O^+$.
+\end{enumerate}
+
+Now consider the residue class of $g$ modulo $Q$:
+\begin{itemize}
+\item \emph{Case $g \equiv b \pmod Q$.} Apply~(F2) with $c = b$ (allowed since $4b < 4Q \le \frac{4}{3} Q \lo(i_a) \le v$ by~(S7) and $\lo(i_a) \ge 3$). If $y \notin H$, then~(F3) applies. Otherwise $Q y + c_1 + c_2 = n_b$ for some $c_1, c_2 \in O_{\mathrm{ext}}'$; then $c_1 + c_2 \equiv n_b - Qy \equiv b \pmod Q$, so $g = Q y + b = n_b + b - c_1 - c_2 = Q \kappa_2(c_1, c_2) + h_1^* + h_2^*$. Since $\kappa_2(c_1, c_2) \in (w - 1) P$, this is a sum of $(w - 1) + 2 = k$ elements of $O^+$.
+\item \emph{Case $g \not\equiv b \pmod Q$.} By~(S5), $\Pc$ contains a pair $\{c, c'\} \subseteq O \setminus \{0\}$ with $c < c'$, $c \equiv c' \equiv g \pmod Q$, and $4c, 4c' \le v$. Let $y = (g - c)/Q$ and $y' = (g - c')/Q$ be given by~(F2). If $y \notin H$ or $y' \notin H$, then~(F3) gives $g \in k O^+$. Otherwise $Q y + c_1 + c_2 = n_b = Q y' + c_3 + c_4$ with $c_1, c_2, c_3, c_4 \in O_{\mathrm{ext}}'$. Subtracting and using $Q(y - y') = c' - c$ gives
+\[
+c_1 + c_2 + c' = c_3 + c_4 + c.
+\]
+Since $\{c, c'\} \in \Pc$ and $\Bsh(O_{\mathrm{ext}}, \Pc)$ holds, we obtain $\{c_1, c_2, c'\} = \{c_3, c_4, c\}$ as multisets. Because $c \ne c'$, we must have $c \in \{c_1, c_2\}$, say $c = c_1$; then $g + c_2 = Q y + c + c_2 = n_b$ with $c_2 \in O_{\mathrm{ext}}'$, so~(F4) gives $g \in k O^+$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:stage}]
+Let $i_a^+ = j \ge i_0$ be the level produced by inequality~(St3) in Appendix~\ref{rem:const} with $q = Q^+$, $e = |\Old_3|$, and $x = |X_3|$ (noting that $i_2 = m + 2 + d \ge m + 2 + 16 A_2 Q^+$ and $4|\Old_3| \le 512^{m+2}$). Every element of $\Tr$ satisfies $4t \le 4\max\Tr < i_2 < 2^{i_2} \le \hi(i_2) \le v^+$. Let us check~(S1)--(S9) for $(O^+, v^+, b^+, Q^+, i_a^+, \Pc^+)$:
+\begin{itemize}
+\item (S1): $0 \in O \subseteq O^+$; elements of $O$ are at most $v < v^+$, elements of $\Heads \cup Q(X_1 \cup P) \cup \Tr$ are at most $\max\Tr < v^+$ (since $\Heads$ and $Q(X_1 \cup P)$ lie below $n_b < \min\Tr$), elements of $Q X_2$ are at most $Q \hi(m + 1) \le Q \hi(i_2) = v^+$, and elements of $Q X_3$ are at most $Q \hi(i_2) = v^+$.
+\item (S2): proved during the construction of $X_3$.
+\item (S3): $[T_0, v] \subseteq k O \subseteq k O^+$ by~(S3) for the input state, and $(v, v^+] \subseteq k O^+$ by Lemma~\ref{lem:cover}.
+\item (S4): $b^+ \in O \subseteq O^+$ with $0 < b^+ \le v < Q^+$. Any element of $O$ congruent to $b^+$ modulo $Q^+$ lies in $[0, v] \subseteq [0, Q^+)$ and hence equals $b^+$; every $h_r \in \Heads$ satisfies $h_r \equiv b^+ + 1 \not\equiv b^+ \pmod{Q^+}$; every quotient in $X_1 \cup X_2 \cup P \cup X_3$ is allowed, so $Qz \not\equiv b^+ \pmod{Q^+}$; and $\Tr$ avoids $b^+ \bmod Q^+$ by choice of $R$.
+\item (S5): $\Pc^+$ has one pair $\{c_r, c_r'\}$ in each class $r \in [0, Q^+) \setminus \{b^+\}$ with $0 < c_r < c_r' \le \max\Tr$ and $4 c_r, 4 c_r' \le v^+$.
+\item (S6): $Q^+ \ge 1024$.
+\item (S7)--(S9): guaranteed by~(St3) (noting $C_1 = 2^{i_0} \le 2^j$).
+\end{itemize}
+Finally, we verify~(a)--(e):
+\begin{itemize}
+\item (a), (b): $v \le n_b$ and $O \subseteq O^+$ hold by construction.
+\item (c): Let $x \in O^+ \setminus O$. If $x = Q z$ with $z \in X_1 \cup X_2 \cup P \cup X_3$, then $M_Q z > \lo(i_a)$, while~(S7) gives $v \le 2 \Lambda Q \lo(i_a) = \cst Q \lo(i_a) / M_Q < \cst Q z = \cst x$. If $x \in \Heads$, then $x > 6 v > v$ and $\cst > 1$, so $v < \cst x$. If $x \in \Tr$, then $x > n_b \ge v$ and $\cst > 1$, so $v < \cst x$.
+\item (d): $\cst n_b < d < i_2 < 2^{i_2} \le \hi(i_2) \le v^+$.
+\item (e): Since every element of $\Tr \cup Q X_3$ exceeds $n_b$, we have $\{x \in O^+ : x \le n_b\} \subseteq S_3$, and $n_b \notin (k + 1)(S_3 \setminus \{b\})$ was proved in Proposition~\ref{prop:plant}. \qedhere
+\end{itemize}
+\end{proof}
+
+%======================================================================
+\section{Assembly and proof of Theorem~\ref{thm:main}}\label{sec:assembly}
+%======================================================================
+
+\subsection*{The initial state}
+Set $i_{\mathrm{start}} = i_0 + 10$ and $T_0 = \lo(i_{\mathrm{start}})$. The set $\{0, 1\}$ is a $B_2$ set (the only nonzero sums of at most two elements of $\{1\}$ are $1$ and $2$). Apply Lemma~\ref{lem:tr} with $S = \{0, 1\}$, $q = 1024$, $M = 1$, and $R = [0, 1024) \setminus \{1\}$ to obtain a set $\Tr_0 \subseteq \N$ of size $|\Tr_0| = 2046$ and a collection $\Pc_0 = \{\{c_r, c_r'\} : r \in R\}$ of pairs in $\Tr_0$ ($0 < c_r < c_r'$) avoiding $1 \bmod 1024$, such that $\Old_0 = \{0, 1\} \cup \Tr_0$ is a $B_2$ set and $\Bsh(\Old_0, \Pc_0)$ holds. Note $|\Old_0| = 2048$.
+
+Put $i_b = \max \Tr_0 + i_{\mathrm{start}} \ge i_{\mathrm{start}}$, and apply Proposition~\ref{prop:low} with $Q = 1$, $Q^+ = 1024$, $b^+ = 1$, $\sigma = 1023$, $T = \emptyset$, $\Pc_{\mathrm{sh}} = \Pc_0$, $G_0 = \emptyset$, and $\Old = \Old_0$ on levels $i_{\mathrm{start}}, \dots, i_b$. Its hypotheses hold because $C_1(\sigma + 1) = 1024 C_1 = 2^{i_0 + 10} = 2^{i_{\mathrm{start}}}$, $|\Pc_0| = 1023 = \sigma$, and $4|\Old_0| = 8192 \le 512^{i_{\mathrm{start}}}$ (Appendix~\ref{rem:const}). Let $X$ be the output of Proposition~\ref{prop:low}, and put
+\[
+s_0 = \bigl(\Old_0 \cup X,\ \hi(i_b),\ 1,\ 1024,\ i_b,\ \Pc_0\bigr).
+\]
+Let us verify that $s_0$ satisfies~(S1)--(S9) with threshold $T_0$:
+\begin{itemize}
+\item (S1): $0 \in \Old_0 \cup X$, $\max \Tr_0 < i_b < \hi(i_b)$, and every $z \in X$ satisfies $z \le \hi(i_b)$.
+\item (S2): Proposition~\ref{prop:low}(iii) gives that $\Old_0 \cup X$ is a $B_2$ set and $\Bsh(\Old_0 \cup X, \Pc_0)$ holds.
+\item (S3): Proposition~\ref{prop:low}(v) gives $[T_0, \hi(i_b)] \subseteq w X$; adding $0 \in \Old_0 \cup X$ yields $[T_0, \hi(i_b)] \subseteq (w + 1)(\Old_0 \cup X) = k(\Old_0 \cup X)$.
+\item (S4): $1 \in \Old_0 \cup X$ with $0 < 1 < 1024$; $0 \not\equiv 1 \pmod{1024}$, $\Tr_0$ avoids $1 \bmod 1024$ by construction, and every $z \in X$ is allowed for $(Q, Q^+, b^+) = (1, 1024, 1)$, so $z \not\equiv 1 \pmod{1024}$.
+\item (S5): Every element $x \in \Tr_0$ satisfies $4x \le 4\max\Tr_0 < 4 i_b < 2^{i_b + 2} < 2^{\gamma(i_b + 1)} = \hi(i_b)$.
+\item (S6): $1024 \ge 1024$.
+\item (S7): $4 \cdot 1024\,\lo(i_b) \le 3\,\hi(i_b) \le 6\Lambda \cdot 1024\,\lo(i_b)$ holds because $4096 \le 3\Lambda$ (Appendix~\ref{rem:const}, step~(c)).
+\item (S8): $4|\Old_0 \cup X| \le 8192 + 4 A_2 \cdot 256^{i_b} \le 512^{i_b}$ by inequality~(St1) (since $i_b \ge i_0 + 10$ and $8 A_2 \le 2^{i_0}$).
+\item (S9): $C_1 = 2^{i_0} < 2^{i_b}$.
+\end{itemize}
+
+\subsection*{The recursion and proof of Theorem~\ref{thm:main}}
+Let $\pi : \N^2 \to \N$ be the Cantor pairing bijection $\pi(a, r) = \frac{1}{2}(a + r)(a + r + 1) + r$, so $\pi(a, r) \ge r$ for all $a, r \in \N$. For each $j \in \N$, let $(a_j, r_j) = \pi^{-1}(j)$.
+
+Define a sequence of states $(s_j)_{j \ge 0}$ and targets $(n_j)_{j \ge 0}$ recursively starting from $s_0$: given $s_j = (S_j, v_j, b_j, Q_j, i_{a,j}, \Pc_j)$, set
+\[
+b_j^+ = \begin{cases} a_j & \text{if } a_j \in S_j \setminus \{0\}, \\ b_j & \text{otherwise,} \end{cases}
+\]
+and apply Proposition~\ref{prop:stage} to $s_j$ and the nonzero element $b_j^+ \in S_j$ to obtain $n_j$ and the next state $s_{j+1} = (S_{j+1}, v_{j+1}, b_{j+1}, Q_{j+1}, i_{a,j+1}, \Pc_{j+1})$ (so $b_{j+1} = b_j^+$). Put
+\[
+A = \bigcup_{j \ge 0} S_j \qquad\text{and}\qquad t_0 = T_0.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $\cst = D_E \Lambda > 1$, Proposition~\ref{prop:stage}(a) and~(d) give $v_{j+1} > \cst n_j > n_j \ge v_j$ for all $j \ge 0$. Hence $(v_j)_{j \ge 0}$ and $(n_j)_{j \ge 0}$ are strictly increasing sequences with $v_j \to \infty$.
+
+\begin{itemize}
+\item[(i)] $0 \in S_0 \subseteq A$.
+\item[(ii)] By~(S3) for $s_j$, $[t_0, v_j] \subseteq k S_j \subseteq k A$ for every $j \ge 0$. Since $v_j \to \infty$, we obtain $k A \supseteq [t_0, \infty)$.
+\end{itemize}
+
+\emph{Claim 1 (later stages exceed $n_j$).} For every $j \ge 0$ and every $x \in A \setminus S_{j+1}$, we have $x > n_j$. Indeed, let $j' > j$ be the index such that $x \in S_{j'+1} \setminus S_{j'}$. By Proposition~\ref{prop:stage}(c) at stage $j'$,
+\[
+\cst x > v_{j'} \ge v_{j+1} > \cst n_j,
+\]
+and dividing by $\cst > 0$ gives $x > n_j$.
+
+\emph{Claim 2 (every nonzero element is served).} Let $a \in A \setminus \{0\}$. Choose $r \in \N$ with $a \in S_r$, and put $j = \pi(a, r) \ge r$. By Proposition~\ref{prop:stage}(b), $S_r \subseteq S_j$, so $a \in S_j \setminus \{0\}$ and $a_j = a$, which gives $b_{j+1} = b_j^+ = a$. Thus the set $\{m \ge 0 : b_m = a\}$ is nonempty; let $j(a)$ be its least element and set $n_a = n_{j(a)}$.
+
+\begin{itemize}
+\item[(iii)] Suppose for contradiction that $n_a \in (k + 1)(A \setminus \{a\})$, say $n_a = x_1 + \dots + x_{k+1}$ with $x_1, \dots, x_{k+1} \in A \setminus \{a\}$. Each $x_r$ satisfies $x_r \le n_a = n_{j(a)}$, so Claim~1 forces $x_r \in S_{j(a)+1} \setminus \{a\}$. Since stage $j(a)$ serves $b_{j(a)} = a$ with target $n_{j(a)}$ and output set $S_{j(a)+1}$, this contradicts Proposition~\ref{prop:stage}(e).
+\item[(iv)] If $a, a' \in A \setminus \{0\}$ are distinct, then $b_{j(a)} = a \ne a' = b_{j(a')}$, so $j(a) \ne j(a')$. Because $(n_j)_{j \ge 0}$ is strictly increasing, $n_a = n_{j(a)} \ne n_{j(a')} = n_{a'}$. \qedhere
+\end{itemize}
+\end{proof}
+
+%======================================================================
+\section{Where $w \ge 5$ is used, and the barrier at $k = 5$}\label{sec:w5}
+%======================================================================
+
+Every restriction to $w \ge 5$ ($k = w + 1 \ge 6$) in the preceding proof arises at one of three structural bottlenecks:
+\begin{enumerate}
+\item \emph{The $B_2$ first-moment exponent balance.} In Proposition~\ref{prop:phase}, event $B_1$ (the $B_2$ and shifted-relation test) requires $(|\Old| + w K + 1)^4 (1 + \sigma) \ll E$ while $P_m$ requires $\nu \hi(i) \ll K^w$. Writing $E \approx 2^{\gamma i}$, $K = 2^{\beta i}$, and $|\Old| \le 2^{\theta i}$ with $\theta \ge \beta + 1$ (from Proposition~\ref{prop:lev}), these force $\gamma \ge 4\theta + 1$ (or $4\theta + 2$ when $\sigma \le \nu$) and $w\beta \ge \gamma + 2$. Chaining gives $(w - 4)\beta \ge 7$ (or $6$), which requires $w \ge 5$.
+\item \emph{Event $P_3$ in planting with Type~$1'$ groups of size $w - 2$.} To avoid a false $B_3$ equation $f_1 + f_2 + f_3 = 2b + c$ when $-c \equiv b \pmod Q$, Type~$1'$ uses two fresh heads and a planted group of size $w - 2$. In event $P_3$ of Proposition~\ref{prop:plant}, forcing a planted sum of $n_3 \le w$ terms with constant group multiplicities $m_\eta$ to use at most one group ($\sum_\eta m_\eta = 1$) requires $2(w - 2) > w$, which holds if and only if $w \ge 5$.
+\item \emph{Event $P_2$ in planting with group size $w - 2$.} Under $B_2$, a pair $p, p'$ of length-$2$ codes has planted multiplicity sums $\sum c \le 2$ and $\sum c' \le 2$. Ruling out a constant nonzero difference $d = e$ across a group of size $g = w - 2$ via the signed bound $\max(\sum c, \sum c') \ge g > 2$ requires $w - 2 > 2$, i.e.\ $w \ge 5$.
+\end{enumerate}
+(Two weaker constraints are automatically absorbed by $w \ge 5$: $P_1$ requires at least one free label per Type~$1'$ group, i.e.\ $w - 3 \ge 1$ or $w \ge 4$; and handling two post-head $Q$-multiples in Lemma~\ref{lem:R4}, Case~II(IIb)--(IIc) via $\FF(\emptyset, F, X_1 \cup X_2)$ requires $2 < w$, i.e.\ $w \ge 3$.)
+
+\begin{remark}[why the argument does not give $k = 5$]\label{rem:k5}
+At $k = 5$ ($w = 4$), the construction breaks in two independent ways. First, $K^4$ is of the same order as $\hi(i)$ when $w = 4$, so the first-moment bound $(|\Old| + w K)^4 \le E$ fails unless colliding labels are deleted and re-covered by an alteration argument. Second, and more fundamentally, the Type~$1'$ repair for $-c \equiv b \pmod Q$ reduces the smallest group size to $w - 2 = 2$, where $2(w - 2) = 4 \le w$ allows two planted groups to pack into $n_3 \le 4$ terms in $P_3$, and $w - 2 = 2 \le 2$ allows a constant nonzero difference $d = \pm 1$ on a whole group in $P_2$. Thus $k = 5$ cannot be obtained merely by refining the $B_2$ probabilistic count; it also requires a new way to handle the residue class $-b \bmod Q$.
+\end{remark}
+
+\begin{remark}[Sidon-like avoidance is design-specific]\label{rem:sidon}
+In our construction, whenever a target $n_b - c$ ($c \in O \setminus \{b\}$) falls under Type~1 ($-c \not\equiv b \pmod Q$), its forced representation uses $b$ exactly once; consequently, $b + c \notin 2(A \setminus \{b\})$ (otherwise $b + c = x + y$ would promote the $k$-fold representation of $n_b - c$ into a $(k+1)$-fold representation of $n_b$ in $A \setminus \{b\}$). However, this Sidon-like exclusion is a property of our specific ``one translator plus $w$ multiples of $Q$'' design rather than of arbitrary residue-trap sets: the conditions of Theorem~\ref{thm:main} force every sufficiently large $n_b - c$ in $k A$ to use $b$ \emph{at least} once, not \emph{at most} once. Indeed, if a representation of $n_b - c$ uses $b$ two or more times (for example $n_b - c = 2b + a_3 + \dots + a_k$, as in an attempted $h = b$ substitution for Type~$1'$), then $b + c \in 2(A \setminus \{b\})$ is not precluded (only $2b + c \in 3(A \setminus \{b\})$ is).
+\end{remark}
+
+%======================================================================
+\appendix
+\section{Explicit constants and verification of inequalities}\label{rem:const}
+%======================================================================
+
+Fix any integer $w \ge 5$ (so $k = w + 1 \ge 6$). All constants of the construction are defined explicitly as functions of $w$:
+\begin{itemize}
+\item \emph{Exponents:} $\beta = 8$, $\theta = 9$, $\gamma = 8w - 2$.
+\item \emph{Level ratio and scale:} $\Lambda = 2^\gamma = 2^{8w - 2}$, $\lo(i) = \Lambda^i = 2^{(8w-2)i}$, $\hi(i) = \Lambda \lo(i)$, $\nu = 2^i$, $K = 2^{\beta i} = \nu^8$.
+\item \emph{Phase parameters:} $D_E = 2^{\lceil \log_2(8w) \rceil}$ (power of $2$ with $8w \le D_E < 16w$), $M_Q = D_E / 2$ (power of $2$ with $4w \le M_Q < 8w$), $E = \lo(i) / D_E$, $N = K^{w-1} = \nu^{8w-8}$, $c = 2E/1024 + 1$.
+\item \emph{Level and run bounds:} $A_1 = w(\gamma + 1) = w(8w - 1)$, $A_2 = 2 A_1 = 2w(8w - 1)$.
+\item \emph{Target multiplier and stage growth factor:} $D = \max(64, 2w + 4)$, $\cst = D_E \Lambda = 2 M_Q \Lambda$.
+\item \emph{Threshold:} $i_0 = 3w^2 + 8w + 20$, $C_1 = 2^{i_0}$.
+\end{itemize}
+At $w = 5$ ($k = 6$), these take the concrete values $(\beta, \theta, \gamma) = (8, 9, 38)$, $\Lambda = 2^{38}$, $D_E = 64$, $M_Q = 32$, $A_1 = 195$, $A_2 = 390$, $D = 64$, $\cst = 2^{44}$, and $i_0 = 135$.
+
+We verify that every inequality used in Sections~\ref{sec:phase}--\ref{sec:assembly} holds for all $w \ge 5$ and $i \ge i_0$ (with $\nu = 2^i \ge C_1$). Throughout, we use the elementary inequality $n < 2^n$ for all integers $n \ge 1$ (by induction: $1 < 2$, and $n + 1 \le 2n < 2^{n+1}$). In particular, $D_E < 16w < 2^{w+4} < 2^{8w-2} = \Lambda$ for $w \ge 5$, so $D_E \mid \lo(i)$ for every $i \ge 1$, making $E$ an integer; moreover, $E \ge \nu^{38}/D_E \ge 2^{38 i_0 - (w+4)} > 512$ and $N = \nu^{8w-8} \ge 2^{32 i_0} > 512$.
+
+\begin{enumerate}
+\item[(N1)] \emph{If $C_1(\sigma + 1) \le \nu$ and $o \le \nu^9$, then $8(o + w K + 1)^4 (\sigma + 1) \le E$.}
+\begin{proof}
+Since $w < 2^w < C_1 \le \nu$, we have $w K = w \nu^8 \le \nu^9$ and $1 \le \nu^9$, so $o + w K + 1 \le 3\nu^9$. With $\sigma + 1 \le \nu / C_1$,
+\[
+8(o + w K + 1)^4 (\sigma + 1) \le \frac{8 \cdot 3^4}{C_1} \nu^{37} = \frac{648}{C_1} \nu^{37}.
+\]
+Because $648 D_E < 2^{10} \cdot 2^{w+4} = 2^{w+14} < 2^{3w^2 + 8w + 20} = C_1$ and $8w - 2 \ge 38$, we obtain $\frac{648 D_E}{C_1} \nu^{37} \le \nu^{37} < \nu^{8w-2}$, whence $8(o + w K + 1)^4 (\sigma + 1) \le \nu^{8w-2}/D_E = E$.
+\end{proof}
+
+\item[(N2)] \emph{$32 N \le E$.}
+\begin{proof}
+We have $32 N D_E < 2^5 \cdot 2^{w+4} \nu^{8w-8} = 2^{w+9} \nu^{8w-8} < C_1 \nu^{8w-8} \le \nu^{8w-7} < \nu^{8w-2}$, so $32 N \le \nu^{8w-2}/D_E = E$.
+\end{proof}
+
+\item[(N3)] \emph{$128(N E + N^2 c) \le N^2 E$, where $c = 2E/1024 + 1$.}
+\begin{proof}
+Expanding $c = E/512 + 1$ gives $128(N E + N^2 c) = \frac{1}{4} N^2 E + 128 N E + 128 N^2$. Because $N > 512$ and $E > 512$, both $128 N E \le \frac{1}{4} N^2 E$ and $128 N^2 \le \frac{1}{4} N^2 E$, so the sum is at most $\frac{3}{4} N^2 E < N^2 E$.
+\end{proof}
+
+\item[(N4)] \emph{$32 \nu \hi(i) \le K^w$.}
+\begin{proof}
+Since $8w + 3 < 3w^2 + 8w + 20 = i_0$, we have $32 \nu \hi(i) = 2^5 \nu \cdot 2^{8w-2} \nu^{8w-2} = 2^{8w+3} \nu^{8w-1} \le C_1 \nu^{8w-1} \le \nu^{8w} = K^w$.
+\end{proof}
+
+\item[(N5), (N6)] \emph{If $C_1(\sigma + 1) \le \nu$ and $g \le 2 A_1 K$, then $32 \nu w K^w (g + w K + 1)^{w-1} \sigma \le E^2$.}
+\begin{proof}
+Notice $g + w K + 1 \le (2 A_1 + w + 1) K = (16 w^2 - w + 1) K \le 16 w^2 \nu^8$ and $\sigma \le \nu / C_1$, so
+\[
+32 \nu w K^w (g + w K + 1)^{w-1} \sigma D_E^2 \le \frac{32 w (16 w^2)^{w-1} D_E^2}{C_1} \nu^{1 + 8w + 8(w-1) + 1} = \frac{32 w (16 w^2)^{w-1} D_E^2}{C_1} \nu^{16w-6}.
+\]
+Using $D_E < 16 w$ and $w < 2^w$, the numerator is strictly less than
+\[
+2^5 w \cdot 2^{4w-4} w^{2w-2} \cdot 2^8 w^2 = 2^{4w+9} w^{2w+1} < 2^{4w+9 + w(2w+1)} = 2^{2w^2 + 5w + 9} < 2^{3w^2 + 8w + 20} = C_1,
+\]
+and $\nu^{16w-6} < \nu^{16w-4}$, so $32 \nu w K^w (g + w K + 1)^{w-1} \sigma \le \nu^{16w-4}/D_E^2 = E^2$.
+\end{proof}
+
+\item[(N7)] \emph{If $C_1(1 + o)^{w+2}(1 + \kappa)^w \le \nu$ and $x \le A_2 K$, then $64(w - 1)\bigl(o + x + (w - 1)\kappa + 1\bigr)^4 \le \lo(i)$.}
+\begin{proof}
+Since $o, \kappa \le \nu \le K$ and $1 \le K$, we have $o + x + (w - 1)\kappa + 1 \le (w + A_2 + 1) K \le 16 w^2 K = 16 w^2 \nu^8$. Thus
+\[
+64(w - 1)\bigl(o + x + (w - 1)\kappa + 1\bigr)^4 < 2^6 w (16 w^2)^4 \nu^{32} = 2^{22} w^9 \nu^{32} < 2^{22 + 9w} \nu^{32} < C_1 \nu^{32} \le \nu^{33} < \nu^{38} \le \lo(i),
+\]
+using $22 + 9w < 3w^2 + 8w + 20$ for $w \ge 5$ (indeed $3w^2 - w - 2 \ge 68 > 0$).
+\end{proof}
+
+\item[(N8)] \emph{If $C_1(1 + o)^{w+2}(1 + \kappa)^w \le \nu$ and $x \le A_2 K$, then $64(w - 1)(o + 1)^{w+2}(x + 1)^{w-1}\bigl((w - 1)\kappa + 1\bigr)^w \le \lo(i)$.}
+\begin{proof}
+Using $(w - 1)\kappa + 1 \le (w - 1)(\kappa + 1)$, $x + 1 \le (A_2 + 1)\nu^8 \le 16 w^2 \nu^8$, and $(1 + o)^{w+2}(1 + \kappa)^w \le \nu / C_1$, the left-hand side is at most
+\[
+\frac{64(w - 1)^{w+1} (16 w^2)^{w-1}}{C_1} \nu^{8(w-1) + 1} < \frac{2^{4w+2} w^{3w-1}}{C_1} \nu^{8w-7} < \frac{2^{4w+2 + w(3w-1)}}{C_1} \nu^{8w-7} = \frac{2^{3w^2 + 3w + 2}}{C_1} \nu^{8w-7}.
+\]
+Since $3w^2 + 3w + 2 < 3w^2 + 8w + 20 = i_0$, the fraction is $< 1$, and $\nu^{8w-7} < \nu^{8w-2} = \lo(i)$.
+\end{proof}
+
+\item[(St1)] \emph{For all $j \ge i_a \ge i_0$, $m \ge m_0 \ge i_a + 2$, $i_b \ge i_0 + 10$, $4 o \le 512^{i_a}$, and $t \le 2^{m+1}$:}
+\begin{align*}
+\text{(i)}\quad & \tfrac{1}{2}\cdot 512^j + A_1 \cdot 256^j \le 512^j, &
+\text{(ii)}\quad & 4 A_1 \le 255 \cdot 2^j, \\
+\text{(iii)}\quad & 6 o + 4 A_2 \cdot 256^{m_0} \le 512^{m_0 + 1}, &
+\text{(iv)}\quad & 3 o + 4 A_2 \cdot 256^m \le 512^{m+1}, \\
+\text{(v)}\quad & 6 o + 8 A_2 \cdot 256^m + 4 A_1 \cdot 256^{m+1} + 4 t \le 512^{m+2}, &
+\text{(vi)}\quad & 8192 + 4 A_2 \cdot 256^{i_b} \le 512^{i_b}.
+\end{align*}
+\begin{proof}
+Because $A_2 = 2 A_1 = 2w(8w - 1) < 16 w^2 < 2^{2w+4}$, we have $8 A_2 < 2^{2w+7} < 2^{3w^2 + 8w + 20} = C_1 \le 2^j$ for every $j \ge i_0$. This immediately gives $2 A_1 = A_2 \le 2^{j-3} < 2^{j-1}$ (proving~(i)), $4 A_1 = 2 A_2 < 255 \cdot 2^j$ (proving~(ii)), and $4 A_2 \le 2^{j-1}$ for all $j \ge i_0$. Hence:
+\begin{itemize}
+\item[(iii)] $6 o \le \frac{3}{2} \cdot 512^{i_a} \le \frac{3}{2} \cdot 512^{m_0}$ and $4 A_2 \cdot 256^{m_0} \le \frac{1}{2} \cdot 512^{m_0}$, with sum $\le 2 \cdot 512^{m_0} < 512^{m_0 + 1}$;
+\item[(iv)] $3 o \le \frac{3}{4} \cdot 512^m$ and $4 A_2 \cdot 256^m \le \frac{1}{2} \cdot 512^m$, with sum $\le \frac{5}{4} \cdot 512^m < 512^{m+1}$;
+\item[(v)] $6 o \le \frac{3}{2} \cdot 512^m$, $8 A_2 \cdot 256^m \le 512^m$, $4 A_1 \cdot 256^{m+1} \le 512^{m+1}$, and $4 t \le 4 \cdot 2^{m+1} \le 512^{m+1}$, with total $\le \frac{5}{2} \cdot 512^m + 2 \cdot 512^{m+1} < 512^{m+2}$;
+\item[(vi)] $8192 = 2^{13} < \frac{1}{2} \cdot 512^{i_b}$ and $4 A_2 \cdot 256^{i_b} \le \frac{1}{2} \cdot 512^{i_b}$, with sum $\le 512^{i_b}$. \qedhere
+\end{itemize}
+\end{proof}
+
+\item[(St2)] \emph{If $o \ge 1$ and $4 o \le 512^{i_a}$ with $i_a \ge i_0$, then $64\bigl(\frac{3}{2} o + \frac{9}{4} o^2\bigr) \le \lo(i_a)$.}
+\begin{proof}
+Since $o \le o^2$ and $16 o^2 \le 512^{2 i_a}$, we have
+\[
+64\Bigl(\frac{3}{2} o + \frac{9}{4} o^2\Bigr) \le 240 o^2 \le 15 \cdot 512^{2 i_a} < 2^4 \cdot 2^{18 i_a} < 2^{38 i_a} \le 2^{(8w-2) i_a} = \lo(i_a),
+\]
+because $20 i_a \ge 20 i_0 > 4$.
+\end{proof}
+
+\item[(St3)] \emph{Let $Q, q \ge 1$, $m \ge i_0$, $i_2 \ge m + 2 + 16 A_2 q$, $4 e \le 512^{m+2}$, and $x \le A_2 \cdot 256^{i_2}$. Then there exists $j \ge i_0$ such that}
+\[
+4 q \lo(j) \le 3 Q \hi(i_2) \le 6 \Lambda q \lo(j) \qquad\text{and}\qquad 4(e + x) \le 512^j.
+\]
+\begin{proof}
+Since $3 Q \hi(i_2) < 2^{3 Q \hi(i_2)} \le \lo\bigl(3 Q \hi(i_2)\bigr) \le 4 q \lo\bigl(3 Q \hi(i_2)\bigr)$, we may let $j + 1$ be the smallest integer $t \in \N$ with $3 Q \hi(i_2) < 4 q \lo(t)$. Note $A_2 = 2w(8w - 1) \ge 390$, so $i_2 \ge 16 A_2 q \ge 4 q$; hence $4 q \le i_2 < 2^{i_2} \le \lo(i_2) < \hi(i_2) \le 3 Q \hi(i_2)$, which rules out $t = 0$ (since $4 q \lo(0) = 4q \le 3 Q \hi(i_2)$) and gives $j \in \N$. By minimality of $j + 1$,
+\[
+4 q \lo(j) \le 3 Q \hi(i_2) < 4 q \lo(j + 1) = 4 \Lambda q \lo(j) \le 6 \Lambda q \lo(j).
+\]
+Cancelling $\Lambda$ from $3 Q \Lambda \lo(i_2) = 3 Q \hi(i_2) < 4 q \Lambda \lo(j)$ gives $\lo(i_2) < 2 q \lo(j)$. It follows that $512^{i_2} \le 2 q \cdot 512^j$: if $i_2 \le j$ this is trivial, while if $\delta = i_2 - j \ge 1$, then $\Lambda^\delta = \lo(i_2)/\lo(j) \le 2 q$, and since $\gamma = 8w - 2 \ge 38 > 9$, $512^\delta = 2^{9\delta} < 2^{\gamma \delta} = \Lambda^\delta \le 2 q$.
+
+Write $i_2 = m + 2 + d$ with $d \ge 16 A_2 q \ge 4 q$. Then $4 q \le d < 512^d$ and $16 A_2 q \le d < i_2 < 2^{i_2}$. Multiplying by $4 q$ gives
+\[
+4 e \cdot 4 q \le 512^{m+2} \cdot 512^d = 512^{i_2} \qquad\text{and}\qquad 4 x \cdot 4 q \le 16 A_2 q \cdot 256^{i_2} \le 2^{i_2} \cdot 256^{i_2} = 512^{i_2},
+\]
+so $4(e + x) \cdot 4 q \le 2 \cdot 512^{i_2} \le 4 q \cdot 512^j$, whence $4(e + x) \le 512^j$. Finally, if $j < i_0$, then $c' = i_2 - j > m + 2 + d - i_0 > d \ge 16 A_2 q > 2 q$, contradicting $c' < 512^{c'} \le 2 q$; thus $j \ge i_0$.
+\end{proof}
+\end{enumerate}
+
+Four additional value-specific steps used in the text hold for all $w \ge 5$ and $i \ge i_0$:
+\begin{enumerate}
+\item[(a)] \emph{Phase count in Proposition~\ref{prop:lev}:} Since $i \ge i_0 > \gamma$, we have $\hi(i) = 2^{\gamma(i+1)} < 2^{i(\gamma + 1)} = \nu^{\gamma + 1}$.
+\item[(b)] \emph{Upper run exceeds $n_b$:} Since $M_Q < 8w < 2^{w+3}$ and $D + 1 = \max(65, 2w + 5) < 2^{w+6}$ for all $w \ge 5$, we have $M_Q(D + 1) < 2^{2w+9} < 2^{8w-2} = \Lambda$ (as $6w - 11 \ge 19 > 0$), so $\Lambda / M_Q \ge D + 1$.
+\item[(c)] \emph{Initial state~(S7) and planting interval length:} $4 \cdot 1024 = 4096 \le 3 \cdot 2^{38} \le 3 \Lambda$, and for $i \ge i_0$, $\frac{\lo(i)}{4(w-1)} \ge \frac{2^{38 i_0}}{4 w} > 8$.
+\item[(d)] \emph{Initial threshold:} $C_1 = 2^{i_0} \le 2^j$ for all $j \ge i_0$, $1024 C_1 = 2^{i_0 + 10} = 2^{i_{\mathrm{start}}}$, and $4|\Old_0| = 8192 < 512^{i_{\mathrm{start}}}$.
+\end{enumerate}
+
+\begin{thebibliography}{GC26}
+
+\bibitem[Er98]{Er98}
+P.~Erd\H{o}s, \emph{Some of my new and almost new problems and results in combinatorial number theory}, Number theory (Eger, 1996) (1998), 169--180.
+
+\bibitem[GC26]{GC26}
+M.~Guillabert and C.~Camelo, \emph{Erd\H{o}s Problem \#881 has a negative answer at order $17$}, 2026, \url{https://github.com/max-otc/crx-erdos-881}.
+
+\end{thebibliography}
+
+\end{document}
