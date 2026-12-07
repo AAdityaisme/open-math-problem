@@ -49,7 +49,7 @@ Result of that sequence on 7 December 2026, after deleting the build outputs of 
 'Erdos881Low.erdos_881_counterexample_ge_six' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-Not done: an independent check through Palomar's comparator, which Formal Conjectures requires before it links a proof.
+Not done: an independent check through Palomar's comparator, which Formal Conjectures requires before it links a proof. A run of `leanchecker` over the 16 modules was stopped after 41 minutes at 9.4 GB on a 15 GB machine without a result; it needs a larger one.
 
 ## Files
 
