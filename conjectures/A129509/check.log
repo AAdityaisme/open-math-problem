@@ -1,0 +1,5 @@
+$ cd ~/code/conjectures-lean && PATH=$HOME/.elan/bin:$PATH lake env lean Conj/A129509.lean
+2026-12-09T00:40:48-08:00
+'A129509.arndt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A129509.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

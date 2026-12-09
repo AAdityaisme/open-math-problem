@@ -1,0 +1,435 @@
+== proofs 35528
+by source (all files / whole-problem files):
+  oeis        12250  11317
+  fc-erdos    11918   1255
+  mo           6429   6318
+  fc-other     1977    389
+  arxiv         868    796
+  fc-green      563    148
+  fc-oeis       555    117
+  mse           217    160
+  fc-arxiv      212     60
+  opg           196     99
+  wp            137     43
+  erdos         118     46
+  other          47     13
+  wpc            41      7
+distinct base problems with any proof file: 22824
+distinct base problems with whole proof: 20768
+depth histogram (number of R/H components in id): [(0, 20768), (1, 2), (2, 3537), (4, 1627), (6, 1245), (8, 1700), (10, 3466), (12, 1329), (14, 534), (16, 413), (18, 280), (20, 627)]
+bytes all: n=35528 p10=820 p25=2383 med=8633 p75=33169 p90=146277 p99=486075 total=1702203980
+bytes whole: n=20768 p10=859 p25=2371 med=8057 p75=24082 p90=74732 p99=432965 total=647962549
+bytes steps: n=14760 p10=788 p25=2408 med=9703 p75=64681 p90=279828 p99=497447 total=1054241431
+
+== one-shot proofs (no helper decls, main body <= 40 tokens): 2199
+  by first automation word: [('other', 1385), ('exact', 287), ('decide', 139), ('rfl', 119), ('omega', 107), ('simp', 99), ('norm_num', 31), ('aesop', 13), ('grind', 8), ('linarith', 7), ('trivial', 4)]
+  fc-arxiv        3 of    212  {'simp': 1, 'decide': 1, 'other': 1}
+  fc-other       45 of   1977  {'other': 31, 'exact': 5, 'decide': 3, 'rfl': 2, 'norm_num': 2, 'omega': 1}
+  fc-erdos      679 of  11918  {'other': 286, 'exact': 234, 'omega': 87, 'simp': 42, 'aesop': 7, 'norm_num': 6}
+  fc-green        5 of    563  {'exact': 3, 'other': 2}
+  fc-oeis        39 of    555  {'rfl': 22, 'other': 9, 'decide': 4, 'exact': 2, 'norm_num': 1, 'omega': 1}
+  other           1 of     47  {'other': 1}
+  arxiv          27 of    868  {'other': 21, 'exact': 3, 'omega': 1, 'simp': 1, 'rfl': 1}
+  erdos           1 of    118  {'other': 1}
+  mo            543 of   6429  {'other': 400, 'decide': 71, 'exact': 29, 'simp': 18, 'norm_num': 14, 'omega': 5}
+  mse            27 of    217  {'other': 16, 'decide': 8, 'rfl': 1, 'aesop': 1, 'simp': 1}
+  oeis          817 of  12250  {'other': 607, 'rfl': 84, 'decide': 48, 'simp': 35, 'omega': 12, 'exact': 10}
+  opg             5 of    196  {'other': 5}
+  wp              6 of    137  {'other': 5, 'exact': 1}
+  wpc             1 of     41  {'aesop': 1}
+
+== tactic prevalence (files using / total occurrences)
+  have                33418  94.1%  5000110
+  intro               33366  93.9%  968293
+  rw                  32399  91.2%  2582772
+  exact               31255  88.0%  2016653
+  simp                30202  85.0%  1432929
+  rfl                 28188  79.3%  1120915
+  obtain              27808  78.3%  645867
+  refine              27545  77.5%  514448
+  omega               27210  76.6%  1584623
+  show                22007  61.9%  418989
+  apply               21970  61.8%  508849
+  ring                21747  61.2%  418241
+  rcases              21649  60.9%  378810
+  simpa               21225  59.7%  385176
+  norm_num            19322  54.4%  619058
+  by_cases            18973  53.4%  241691
+  induction           18334  51.6%  118221
+  unfold              18261  51.4%  239586
+  rintro              18020  50.7%  142118
+  constructor         16824  47.4%  104719
+  symm                16670  46.9%  137838
+  ext                 16598  46.7%  135551
+  decide              16081  45.3%  1080822
+  calc                15655  44.1%  196331
+  subst               14961  42.1%  109214
+  linarith            14943  42.1%  466568
+  exact_mod_cast      14799  41.7%  224181
+  trans               14605  41.1%  177260
+  change              14460  40.7%  259086
+  push_cast           13905  39.1%  126810
+  by_contra           13904  39.1%  77586
+  positivity          13575  38.2%  273445
+  congr               12874  36.2%  85511
+  dsimp               12710  35.8%  221936
+  nlinarith           12602  35.5%  155432
+  cases               10879  30.6%  113057
+  split_ifs           10415  29.3%  60150
+  set                  9146  25.7%  107455
+  field_simp           8981  25.3%  83642
+  absurd               8162  23.0%  65999
+  linear_combination   8023  22.6%  62278
+  funext               7885  22.2%  60906
+  right                6711  18.9%  53177
+  interval_cases       6698  18.9%  21439
+  left                 6270  17.6%  51597
+  by_contra!           5550  15.6%  24043
+  exfalso              4933  13.9%  33488
+  fin_cases            4671  13.1%  40381
+  simp_all             4284  12.1%  14531
+  split                4272  12.0%  42117
+  filter_upwards       4268  12.0%  40729
+  convert              4176  11.8%  23239
+  match                3951  11.1%  22011
+  generalize           3672  10.3%  14770
+  ring_nf              3647  10.3%  15875
+  bound                3607  10.2%  29037
+  tauto                3494   9.8%  10034
+  gcongr               3396   9.6%  31888
+  infer_instance       2938   8.3%  7507
+  mono                 2323   6.5%  9451
+
+== top automation profiles
+     862  
+     453  omega rfl simp
+     424  decide omega rfl simp simpa
+     417  omega rfl simp simpa
+     402  omega
+     389  omega rfl ring simp
+     341  norm_num omega rfl simp
+     328  rfl simp simpa
+     299  simp
+     296  decide
+     261  rfl simp
+     247  omega simp
+     200  field_simp linarith nlinarith norm_num omega positivity rfl ring simp simpa
+     199  rfl
+     199  decide omega rfl simp
+     195  bound decide interval_cases omega rfl ring simp simpa
+     194  norm_num omega rfl
+     187  norm_num omega
+     185  omega rfl ring simp simpa
+     170  decide norm_num omega rfl simp
+     151  omega positivity rfl simp
+     146  decide field_simp interval_cases linarith nlinarith norm_num omega positivity rfl ring simp simpa
+     144  decide norm_num omega rfl simp simpa
+     143  simp simpa
+     134  decide field_simp linarith nlinarith norm_num omega positivity rfl ring simp simpa
+
+== most used qualified names (files / occurrences), top 120
+   10172    82263  Finset.sum_congr
+    9297    71456  Or.inl
+    8413    74211  Or.inr
+    7571    99120  Finset.range
+    6983    43433  Finset.mem_filter
+    6753    34737  Finset.mul_sum
+    6260    32309  Function.Injective
+    5932    46600  Finset.mem_univ
+    5846    30027  Finset.sum_le_sum
+    5626    69013  Finset.mem_filter.mp
+    5364    21649  Nat.zero_le
+    5291    16687  Finset.sum_add_distrib
+    5023    24815  Nat.mul_le_mul_left
+    4999    17666  Nat.mod_lt
+    4910    17948  Nat.le_of_dvd
+    4812    29053  Nat.cast_nonneg
+    4803    35313  Finset.univ
+    4736    13040  Nat.cast_one
+    4658    45224  S.card
+    4632    16028  Ne.symm
+    4590    15045  Finset.sum_const
+    4567    42595  Subtype.ext
+    4508    21932  Nat.mul_le_mul_right
+    4429    17731  Finset.card_le_card
+    4427    28778  Fin.ext
+    4376    12765  Finset.sum_range_succ
+    4307    14920  Nat.pos_of_ne_zero
+    4282    13247  Nat.cast_sub
+    4234     7416  Nat.strong_induction_on
+    4203    23630  Finset.mem_filter.mpr
+    4203    11607  Nat.cast_add
+    4157    16007  Nat.prime_two
+    4107    19448  Nat.pow_le_pow_right
+    3968    18140  Prod.ext
+    3925    76939  Fintype.card
+    3759    24729  Nat.Coprime
+    3756    57289  Finset.Icc
+    3755    13532  Fintype.card_fin
+    3661    11081  Nat.cast_mul
+    3656    15330  Finset.mem_singleton
+    3656     7155  Nat.add_sub_cancel
+    3635    15586  Finset.mem_range
+    3559    11113  Finset.sum_mul
+    3510    15662  Finset.mem_insert
+    3493    48805  Nat.Prime
+    3418    20024  Bool.and_eq_true
+    3345    14366  Nat.mod_eq_of_lt
+    3345    14919  Finset.sum_comm
+    3306     9638  Nat.sub_add_cancel
+    3272     8713  Finset.sum_sub_distrib
+    3271    35584  Finset.univ.filter
+    3250    20990  Subtype.val
+    3217    13748  Prod.fst
+    3195    10914  Nat.mul_comm
+    3180    10448  Finset.card_univ
+    3158    92081  Real.sqrt
+    3111    15845  Finset.mem_image.mp
+    3109    76819  Nat.lt_or_ge
+    3058     6200  Nat.cast_zero
+    3005     8052  Finset.sum_eq_zero
+    2994     7226  Nat.eq_zero_or_pos
+    2967    16183  Real.norm_eq_abs
+    2936     5476  Finset.induction_on
+    2912    11194  Nat.mul_le_mul
+    2868     8414  Set.InjOn
+    2825    12401  Nat.prime_of_mem_primeFactors
+    2808     8394  Finset.prod_congr
+    2801    13754  Nat.prime_dvd_prime_iff_eq
+    2796   260381  Real.log
+    2796    10339  Finset.mem_range.mp
+    2785    10154  Nat.mul_pos
+    2718     7975  Finset.sum_insert
+    2717    16119  Prod.mk.injEq
+    2693    21946  List.range
+    2689    10408  PowerSeries.mk
+    2681     6183  Nat.cast_ofNat
+    2648     7671  Finset.mem_image
+    2636     5745  Nat.add_comm
+    2583    29001  List.mem_cons
+    2569     9040  Prod.snd
+    2566    25240  Set.range
+    2553     8639  Real.sq_sqrt
+    2544     6273  Nat.dvd_of_mem_primeFactors
+    2542     6826  Nat.dvd_of_mod_eq_zero
+    2509    35855  A.card
+    2499     7639  Nat.pow_le_pow_left
+    2471     7425  Finset.mem_range.mpr
+    2458   118118  Real.exp
+    2445     5509  Nat.div_add_mod
+    2436     7056  Nat.mul_div_cancel'
+    2421     7501  Finset.disjoint_left
+    2409     6012  Finset.sum_eq_single
+    2405    15264  T.card
+    2384    14236  Finset.mem_Icc
+    2351     5565  Finset.card_image_of_injective
+    2344     4966  Nat.lt_succ_self
+    2299     4753  Finset.prod_const
+    2268     7100  Finset.sum_filter
+    2243     7620  Finset.sum_nonneg
+    2241    15214  S.filter
+    2186     6693  Nat.factorization_mul
+    2160     7299  Finset.filter_subset
+    2159     6038  Finset.mem_insert_self
+    2157     6460  Finset.mem_coe
+    2156     7766  Bool.or_eq_true
+    2133     4354  Nat.mem_primeFactors.mpr
+    2129     7107  Finset.mem_insert_of_mem
+    2110     4621  Nat.succ_pos
+    2098     6565  Finset.mem_union
+    2092     5603  Finsupp.add_apply
+    2089    12134  False.elim
+    2088    96341  Real.pi
+    2078     5678  Finset.card_erase_of_mem
+    2071     4212  Finset.card_filter
+    2070     6397  Nat.add_assoc
+    2052     4322  Nat.cast_sum
+    2035     4944  Fintype.sum_prod_type
+    1981     4611  Nat.div_pos
+    1979     9265  Fin.val
+    1971     5519  Nat.cast_pow
+
+== identical skel_hash groups (files > 60 tokens): groups=0 files=0
+
+== identical tacseq_hash groups (files > 60 tokens): groups=1651 files=7084
+    115  Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R2.H1.R2.H1 | Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R2.H2.R2.H1 | Erdos1052.erdos_1052.R2.H1.R1.H2.R3.H2.R3.H3.R2.H1
+     98  Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1.R2.H2.R1.H1 | Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R3.H1.R3.H1.R1.H1.R1.H1 | Erdos1052.erdos_1052.R9.H2.R5.H2.R1.H1
+     84  Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H1.R3.H1.R3.H3 | Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H1.R3.H2.R3.H3 | Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R2.H2.R1.H2.R3.H3
+     83  Erdos101.erdos_101.R1.H1.R1.H1.R1.H2.R1.H2.R2.H1 | Erdos101.erdos_101.R1.H1.R1.H1.R1.H2.R2.H2.R3.H1 | Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R3.H2.R2.H1
+     79  Erdos1052.erdos_1052.R2.H1.R1.H1.R3.H2.R2.H3.R2.H2 | Erdos1052.erdos_1052.R2.H1.R1.H2.R1.H1.R2.H3.R3.H2 | Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H2.R1.H1.R3.H2
+     73  Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H1.R3.H1.R3.H2 | Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H1.R3.H2.R3.H2 | Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R2.H2.R1.H2.R3.H2
+     71  Erdos101.erdos_101.R1.H1.R1.H1.R2.H2.R2.H3.R3.H1 | Erdos101.erdos_101.R1.H1.R1.H1.R2.H2.R3.H3.R3.H1 | Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R2.H2.R3.H1
+     66  Erdos101.erdos_101.R1.H1.R1.H1.R3.H2.R3.H3.R3.H2 | Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R2.H3.R3.H2 | Erdos101.erdos_101.R3.H2.R3.H2.R2.H2.R3.H3.R3.H2
+     62  Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H1.R3.H1.R3.H1 | Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H1.R3.H2.R3.H1 | Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R2.H2.R1.H2.R3.H1
+     57  Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R3.H3.R2.H1 | Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R3.H3.R2.H2 | Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H2.R2.H2.R1.H2
+     55  oeis-a293058 | oeis-a293076 | oeis-a294565
+     41  Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R2.H1.R1.H1.R2.H2 | Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R2.H1.R1.H1.R3.H2 | Erdos142.erdos_142.variants.lower.R3.H2.R3.H2.R2.H2.R3.H2.R3.H2
+     41  oeis-a267876 | oeis-a271489 | oeis-a290527
+     37  Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H1.R1.H1.R2.H1 | Erdos1052.erdos_1052.R2.H2.R1.H2.R2.H1.R3.H1.R1.H1 | Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H1.R2.H3.R3.H1
+     36  Erdos396.erdos_396.R1.H2.R2.H2.R2.H2.R1.H2.R1.H2.R3.H2.R1.H2.R1.H1 | Erdos396.erdos_396.R1.H2.R2.H2.R2.H2.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1 | Erdos396.erdos_396.R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R2.H2.R1.H1
+     34  Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R1.H1.R3.H1.R1.H1 | Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R1.H1.R3.H1.R2.H1 | Erdos142.erdos_142.variants.lower.R3.H2.R3.H1.R2.H2.R2.H1
+     33  Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R2.H1.R3.H1 | Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R2.H2.R2.H1 | Erdos1052.erdos_1052.R3.H2.R2.H2.R1.H3.R1.H2.R2.H1
+     33  Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R2.H1.R3.H3 | Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R2.H2.R2.H3 | Erdos1052.erdos_1052.R3.H2.R2.H2.R1.H3.R1.H2.R2.H3
+     32  Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R3.H2 | Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R2.H1.R3.H2 | Erdos1052.erdos_1052.R3.H2.R2.H2.R3.H3.R1.H2.R3.H2
+     32  Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R3.H3 | Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R3.H1.R3.H3 | Erdos1052.erdos_1052.R3.H2.R2.H2.R3.H3.R1.H2.R3.H3
+     32  Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R1.H2.R3.H1.R1.H1 | Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R2.H1.R2.H1 | Erdos142.erdos_142.variants.lower.R3.H2.R3.H2.R3.H2.R2.H1
+     31  Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R2.H1.R3.H2 | Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R2.H2.R2.H2 | Erdos1052.erdos_1052.R3.H2.R2.H2.R1.H3.R1.H2.R2.H2
+     31  Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R3.H2.R3.H1 | Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R3.H2.R3.H2 | Erdos1052.erdos_1052.R3.H2.R2.H2.R2.H3.R2.H1.R3.H2
+     30  Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R3.H1 | Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R1.H1.R1.H2.R3.H1 | Erdos1052.erdos_1052.R3.H2.R2.H2.R3.H3.R1.H2.R3.H1
+     29  Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R1.H1.R3.H1 | Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R1.H2.R2.H1 | Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H1.R2.H2.R1.H1
+
+== imports [('OMAStatements.*', 18799), ('Mathlib', 15170), ('OMAReductions.*', 14758), ('Mathlib.Tactic', 826), ('Mathlib.Tactic.Ring', 650), ('Mathlib.Tactic.Linarith', 565), ('Mathlib.Tactic.NormNum', 441), ('Mathlib.Tactic.Positivity', 330), ('Mathlib.Data.ZMod.Basic', 314), ('Mathlib.Tactic.FieldSimp', 293), ('Mathlib.Tactic.IntervalCases', 265), ('Mathlib.Algebra.BigOperators.Ring.Finset', 256), ('Mathlib.Algebra.Order.BigOperators.Group.Finset', 254), ('Mathlib.Tactic.FinCases', 247), ('Mathlib.Tactic.LinearCombination', 242), ('Mathlib.Algebra.BigOperators.Fin', 220), ('Mathlib.Algebra.BigOperators.Group.Finset.Basic', 217), ('Mathlib.Data.Nat.Factorization.Basic', 178), ('Mathlib.Algebra.BigOperators.Intervals', 178), ('Mathlib.Data.Fintype.BigOperators', 166), ('Mathlib.Data.Fintype.EquivFin', 163), ('Mathlib.Data.Fintype.Card', 149), ('Mathlib.Tactic.Abel', 149), ('Mathlib.Data.Real.Basic', 149), ('Mathlib.Data.Finset.Card', 144)]
+
+== helper declaration names shared across distinct base problems, top 150
+   3087  OMA.disproof
+   1083  F
+   1041  S
+    989  a_eq
+    904  P
+    902  gf
+    888  G
+    873  V
+    839  conjecture
+    803  T
+    794  key
+    778  step
+    769  R
+    736  main_proof
+    699  cnt
+    691  recurrence
+    684  D
+    678  W
+    676  E
+    669  shift
+    645  A
+    567  B
+    560  main
+    513  b
+    499  Q
+    492  weight
+    466  g
+    464  controls
+    429  L
+    428  U
+    419  f
+    402  a_rec
+    400  H
+    391  K
+    380  recur
+    378  result
+    374  far
+    368  card_piece
+    354  M
+    354  dl
+    352  good
+    352  Valid
+    350  core
+    350  lo
+    349  al
+    345  closed
+    337  cf0
+    337  hi
+    337  a_closed
+    333  mk
+    332  cls
+    330  inner
+    329  e
+    324  Good
+    320  c
+    320  cf1
+    316  term
+    312  a_succ
+    311  H1
+    311  orient
+    309  par
+    308  be
+    308  rk
+    304  H2
+    304  Ac
+    300  lower
+    300  v2
+    300  scale
+    300  w
+    298  v1
+    297  nxt
+    295  v3
+    293  fd
+    293  Gs
+    292  gc
+    292  E_step
+    290  a_step
+    287  count
+    286  grow
+    286  Cc
+    285  pot
+    285  Bx
+    285  F_nonneg
+    284  dk
+    284  Dm
+    284  Bc
+    282  fi
+    282  F_le
+    281  tau
+    281  prim
+    281  Bp
+    281  re
+    280  lev
+    280  Ap
+    278  dh
+    278  Rb
+    278  desc
+    277  PF
+    277  Lq
+    277  dist_eq
+    277  a_one
+    276  ka
+    276  lip
+    273  val
+    273  cf2
+    272  u
+    271  cf3
+    271  dv
+    271  coord_le
+    271  uh
+    270  far_step
+    270  b_step
+    270  exists_F
+    270  le_F
+    270  CcT
+    269  uk
+    269  bound_of
+    269  step_down
+    269  fk1
+    269  fk2
+    269  dlv
+    269  scl
+    268  small_box
+    268  F_attained
+    268  mh
+    268  nonadj
+    268  near_box
+    268  pair_of
+    268  tget
+    268  adj_of_mem
+    268  ruleT
+    267  le_F0
+    267  le_F1
+    267  le_F2
+    267  le_F3
+    267  le_F4
+    267  le_F5
+    267  F_le_all
+    267  max_ex
+    267  E_move
+    267  not_pair2
+    267  farkas
+    267  srcv
+    267  dlOK
+    267  scl_le
+    267  scl_eq
+    267  ruleOK
+    267  tables_ok
+    267  dvd_contra
+    267  far_desc
+
+== credited handles: distinct 797 top [('', 26784), ('dogaozden', 885), ('weed1231', 667), ('ivillar', 434), ('agchua', 250), ('quenzburn', 230), ('DPS0340', 154), ('yongukpark', 152), ('futurum-dev', 148), ('muhuuh', 135), ('marcusbuffett', 125), ('harrisonsmoove', 122), ('ReSparkOS', 120), ('josusanmartin', 117), ('Oceanswave', 114)]

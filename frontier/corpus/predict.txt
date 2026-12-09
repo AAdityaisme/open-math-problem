@@ -1,0 +1,9 @@
+train (12-02): 17898 conjectures, 11316 with verdict; in-sample AUC 0.849
+test: 6582 open on 12-02, 602 got a verdict by 12-09 (9.1%); out-of-time AUC 0.718
+  predicted quintile 1: 1316 problems,  279 decided in the week (21.2%)
+  predicted quintile 2: 1316 problems,  145 decided in the week (11.0%)
+  predicted quintile 3: 1316 problems,   98 decided in the week (7.4%)
+  predicted quintile 4: 1316 problems,   54 decided in the week (4.1%)
+  predicted quintile 5: 1318 problems,   26 decided in the week (2.0%)
+
+verdict rate on 12-02 by feature (n >= 150):

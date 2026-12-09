@@ -1,6 +1,10 @@
 # Erdős Problem #881: order 2 settled, higher orders partial
 
-Updated: 2026-12-07
+Updated: 2026-12-09
+
+**Update, 2026-12-09.** Order 5 also has a negative answer: Lean proof in
+`lean-five/`, paper proof in `order5-proof.tex`. Orders 3 and 4 are open.
+Where the text below says orders 3 to 5 are open, read 3 and 4.
 
 **Update, 2026-12-07.** #881 has a negative answer at every order k ≥ 6:
 Lean proof in `lean-lower/`, paper proof in `lower-orders-proof.tex`. It uses

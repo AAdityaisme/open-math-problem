@@ -1,0 +1,3 @@
+292 coefficient+1 -> FALSE
+8 polynomial form (skipped)
+214 start one step earlier -> FALSE

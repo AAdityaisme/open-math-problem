@@ -1,0 +1,2 @@
+{"A": "A207086", "verdict": "TRUE", "k": 6, "q": 2, "m": 1936, "order": 81, "N": 81, "data_terms": 15, "checked_to": 2020, "first_fail": null, "secs": 18.9}
+{"A": "A207907", "verdict": "TRUE", "k": 7, "q": 2, "m": 1600, "order": 84, "N": 84, "data_terms": 21, "checked_to": 1687, "first_fail": null, "secs": 3.0}

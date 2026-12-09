@@ -1,0 +1,117 @@
+reductions 26099 of which newer than clone (hyp count inferred, >=2): 7530
+bases with a reduction tree: 6564 {'closed_by_reduction': 186, 'open': 5430, 'whole_proof': 948}
+open bases by number of open leaves (10=10+): [(1, 2041), (2, 1820), (3, 575), (4, 373), (5, 194), (6, 130), (7, 72), (8, 51), (9, 25), (10, 149)]
+
+closest to done (1 open leaf), sample of 40:
+2041
+
+open hypothesis texts shared by >1 base problem: 45
+7 | ∀ z : Fin 3 → ℂ, LinearIndependent ℚ z → ((3 : ℕ) : Cardinal) ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z))) | ['Irrational.irrational_pi_to_e', 'Irrational.irrational_pi_to_pi', 'Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer', 'Transcendental.pi_pow_pi_pow_pi_pow_pi_transcendental', 'Transcendental.pi_pow_pi_pow_pi_transcendental', 'Transcendental.pi_pow_pi_transcendental']
+7 | RiemannHypothesis | ['Erdos233.erdos_233.variants.upper_bound_unconditional', 'Mills.mem_Ioo', 'OeisA38098.conjecture1', 'RiemannHypothesis.lagarias_criterion_rhs', 'RiemannHypothesis.weil_positivity_criterion_rhs', 'riemannZeta.simple_prop_one_hundred']
+4 | ∀ z : Fin 4 → ℂ, LinearIndependent ℚ z → ((4 : ℕ) : Cardinal) ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z))) | ['Irrational.irrational_pi_to_e', 'Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer', 'Transcendental.pi_pow_pi_pow_pi_pow_pi_transcendental', 'Transcendental.pi_pow_pi_pow_pi_transcendental']
+4 | ∀ n : ℕ, 100 < n → 0 < n → ∃ m : ℕ, 0 < m ∧ r m = n | ['oeis-a254617', 'oeis-a254677', 'oeis-a254680', 'oeis-a255160']
+4 | let ev (V : Type) (m : V → V → Prop) {n : ℕ} (e : Fin n → V) (φ : SetTheorySemisentence n) : Prop := let tv {k} (e : Fin k → V) : Semiterm ℒₛₑₜ Empty k → V := @Semiterm.rec ℒₛₑₜ Empty k (fun _ => V) e Empty.elim (fun {_} f _ _ => f.elim) let rl {k j} (r : Language.Set.Rel j) (v : Fin j → Semiterm ℒₛ | ['Constant14.c14_le_20', 'Constant14.c14_le_432', 'Constant14.c14_le_748', 'Constant14.c14_upper_bound_improved']
+3 | ∀ z : Fin 2 → ℂ, LinearIndependent ℚ z → ((2 : ℕ) : Cardinal) ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z))) | ['Irrational.irrational_e_to_e', 'Irrational.irrational_pi_to_e', 'Transcendental.pi_pow_exp_transcendental']
+3 | ∀ n : ℕ, 48 ≤ n → let z := Real.log n (π n : ℝ) < (n : ℝ) * (1 / (z - 1 - 1 / z - 3.024334 / z^2 - 12.975666 / z^3 - 71.048668 / z^4 - 461.364417856444 / z^5 - 4331.1 / z^6)) | ['oeis-a342070', 'oeis-a342071', 'oeis-a342839']
+3 | ∀ n : ℕ, (f n).Prime → f n % 3 = 1 → ¬ (2 ^ f n - 1).Prime | ['oeis-a217494', 'oeis-a217498', 'oeis-a217621']
+3 | ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0 | ['Erdos770.erdos_770.parts.iii', 'Erdos985.erdos_985', 'Idoneal.idoneal_numbers_completeness']
+3 | (∀ σ : ℝ, 0 < σ → ∃ (m L : ℕ), 0 < m ∧ (L : ℝ) ≤ (2 : ℝ) ^ (σ * m) ∧ ∃ (u v : Fin L → ℕ), (∀ l, u l + v l = m) ∧ ∃ (A0 A1 A2 A3 : ∀ l : Fin L, Fin (2 ^ m) → Fin (2 ^ u l) → Fin (2 ^ v l) → ℂ), ∀ x : Fin 4 → Fin (2 ^ m), (if x 0 = x 2 ∧ x 1 = x 3 then (1 : ℂ) else 0) = ∑ l : Fin L, ∑ a : Fin (2 ^ u l | ['Erdos20.erdos_20', 'Erdos535.erdos_535', 'Erdos535.erdos_535.variants.sunflower_strong']
+3 | (Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}) | ['oeis-a370500', 'oeis-a370740', 'oeis-a380494']
+2 | ∃ c : ℝ, 0 < c ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → 144 ∣ k → ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → ∃ Z : ℕ, (Z = 1 ∨ (Z.Prime ∧ c * log (log (N : ℝ)) ≤ (Z : ℝ))) ∧ ∀ (h : Fin k → ℕ) (col : Fin k → Fin 9) (b : ℕ), Function.Injective h → (∀ i, h i ≤ N) → (∀ p : ℕ, p.Prime  | ['Erdos5.erdos_5.variants.banks_freiberg_maynard', 'Erdos5.erdos_5.variants.banks_freiberg_maynard_measure']
+2 | ∃ A D : ℕ, ∀ m n : ℕ, n ≤ 2^m → let H := D * (m + 1)^A 64 ≤ H ∧ ((Ioc n (n + H)).filter fun q => ∃ p : ℕ, p.Prime ∧ H / 8 < p ∧ p * p ∣ q).card < H - 7 * H / 8 | ['Erdos945.erdos_945', 'Erdos945.erdos_945.variants.constant']
+2 | ∀ ν : ℝ, 2 < ν → ∀ (θ A B C σ : ℚ) (η ε F : ℝ) (m : ℕ), let K : ℕ := ⌊(C : ℝ) ^ m⌋₊ let w : ℝ := ((B : ℝ) ^ m)⁻¹ let v : ℝ := 2 * K * (θ : ℝ) ^ m * w (0 < (θ : ℝ) ∧ (θ : ℝ) < A ∧ (A : ℝ) < B ∧ (B : ℝ) < 1 ∧ 1 < (C : ℝ) ∧ (B : ℝ) < 1 / C ∧ (B : ℝ) < C * θ ∧ (C : ℝ) * θ < 1 ∧ 0 < η ∧ η < 1 ∧ 0 < ε ∧ ε | ['FlintCooksonHills.cookson_hills_series_converges', 'FlintCooksonHills.flint_hills_series_converges']
+2 | ∀ β : ℝ, 15 / (32 * Real.sqrt (Real.exp 1)) < β → ∃ C : ℝ, 1 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ ∀ᶠ x : ℝ in atTop, c * x / Real.log x ^ C ≤ (({p : ℕ | p.Prime ∧ x < (p : ℝ) ∧ (p : ℝ) ≤ 2 * x ∧ ∀ q : ℕ, q.Prime → q ∣ p - 1 → (q : ℝ) ≤ x ^ β}.ncard : ℕ) : ℝ) | ['Erdos1057.erdos_1057.variants.harman_lower_bound', 'Erdos1057.erdos_1057.variants.lichtman_lower_bound']
+2 | ∀ β : ℝ, 0 < β → β < 1 → (∃ C : ℝ, 1 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ ∀ᶠ x : ℝ in atTop, c * x / Real.log x ^ C ≤ (({p : ℕ | p.Prime ∧ x < (p : ℝ) ∧ (p : ℝ) ≤ 2 * x ∧ ∀ q : ℕ, q.Prime → q ∣ p - 1 → (q : ℝ) ≤ x ^ β}.ncard : ℕ) : ℝ)) → ∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℝ in atTop, x ^ ((0.4736 : ℝ) * (1 - β) - ε) ≤ Erdos | ['Erdos1057.erdos_1057.variants.harman_lower_bound', 'Erdos1057.erdos_1057.variants.lichtman_lower_bound']
+2 | ∀ β : Fin 4 → ℝ, Monotone β → ∃ i j, i < j ∧ β j - β i ∈ limitPointSet | ['Erdos5.erdos_5.variants.hildebrand_maier_measure', 'Erdos5.erdos_5.variants.merikoski_measure']
+2 | ∀ z : Fin 5 → ℂ, LinearIndependent ℚ z → ((5 : ℕ) : Cardinal) ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z))) | ['Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer', 'Transcendental.pi_pow_pi_pow_pi_pow_pi_transcendental']
+2 | ∀ p b c l : ℕ, p.Prime → 2 ≤ b → 2 ≤ c → l.Prime → 5 ≤ l → p = ∑ i ∈ Finset.range 3, b ^ i → p = ∑ i ∈ Finset.range l, c ^ i → p = 31 ∨ p = 8191 | ['oeis-a290015', 'oeis-a361914']
+2 | ∀ p b c k l : ℕ, p.Prime → 2 ≤ b → 2 ≤ c → k.Prime → l.Prime → 5 ≤ k → k < l → p = ∑ i ∈ Finset.range k, b ^ i → p = ∑ i ∈ Finset.range l, c ^ i → False | ['oeis-a290015', 'oeis-a361914']
+2 | ∀ n k : ℕ, 0 < n → collatzSteps n = some k → 3 * 2 ^ (k - ((Finset.range k).filter (fun i => collatzStep^[i] n % 2 = 1)).card) < 4 * (3 ^ ((Finset.range k).filter (fun i => collatzStep^[i] n % 2 = 1)).card * n) | ['OeisA153330.conjecture2', 'OeisA153330.conjecture3']
+2 | ∀ n : ℕ, n ≤ 100 → 0 < n → ∃ m : ℕ, 0 < m ∧ r m = n | ['oeis-a254617', 'oeis-a254677']
+2 | ∀ n : ℕ, Odd n → 10^7 ≤ n → let L := Nat.log 2 (n-1) let hits := fun p : ℕ => (Finset.range L).filter fun j => p^2 ∣ n-2^(j+1) let active := ((Finset.range (n+1)).filter Nat.Prime).filter fun p => 23< p ∧ (hits p).Nonempty 2*active.card+8 ≤ L | ['Erdos11.erdos_11', 'Erdos11.erdos_11.variants.not_four_dvd']
+2 | ∀ n : ℕ, 88_783 < n → let z := Real.log n (n : ℝ) * (1 / z + 1 / z^2 + 2 / z^3) ≤ (π n : ℝ) | ['oeis-a342070', 'oeis-a342071']
+2 | ∀ n : ℕ, 500 < n → ∃ p : ℕ, p.Prime ∧ n ^ 2 < p ∧ p < (n + 1) ^ 2 | ['oeis-a224363', 'oeis-a279931']
+2 | ∀ n : ℕ, 100 < n → ∃ B : ℕ, ∀ k : ℕ, g^[k] n ≤ B | ['oeis-a219303', 'oeis-a219960']
+2 | ∀ n : ℕ, 1 ≤ n → (f n).Prime → f n % 3 = 1 → ¬ (2 ^ f n - 1).Prime | ['oeis-a221903', 'oeis-a243957']
+2 | ∀ m : ℕ, Odd m → 7 ≤ m → ∃ a b c : ℕ, a.Prime ∧ b.Prime ∧ c.Prime ∧ a + b + c = m | ['oeis-a087942', 'oeis-a282135']
+2 | ∀ m : ℕ, Odd m → 17 < m → m ≠ 25 → m ≠ 49 → 2 * 20000 + 1 < m → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ m = p + 8 * q | ['oeis-a223174', 'oeis-a223175']
+2 | ∀ k : ℕ, 2 ≤ k → ArithmeticFunction.sigma 1 k = 2 * k - 1 → (IsSquare k ∨ ∃ r : ℕ, k = 2 * r ^ 2) → ∃ q : ℕ, k = 2 ^ q | ['oeis-a227759', 'oeis-a227760']
+2 | ∀ k : ℕ, 10 ^ 6 ≤ Nat.nth Nat.Prime k → (Nat.nth Nat.Prime (k + 1) - Nat.nth Nat.Prime k) ^ 2 < 2 * Nat.nth Nat.Prime k | ['oeis-a063535', 'oeis-a362527']
+2 | ∀ c : ℝ, 0 < c → ∀ k : ℕ, 1 ≤ k → ∀ β : Fin k → ℝ, Monotone β → (∀ i, 0 ≤ β i) → ∀ x : ℝ, 1 ≤ x → ∃ y₀ C : ℝ, ∀ (y z : ℝ) (Z : ℕ), y₀ ≤ y → (∀ i, 2 * y * (1 + (1 + β i) * x) ≤ 2 * z) → 2 * z ≤ y * log (log y) / log (log (log y)) → (Z = 1 ∨ (Z.Prime ∧ c * log z ≤ (Z : ℝ))) → ∃ (a : ℕ → ℕ) (h : Fin k  | ['Erdos5.erdos_5.variants.banks_freiberg_maynard', 'Erdos5.erdos_5.variants.banks_freiberg_maynard_measure']
+2 | ∀ a b k N : ℕ, 1 ≤ b → 1 ≤ k → ∃ n : ℕ, N ≤ n ∧ 2 ≤ n ∧ |((Nat.nth Nat.Prime (n + 1) - Nat.nth Nat.Prime n : ℕ) : ℝ) * (b : ℝ) - (a : ℝ) * Real.log (n : ℝ)| * (k : ℝ) < (b : ℝ) * Real.log (n : ℝ) | ['Erdos5.erdos_5.variants.dense', 'Erdos5.erdos_5.variants.limit_point_set']
+2 | ∀ N : ℕ, ∃ a : ℕ, N ≤ a ∧ 1 ≤ a ∧ a ≠ (∑ d ∈ a.properDivisors, d) ∧ ∑ d ∈ (∑ d ∈ a.properDivisors, d).properDivisors, d = a | ['AmicableNumbers.infinitely_many_amicable', 'Erdos830.erdos_830.parts.i']
+2 | ∀ A : ℕ → ℕ, Erdos359.IsGoodFor A 1 → (fun k ↦ (A k : ℝ)) ~[Filter.atTop] (fun k ↦ k * (k : ℝ).log / (k : ℝ).log.log) | ['Erdos359.erdos_359.parts.i', 'Erdos359.erdos_359.parts.ii']
+2 | ∀ (K : Type) [Field K] [NumberField K] (E : WeierstrassCurve K) [E.IsElliptic], AnalyticOnNhd ℂ E.LSeries {s | (3 / 2 : ℝ) < s.re} | ['HasseWeil.exists_hasAnalyticContinuation', 'HasseWeil.exists_hasMeromorphicContinuation']
+2 | ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G], ¬ AdmitsLieGroupStructure G → (∀ V : Set G, IsOpen V → (1 : G) ∈ V → ∃ F : Subgroup G, F ≠ ⊥ ∧ Finite F ∧ (F : Set G) ⊆ V) ∨ (∃ (p : ℕ) (_ : Fact p.Prime) (f : ℤ_[p] → G), (∀ a b, f (a + b) = f a  | ['Hilbert5.hilbert_smith_conjecture', 'Hilbert5.hilbert_smith_conjecture.variants.dimension_three']
+2 | Transcendental (Algebra.adjoin ℚ ({π} : Set ℝ)) (∫ x in (0 : ℝ)..1, 1 / √(1 - x ^ 3)) | ['Transcendental.transcendental_gamma_one_div_six', 'Transcendental.transcendental_gamma_one_div_three']
+2 | IsGraphRamsey 25 4 5 | ['RamseyNumbers.ramsey_number_five_five_upper_bound', 'RamseyNumbers.ramsey_number_six_six_upper_bound']
+2 | (∃ k : ℕ, 0 < k ∧ ∃ C : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n → preimageCount n ≤ C * Nat.log 3 n ^ k) → ∃ k : ℝ, 0 < k ∧ ∃ C : ℝ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → Even n → (preimageCount n : ℝ) ≤ C * (Real.log n) ^ k | ['oeis-a287251', 'oeis-a287262']
+
+hypothesis texts (any status) shared by >1 base: 354 of 34469 distinct texts
+9 0 | RiemannHypothesis | ['DensityHypothesis.density_hypothesis_zeta_zeros', 'Erdos233.erdos_233.variants.upper_bound_unconditional', 'Erdos462.erdos_462', 'Mills.mem_Ioo', 'OeisA38098.conjecture1']
+8 0 | ∀ z : Fin 3 → ℂ, LinearIndependent ℚ z → ((3 : ℕ) : Cardinal) ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z))) | ['Irrational.irrational_pi_to_e', 'Irrational.irrational_pi_to_pi', 'Transcendental.pi_pow_exp_transcendental', 'Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer', 'Transcendental.pi_pow_pi_pow_pi_pow_pi_transcendental']
+7 7 | ∀ n : ℕ, ¬ 4 ∣ n → n % 8 ≠ 7 → ∃ a b c : ℕ, n = a ^ 2 + b ^ 2 + c ^ 2 | ['oeis-a260625', 'oeis-a267121', 'oeis-a272336', 'oeis-a273278', 'oeis-a273616']
+7 0 | ∀ n : ℕ, 500 < n → ∃ p : ℕ, p.Prime ∧ n ^ 2 < p ∧ p < (n + 1) ^ 2 | ['oeis-a077766', 'oeis-a077767', 'oeis-a143224', 'oeis-a143225', 'oeis-a143226']
+7 7 | ∀ n : ℕ, 0 < n → n ≤ 500 → ∃ p : ℕ, p.Prime ∧ n ^ 2 < p ∧ p < (n + 1) ^ 2 | ['oeis-a077766', 'oeis-a077767', 'oeis-a143224', 'oeis-a143225', 'oeis-a143226']
+6 6 | Tendsto (fun n : ℕ => log (Nat.nth Nat.Prime n) / log n) atTop (𝓝 1) | ['Erdos5.erdos_5.variants.banks_freiberg_maynard', 'Erdos5.erdos_5.variants.banks_freiberg_maynard_measure', 'Erdos5.erdos_5.variants.hildebrand_maier_measure', 'Erdos5.erdos_5.variants.merikoski_bounded_gaps', 'Erdos5.erdos_5.variants.merikoski_measure']
+5 0 | ∀ z : Fin 4 → ℂ, LinearIndependent ℚ z → ((4 : ℕ) : Cardinal) ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z))) | ['Irrational.irrational_pi_to_e', 'Transcendental.pi_pow_exp_transcendental', 'Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer', 'Transcendental.pi_pow_pi_pow_pi_pow_pi_transcendental', 'Transcendental.pi_pow_pi_pow_pi_transcendental']
+5 5 | ∀ A B : ℝ, 0 < A → 0 < B → ∃ C > (0:ℝ), ∀ᶠ x : ℕ in atTop, ∀ d : ℕ, 1 ≤ d → (d:ℝ) ≤ (Real.log x)^B → ∀ χ : DirichletCharacter ℂ d, χ.IsPrimitive → χ ≠ 1 → ∀ y ≤ x, ‖∑ n ∈ Icc 1 y, (Λ n : ℂ) * χ (n : ZMod d)‖ ≤ C*x/(Real.log x)^A | ['ElliottHalberstamConjecture.elliott_halberstam.variants.bombieri_vinogradov', 'Erdos427.erdos_427.variants.shiu', 'Erdos6.erdos_6.variants.decreasing', 'Erdos6.erdos_6.variants.increasing', 'Erdos687.erdos_687.variants.maier_pomerance']
+5 5 | let sat (V : Type) (mem : V → V → Prop) (σ : SetTheorySentence) : Prop := let tv {m : ℕ} (e : Fin m → V) : Semiterm ℒₛₑₜ Empty m → V := @Semiterm.rec ℒₛₑₜ Empty m (fun _ => V) e Empty.elim (fun {_} f _ _ => f.elim) @Semiformula.rec ℒₛₑₜ Empty (fun m _ => (Fin  | ['Constant14.c14_le_20', 'Constant14.c14_le_432', 'Constant14.c14_le_748', 'Constant14.c14_upper_bound', 'Constant14.c14_upper_bound_improved']
+5 5 | let ev (V : Type) (mem : V → V → Prop) {m : ℕ} (e : Fin m → V) (φ : SetTheorySemisentence m) : Prop := let tv {n : ℕ} (e : Fin n → V) : Semiterm ℒₛₑₜ Empty n → V := @Semiterm.rec ℒₛₑₜ Empty n (fun _ => V) e Empty.elim (fun {_} f _ _ => f.elim) @Semiformula.rec | ['Constant14.c14_le_20', 'Constant14.c14_le_432', 'Constant14.c14_le_748', 'Constant14.c14_upper_bound', 'Constant14.c14_upper_bound_improved']
+5 1 | let ev (V : Type) (m : V → V → Prop) {n : ℕ} (e : Fin n → V) (φ : SetTheorySemisentence n) : Prop := let tv {k} (e : Fin k → V) : Semiterm ℒₛₑₜ Empty k → V := @Semiterm.rec ℒₛₑₜ Empty k (fun _ => V) e Empty.elim (fun {_} f _ _ => f.elim) let rl {k j} (r : Lang | ['Constant14.c14_le_20', 'Constant14.c14_le_432', 'Constant14.c14_le_748', 'Constant14.c14_upper_bound', 'Constant14.c14_upper_bound_improved']
+5 5 | let ev (V : Type) (m : V → V → Prop) {n : ℕ} (e : Fin n → V) (φ : SetTheorySemisentence n) : Prop := let tv {k} (e : Fin k → V) : Semiterm ℒₛₑₜ Empty k → V := @Semiterm.rec ℒₛₑₜ Empty k (fun _ => V) e Empty.elim (fun {_} f _ _ => f.elim) let rl {k j} (r : Lang | ['Constant14.c14_le_20', 'Constant14.c14_le_432', 'Constant14.c14_le_748', 'Constant14.c14_upper_bound', 'Constant14.c14_upper_bound_improved']
+5 5 | let P (x d : ℕ) := (∑ χ ∈ ((Finset.univ.filter (fun χ : DirichletCharacter ℂ d => χ.IsPrimitive)).erase 1), (Finset.range (x+1)).sup' (by simp) (fun y => ‖∑ n ∈ Icc 1 y, (Λ n : ℂ) * χ (n : ZMod d)‖)) / (d.totient : ℝ) ∃ C > (0:ℝ), ∀ x k : ℕ, 2 ≤ x → 1 ≤ k → ∑  | ['ElliottHalberstamConjecture.elliott_halberstam.variants.bombieri_vinogradov', 'Erdos427.erdos_427.variants.shiu', 'Erdos6.erdos_6.variants.decreasing', 'Erdos6.erdos_6.variants.increasing', 'Erdos687.erdos_687.variants.maier_pomerance']
+5 5 | Irrational Real.pi | ['Irrational.irrational_pi_to_pi', 'Transcendental.pi_pow_pi_pow_pi_pow_pi_not_integer', 'Transcendental.pi_pow_pi_pow_pi_pow_pi_transcendental', 'Transcendental.pi_pow_pi_pow_pi_transcendental', 'Transcendental.pi_pow_pi_transcendental']
+4 4 | ∃ c C : ℝ, 0<c ∧ 0<C ∧ ∀ᶠ x : ℝ in atTop, ∀ q : ℕ, [NeZero q] → (q:ℝ)≤exp (sqrt (log x)/2) → ∀ χ : DirichletCharacter ℂ q, χ.IsPrimitive → χ≠1 → let S := ‖∑ n ∈ range (⌊x⌋₊+1), χ (n:ZMod q)*(Λ n:ℂ)‖ S ≤ C*x*exp (-c*sqrt (log x)) ∨ ∃ β : ℝ, χ^2=1 ∧ χ.LFunction  | ['Erdos427.erdos_427.variants.shiu', 'Erdos5.erdos_5.variants.pintz', 'Erdos6.erdos_6.variants.decreasing', 'Erdos6.erdos_6.variants.increasing']
+4 4 | ∃ c : ℝ, 0<c ∧ ∀ D : ℝ, 0<D → ∃ C : ℝ, 0<C ∧ ∀ x : ℝ, 4≤x → ∀ (q : ℕ) [NeZero q], (q:ℝ) ≤ (Real.log x)^D → ∀ χ : DirichletCharacter ℂ q, χ.IsPrimitive → χ≠1 → ‖∑ n ∈ range (⌊x⌋₊+1), χ (n:ZMod q)*(Λ n:ℂ)‖ ≤ C*x*Real.exp (-c*Real.sqrt (Real.log x)) | ['Erdos427.erdos_427.variants.shiu', 'Erdos5.erdos_5.variants.pintz', 'Erdos6.erdos_6.variants.decreasing', 'Erdos6.erdos_6.variants.increasing']
+4 4 | ∀ ε : ℝ, 0<ε → ∃ b : ℝ, 0<b ∧ ∀ q : ℕ, [NeZero q] → ∀ χ : DirichletCharacter ℂ q, χ^2=1 → χ≠1 → ∀ t : ℝ, χ.LFunction (t:ℂ)=0 → t ≤ 1-b*(q:ℝ)^(-ε) | ['Erdos427.erdos_427.variants.shiu', 'Erdos5.erdos_5.variants.pintz', 'Erdos6.erdos_6.variants.decreasing', 'Erdos6.erdos_6.variants.increasing']
+4 4 | ∀ {D U V : ℕ} {x Δ : ℝ}, 1≤D → 1≤U → 1≤V → 3≤x → (D:ℝ)≤x → (V:ℝ)≤x → 0<Δ → Δ<1 → ∑ k ∈ Finset.Ico D (2 * D), (1 / (Nat.totient (k + 1) : ℝ)) * ∑ χ ∈ Finset.univ.filter (fun χ : DirichletCharacter ℂ (k + 1) => χ.IsPrimitive), ‖(∑ n ∈ range (⌊x⌋₊+1), χ (n:ZMod ( | ['Erdos427.erdos_427.variants.shiu', 'Erdos5.erdos_5.variants.pintz', 'Erdos6.erdos_6.variants.decreasing', 'Erdos6.erdos_6.variants.increasing']
+4 4 | ∀ x : ℝ, 3≤x → ∀ Q : ℕ, 1≤Q → (Q:ℝ)≤x → ∀ a : ℕ→ℕ, (∀ q, Nat.Coprime (a q) q) → (∑ q ∈ Icc 1 Q, |∑ p ∈ (range (⌊x⌋₊+1)).filter (fun p => p.Prime ∧ p%q=a q%q), log p - x/(Nat.totient q:ℝ)|) ≤ 2*Q*sqrt x*log x + 12*log x*(|(∑ n ∈ range (⌊x⌋₊+1), (Λ n:ℝ))-x| + 2* | ['Erdos427.erdos_427.variants.shiu', 'Erdos5.erdos_5.variants.pintz', 'Erdos6.erdos_6.variants.decreasing', 'Erdos6.erdos_6.variants.increasing']
+4 2 | ∀ n : ℕ, n ≤ 100 → 0 < n → ∃ m : ℕ, 0 < m ∧ r m = n | ['oeis-a254617', 'oeis-a254677', 'oeis-a254680', 'oeis-a255160']
+4 0 | ∀ n : ℕ, 100 < n → 0 < n → ∃ m : ℕ, 0 < m ∧ r m = n | ['oeis-a254617', 'oeis-a254677', 'oeis-a254680', 'oeis-a255160']
+4 3 | ∀ n : ℕ, (f n).Prime → f n % 3 = 2 → ¬ (2 * f n + 1).Prime → ¬ (2 ^ f n - 1).Prime | ['oeis-a217494', 'oeis-a217498', 'oeis-a217500', 'oeis-a217621']
+4 1 | ∀ n : ℕ, (f n).Prime → f n % 3 = 1 → ¬ (2 ^ f n - 1).Prime | ['oeis-a217494', 'oeis-a217498', 'oeis-a217500', 'oeis-a217621']
+4 4 | ∀ A : ℝ, 0<A → ∃ B C : ℝ, A+3≤B ∧ 0<C ∧ ∀ᶠ x : ℝ in atTop, (∑ k ∈ Ico 2 ⌊sqrt x/(log x)^B⌋₊, (1/(Nat.totient (k+1):ℝ)) * ∑ χ ∈ univ.filter (fun χ : DirichletCharacter ℂ (k+1) => χ.IsPrimitive), ‖∑ n ∈ range (⌊x⌋₊+1), χ (n : ZMod (k+1)) * (Λ n : ℂ)‖) ≤ C*x/(log | ['Erdos427.erdos_427.variants.shiu', 'Erdos5.erdos_5.variants.pintz', 'Erdos6.erdos_6.variants.decreasing', 'Erdos6.erdos_6.variants.increasing']
+4 4 | ∀ A : ℝ, 0<A → (fun x : ℝ => (∑ n ∈ range (⌊x⌋₊+1), (Λ n : ℝ))-x) =o[atTop] fun x : ℝ => x/(log x)^A | ['Erdos427.erdos_427.variants.shiu', 'Erdos5.erdos_5.variants.pintz', 'Erdos6.erdos_6.variants.decreasing', 'Erdos6.erdos_6.variants.increasing']
+4 4 | ∀ A : ℝ, 0 < A → ∃ B C : ℝ, ∀ x : ℝ, 2 ≤ x → ∀ a : ℕ → ℕ, (∀ q, Nat.Coprime (a q) q) → ∑ q ∈ Finset.Icc 1 ⌊Real.sqrt x / Real.log x ^ B⌋₊, |∑ p ∈ (Finset.range (⌊x⌋₊ + 1)).filter (fun p => p.Prime ∧ p % q = a q % q), Real.log p - x / (Nat.totient q : ℝ)| ≤ C * | ['Erdos427.erdos_427.variants.shiu', 'Erdos5.erdos_5.variants.pintz', 'Erdos6.erdos_6.variants.decreasing', 'Erdos6.erdos_6.variants.increasing']
+4 4 | ∀ (R : Type) [CommRing R] [IsRegularLocalRing R] (M₁ M₂ M₃ N : Type) [AddCommGroup M₁] [Module R M₁] [Module.Finite R M₁] [AddCommGroup M₂] [Module R M₂] [Module.Finite R M₂] [AddCommGroup M₃] [Module R M₃] [Module.Finite R M₃] [AddCommGroup N] [Module R N] [M | ['SerreMultiplicityConjectures.intersectionMultiplicity_eq_zero_of_lt', 'SerreMultiplicityConjectures.intersectionMultiplicity_nonneg', 'SerreMultiplicityConjectures.intersectionMultiplicity_pos_of_equalCharacteristic', 'SerreMultiplicityConjectures.intersectionMultiplicity_pos_of_unramified']
+4 4 | ∀ (A : Type) [CommRing A] [IsLocalRing A] [IsNoetherianRing A], IsNoetherianRing (AdicCompletion (maximalIdeal A) A) ∧ ∀ (I : Ideal A), ringKrullDim (AdicCompletion (maximalIdeal A) A ⧸ I.map (algebraMap A (AdicCompletion (maximalIdeal A) A))) = ringKrullDim ( | ['SerreMultiplicityConjectures.intersectionMultiplicity_eq_zero_of_lt', 'SerreMultiplicityConjectures.intersectionMultiplicity_nonneg', 'SerreMultiplicityConjectures.intersectionMultiplicity_pos_of_equalCharacteristic', 'SerreMultiplicityConjectures.intersectionMultiplicity_pos_of_unramified']
+4 1 | Set.BijOn a {n | 1 ≤ n} {m | 1 ≤ m} | ['oeis-a332878', 'oeis-a356430', 'oeis-a357377', 'oeis-a384275']
+3 3 | ∃ θ : ℝ, θ < 2 / 3 ∧ ∃ C : ℝ, ∀ x : ℕ, 2 ≤ x → ∃ p : ℕ, p.Prime ∧ x < p ∧ (p : ℝ) ≤ x + C * (x : ℝ) ^ θ | ['Erdos683.erdos_683.variant.erdos_log', 'Mills.exists-prime', 'Mills.irrational']
+3 3 | ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ x : ℕ, 2 ≤ x → c₀ / Real.log (x : ℝ) ≤ ∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, (1 - (p : ℝ)⁻¹) | ['Erdos687.erdos_687.parts.iii', 'Erdos687.erdos_687.variants.iwaniec', 'Erdos687.erdos_687.variants.maier_pomerance']
+3 3 | ∃ c > 0, Asymptotics.IsBigO Filter.atTop (Chebyshev.psi - id) (fun x : ℝ ↦ x * Real.exp (-c * (Real.log x) ^ ((1 : ℝ) / 2))) | ['Erdos687.erdos_687.variants.iwaniec', 'Erdos929.erdos_929.variants.rosser', 'Green46.green_46.variants.upper']
+3 0 | ∃ (J : Type) (_ : Fintype J) (_ : DecidableEq J) (Φ : (Σ d : J → ℕ, (∀ j, Fin (d j)) → ℂ) → ℝ), ((∀ X, 0 ≤ Φ X) ∧ Φ ⟨fun _ => 1, fun _ => 1⟩ = 1 ∧ (∀ X : Σ d : J → ℕ, (∀ j, Fin (d j)) → ℂ, (∀ z, X.2 z = 0) → Φ X = 0) ∧ (∀ X Y : Σ d : J → ℕ, (∀ j, Fin (d j)) →  | ['Erdos20.erdos_20', 'Erdos535.erdos_535', 'Erdos535.erdos_535.variants.sunflower_strong']
+3 3 | ∀ δ : Finset (EuclideanSpace ℝ (Fin 2)) → ℝ, Monotone δ → (∀ A B : Finset (EuclideanSpace ℝ (Fin 2)), (A ∩ B).Nonempty → δ (A ∪ B) + δ (A ∩ B) ≤ δ A + δ B) → (∀ Q : Finset (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2)), ∀ s t : ℝ, 0 ≤ s → 0 ≤ t → s + t  | ['Erdos20.erdos_20', 'Erdos535.erdos_535', 'Erdos535.erdos_535.variants.sunflower_strong']
+3 0 | ∀ z : Fin 2 → ℂ, LinearIndependent ℚ z → ((2 : ℕ) : Cardinal) ≤ Algebra.trdeg ℚ (adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z))) | ['Irrational.irrational_e_to_e', 'Irrational.irrational_pi_to_e', 'Transcendental.pi_pow_exp_transcendental']
+3 3 | ∀ x p : ℕ, 0 < x → 1806 ^ 2 ∣ x → 8 ∣ x → p ∈ ([5, 13, 17, 19, 29, 37, 73, 97, 109, 113, 127, 163, 173, 193, 197, 257] : List ℕ) → p ∣ x → ¬ p ^ 2 ∣ x → ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient | ['oeis-a007374', 'oeis-a014197', 'oeis-a014573']
+3 1 | ∀ x : ℕ, 0 < x → 1806 ^ 2 ∣ x → 8 ∣ x → (∀ p ∈ ([5, 13, 17, 19, 29, 37, 73, 97, 109, 113, 127, 163, 173, 193, 197, 257] : List ℕ), p ∣ x → p ^ 2 ∣ x) → ∃ y : ℕ, 0 < y ∧ y ≠ x ∧ y.totient = x.totient | ['oeis-a007374', 'oeis-a014197', 'oeis-a014573']
+3 3 | ∀ r : ℕ, 3 ≤ r → ∃ (I : Type) (_ : Fintype I) (_ : DecidableEq I) (_ : Nontrivial I) (x : I ↪ EuclideanSpace ℝ (Fin 2)), ∀ Φ : (Σ d : I → ℕ, (∀ i, Fin (d i)) → ℂ) → ℝ, ((∀ X, 0 ≤ Φ X) ∧ Φ ⟨fun _ => 1, fun _ => 1⟩ = 1 ∧ (∀ X : Σ d : I → ℕ, (∀ i, Fin (d i)) → ℂ, | ['Erdos20.erdos_20', 'Erdos535.erdos_535', 'Erdos535.erdos_535.variants.sunflower_strong']
+3 0 | ∀ p : ℕ, 50000 < p → p.Prime → left_factorial p % p ≠ 0 | ['Kurepa.kurepa_conjecture', 'Kurepa.kurepa_conjecture.variants.gcd', 'Kurepa.kurepa_conjecture.variants.prime']
+3 3 | ∀ n : ℕ, n ≤ 40 → (0 < n → 0 < a n) | ['oeis-a066888', 'oeis-a343391', 'oeis-a390799']
+
+largest reduction trees and their state:
+5474 open 5653 Erdos1052.erdos_1052
+1463 open 890 Erdos142.erdos_142.variants.lower
+1290 closed_by_reduction 0 Erdos101.erdos_101
+1140 closed_by_reduction 0 Erdos396.erdos_396
+376 open 506 Erdos470.erdos_470.variants.odd_weird_10_pow_21
+271 open 244 WeierstrassCurve.Affine.Rat.weakBSD
+190 closed_by_reduction 0 Erdos723.erdos_723.variants.leq_11
+189 open 105 Erdos107.erdos_107
+149 open 144 WeierstrassCurve.Affine.NumberField.weakBSD
+142 open 100 Green14.W_3_15
+139 closed_by_reduction 0 Erdos1.erdos_1.variants.least_N_9
+137 closed_by_reduction 0 Erdos1160.erdos_1160.variants.sum
+118 open 129 Erdos64.erdos_64
+113 open 130 BealConjecture.beal_conjecture
+93 open 30 RamseyNumbers.ramsey_number_four_five
+75 open 60 CollatzConjecture.collatz_conjecture
+69 open 108 Erdos1135.erdos_1135
+55 open 87 oeis-a002450
+50 open 23 Erdos19.erdos_19
+48 open 38 Erdos151.erdos_151.variants.cliqueFree_four
+48 open 51 Erdos23.erdos_23.variants.n5
+46 open 58 AgohGiuga.agoh_giuga.variants.giuga
+44 open 61 OeisA249609.conjecture
+43 open 17 LonelyRunnerConjecture.lonely_runner_conjecture
+42 closed_by_reduction 0 CongruentNumber.Tunnell_even

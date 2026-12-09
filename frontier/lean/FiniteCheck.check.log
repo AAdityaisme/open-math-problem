@@ -1,0 +1,10 @@
+'LinRep.eq_zero_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinRep.eq_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinRep.pow_eq_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinRep.matrix_pow_eq_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinRep.pow_eq_zero_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFACount.count_start_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFACount.recurrence_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFACount.count_eq_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldenMean.fib_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

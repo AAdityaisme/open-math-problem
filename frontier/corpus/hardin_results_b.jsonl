@@ -1,0 +1,631 @@
+{"A": "A202314", "verdict": "skipped-size", "k": 7}
+{"A": "A202315", "verdict": "skipped-size", "k": 8}
+{"A": "A202371", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 18, "N": 18, "data_terms": 27, "checked_to": 55, "first_fail": null, "secs": 0.0}
+{"A": "A202372", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 39, "N": 39, "data_terms": 25, "checked_to": 121, "first_fail": null, "secs": 0.0}
+{"A": "A202373", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 64, "N": 64, "data_terms": 24, "checked_to": 234, "first_fail": null, "secs": 0.0}
+{"A": "A202399", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 14, "N": 14, "data_terms": 21, "checked_to": 51, "first_fail": null, "secs": 0.0}
+{"A": "A202400", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 8, "N": 8, "data_terms": 18, "checked_to": 90, "first_fail": null, "secs": 0.0}
+{"A": "A202401", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 52, "N": 52, "data_terms": 16, "checked_to": 278, "first_fail": null, "secs": 0.1}
+{"A": "A202048", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 7, "N": 0, "data_terms": 28, "checked_to": 152, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A202049", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 8, "N": 0, "data_terms": 26, "checked_to": 205, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A202050", "verdict": "TRUE", "k": 8, "q": 2, "m": 256, "order": 9, "N": 0, "data_terms": 25, "checked_to": 266, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A202051", "verdict": "TRUE", "k": 9, "q": 2, "m": 324, "order": 10, "N": 0, "data_terms": 23, "checked_to": 335, "first_fail": null, "form": "polynomial", "secs": 0.1}
+{"A": "A202441", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 5, "N": 6, "data_terms": 38, "checked_to": 71, "first_fail": null, "secs": 0.0}
+{"A": "A202442", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 7, "N": 8, "data_terms": 35, "checked_to": 109, "first_fail": null, "secs": 0.0}
+{"A": "A202443", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 7, "N": 8, "data_terms": 33, "checked_to": 153, "first_fail": null, "secs": 0.0}
+{"A": "A202444", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 9, "N": 10, "data_terms": 32, "checked_to": 207, "first_fail": null, "secs": 0.0}
+{"A": "A202445", "verdict": "TRUE", "k": 8, "q": 2, "m": 256, "order": 9, "N": 10, "data_terms": 30, "checked_to": 267, "first_fail": null, "secs": 0.0}
+{"A": "A202446", "verdict": "TRUE", "k": 9, "q": 2, "m": 324, "order": 11, "N": 12, "data_terms": 29, "checked_to": 337, "first_fail": null, "secs": 0.0}
+{"A": "A202485", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 30, "N": 30, "data_terms": 22, "checked_to": 67, "first_fail": null, "secs": 0.0}
+{"A": "A202486", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 27, "N": 27, "data_terms": 19, "checked_to": 109, "first_fail": null, "secs": 0.0}
+{"A": "A202525", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 10, "N": 10, "data_terms": 27, "checked_to": 47, "first_fail": null, "secs": 0.0}
+{"A": "A202526", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 7, "N": 9, "data_terms": 25, "checked_to": 91, "first_fail": null, "secs": 0.0}
+{"A": "A202527", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 7, "N": 8, "data_terms": 25, "checked_to": 178, "first_fail": null, "secs": 0.0}
+{"A": "A202528", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 7, "N": 8, "data_terms": 24, "checked_to": 370, "first_fail": null, "secs": 0.0}
+{"A": "A202310", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 9, "N": 9, "data_terms": 22, "checked_to": 46, "first_fail": null, "secs": 0.0}
+{"A": "A202311", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 12, "N": 12, "data_terms": 18, "checked_to": 94, "first_fail": null, "secs": 0.0}
+{"A": "A202312", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 24, "N": 24, "data_terms": 17, "checked_to": 221, "first_fail": null, "secs": 0.0}
+{"A": "A202313", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 29, "N": 29, "data_terms": 15, "checked_to": 514, "first_fail": null, "secs": 0.3}
+{"A": "A202529", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 7, "N": 8, "data_terms": 24, "checked_to": 793, "first_fail": null, "secs": 0.1}
+{"A": "A202530", "verdict": "skipped-size", "k": 8}
+{"A": "A202531", "verdict": "skipped-size", "k": 9}
+{"A": "A202584", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 10, "N": 10, "data_terms": 22, "checked_to": 47, "first_fail": null, "secs": 0.0}
+{"A": "A202585", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 16, "N": 17, "data_terms": 20, "checked_to": 99, "first_fail": null, "secs": 0.0}
+{"A": "A202586", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 30, "N": 31, "data_terms": 18, "checked_to": 228, "first_fail": null, "secs": 0.0}
+{"A": "A202587", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 51, "N": 53, "data_terms": 16, "checked_to": 538, "first_fail": null, "secs": 0.2}
+{"A": "A202588", "verdict": "skipped-size", "k": 7}
+{"A": "A202431", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 26, "N": 26, "data_terms": 15, "checked_to": 703, "first_fail": null, "secs": 0.4}
+{"A": "A202432", "verdict": "skipped-size", "k": 7}
+{"A": "A202433", "verdict": "skipped-size", "k": 8}
+{"A": "A202440", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 4, "N": 1, "data_terms": 40, "checked_to": 42, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A202598", "verdict": "skipped-size", "k": 7}
+{"A": "A202599", "verdict": "skipped-size", "k": 8}
+{"A": "A202600", "verdict": "skipped-size", "k": 9}
+{"A": "A202609", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 21, "N": 21, "data_terms": 23, "checked_to": 58, "first_fail": null, "secs": 0.0}
+{"A": "A202610", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 54, "N": 54, "data_terms": 20, "checked_to": 136, "first_fail": null, "secs": 0.0}
+{"A": "A202640", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 8, "N": 9, "data_terms": 24, "checked_to": 46, "first_fail": null, "secs": 0.0}
+{"A": "A202641", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 16, "N": 17, "data_terms": 22, "checked_to": 118, "first_fail": null, "secs": 0.0}
+{"A": "A202642", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 32, "N": 33, "data_terms": 20, "checked_to": 290, "first_fail": null, "secs": 0.0}
+{"A": "A202402", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 65, "N": 65, "data_terms": 14, "checked_to": 691, "first_fail": null, "secs": 0.6}
+{"A": "A202428", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 6, "N": 6, "data_terms": 22, "checked_to": 43, "first_fail": null, "secs": 0.0}
+{"A": "A202429", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 10, "N": 10, "data_terms": 19, "checked_to": 111, "first_fail": null, "secs": 0.0}
+{"A": "A202430", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 16, "N": 16, "data_terms": 17, "checked_to": 273, "first_fail": null, "secs": 0.0}
+{"A": "A202643", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 64, "N": 65, "data_terms": 18, "checked_to": 742, "first_fail": null, "secs": 0.2}
+{"A": "A202770", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 14, "N": 14, "data_terms": 29, "checked_to": 51, "first_fail": null, "secs": 0.0}
+{"A": "A202771", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 20, "N": 20, "data_terms": 27, "checked_to": 102, "first_fail": null, "secs": 0.0}
+{"A": "A202772", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 24, "N": 24, "data_terms": 26, "checked_to": 194, "first_fail": null, "secs": 0.0}
+{"A": "A202891", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 19, "N": 19, "data_terms": 24, "checked_to": 56, "first_fail": null, "secs": 0.0}
+{"A": "A202892", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 42, "N": 43, "data_terms": 24, "checked_to": 125, "first_fail": null, "secs": 0.0}
+{"A": "A202893", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 82, "N": 82, "data_terms": 19, "checked_to": 279, "first_fail": null, "secs": 0.0}
+{"A": "A203084", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 10, "N": 10, "data_terms": 24, "checked_to": 47, "first_fail": null, "secs": 0.0}
+{"A": "A202773", "verdict": "TRUE", "k": 6, "q": 2, "m": 324, "order": 33, "N": 33, "data_terms": 25, "checked_to": 358, "first_fail": null, "secs": 0.0}
+{"A": "A202774", "verdict": "TRUE", "k": 7, "q": 2, "m": 625, "order": 37, "N": 37, "data_terms": 24, "checked_to": 663, "first_fail": null, "secs": 0.1}
+{"A": "A202775", "verdict": "skipped-size", "k": 8}
+{"A": "A202776", "verdict": "skipped-size", "k": 9}
+{"A": "A203089", "verdict": "skipped-size", "k": 8}
+{"A": "A203348", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 12, "N": 12, "data_terms": 24, "checked_to": 49, "first_fail": null, "secs": 0.0}
+{"A": "A203349", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 30, "N": 31, "data_terms": 21, "checked_to": 132, "first_fail": null, "secs": 0.0}
+{"A": "A203350", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 64, "N": 64, "data_terms": 18, "checked_to": 321, "first_fail": null, "secs": 0.0}
+{"A": "A202594", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 4, "N": 4, "data_terms": 21, "checked_to": 41, "first_fail": null, "secs": 0.0}
+{"A": "A202595", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 8, "N": 8, "data_terms": 18, "checked_to": 109, "first_fail": null, "secs": 0.0}
+{"A": "A202596", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 10, "N": 10, "data_terms": 16, "checked_to": 267, "first_fail": null, "secs": 0.1}
+{"A": "A202597", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 18, "N": 18, "data_terms": 14, "checked_to": 695, "first_fail": null, "secs": 0.5}
+{"A": "A203402", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 68, "N": 68, "data_terms": 18, "checked_to": 325, "first_fail": null, "secs": 0.0}
+{"A": "A206780", "verdict": "TRUE", "k": 3, "q": 2, "m": 49, "order": 11, "N": 11, "data_terms": 23, "checked_to": 63, "first_fail": null, "secs": 0.0}
+{"A": "A206781", "verdict": "TRUE", "k": 4, "q": 2, "m": 144, "order": 24, "N": 24, "data_terms": 20, "checked_to": 171, "first_fail": null, "secs": 0.0}
+{"A": "A206782", "verdict": "TRUE", "k": 5, "q": 2, "m": 400, "order": 46, "N": 46, "data_terms": 18, "checked_to": 449, "first_fail": null, "secs": 0.2}
+{"A": "A203085", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 14, "N": 14, "data_terms": 22, "checked_to": 96, "first_fail": null, "secs": 0.0}
+{"A": "A203086", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 22, "N": 24, "data_terms": 21, "checked_to": 194, "first_fail": null, "secs": 0.0}
+{"A": "A203087", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 37, "N": 41, "data_terms": 19, "checked_to": 403, "first_fail": null, "secs": 0.1}
+{"A": "A203088", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 51, "N": 57, "data_terms": 18, "checked_to": 842, "first_fail": null, "secs": 0.4}
+{"A": "A206887", "verdict": "skipped-size", "k": 6}
+{"A": "A206890", "verdict": "TRUE", "k": 4, "q": 2, "m": 144, "order": 54, "N": 54, "data_terms": 19, "checked_to": 201, "first_fail": null, "secs": 0.0}
+{"A": "A206931", "verdict": "TRUE", "k": 3, "q": 2, "m": 49, "order": 8, "N": 8, "data_terms": 24, "checked_to": 60, "first_fail": null, "secs": 0.0}
+{"A": "A206932", "verdict": "TRUE", "k": 4, "q": 2, "m": 169, "order": 16, "N": 16, "data_terms": 20, "checked_to": 188, "first_fail": null, "secs": 0.0}
+{"A": "A206872", "verdict": "TRUE", "k": 3, "q": 2, "m": 49, "order": 9, "N": 9, "data_terms": 21, "checked_to": 61, "first_fail": null, "secs": 0.0}
+{"A": "A206873", "verdict": "TRUE", "k": 4, "q": 2, "m": 144, "order": 23, "N": 23, "data_terms": 19, "checked_to": 170, "first_fail": null, "secs": 0.0}
+{"A": "A206874", "verdict": "TRUE", "k": 5, "q": 2, "m": 441, "order": 63, "N": 63, "data_terms": 16, "checked_to": 507, "first_fail": null, "secs": 0.2}
+{"A": "A206878", "verdict": "TRUE", "k": 3, "q": 2, "m": 49, "order": 12, "N": 12, "data_terms": 21, "checked_to": 64, "first_fail": null, "secs": 0.0}
+{"A": "A206879", "verdict": "TRUE", "k": 4, "q": 2, "m": 144, "order": 25, "N": 25, "data_terms": 19, "checked_to": 172, "first_fail": null, "secs": 0.0}
+{"A": "A206880", "verdict": "TRUE", "k": 5, "q": 2, "m": 441, "order": 51, "N": 51, "data_terms": 17, "checked_to": 495, "first_fail": null, "secs": 0.2}
+{"A": "A206885", "verdict": "TRUE", "k": 4, "q": 2, "m": 144, "order": 21, "N": 21, "data_terms": 19, "checked_to": 168, "first_fail": null, "secs": 0.0}
+{"A": "A206886", "verdict": "TRUE", "k": 5, "q": 2, "m": 441, "order": 40, "N": 40, "data_terms": 17, "checked_to": 484, "first_fail": null, "secs": 0.2}
+{"A": "A206989", "verdict": "TRUE", "k": 3, "q": 2, "m": 49, "order": 7, "N": 9, "data_terms": 22, "checked_to": 59, "first_fail": null, "secs": 0.0}
+{"A": "A206990", "verdict": "TRUE", "k": 4, "q": 2, "m": 169, "order": 21, "N": 23, "data_terms": 19, "checked_to": 193, "first_fail": null, "secs": 0.0}
+{"A": "A206991", "verdict": "TRUE", "k": 5, "q": 2, "m": 576, "order": 69, "N": 71, "data_terms": 17, "checked_to": 648, "first_fail": null, "secs": 0.3}
+{"A": "A206996", "verdict": "TRUE", "k": 4, "q": 2, "m": 144, "order": 17, "N": 17, "data_terms": 20, "checked_to": 164, "first_fail": null, "secs": 0.0}
+{"A": "A207020", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 4, "N": 0, "data_terms": 36, "checked_to": 86, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207021", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 5, "N": 0, "data_terms": 32, "checked_to": 175, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207022", "verdict": "TRUE", "k": 6, "q": 2, "m": 324, "order": 5, "N": 0, "data_terms": 30, "checked_to": 330, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207023", "verdict": "TRUE", "k": 7, "q": 2, "m": 625, "order": 6, "N": 0, "data_terms": 28, "checked_to": 632, "first_fail": null, "form": "polynomial", "secs": 0.1}
+{"A": "A207025", "verdict": "TRUE", "k": 2, "q": 2, "m": 16, "order": 10, "N": 10, "data_terms": 31, "checked_to": 29, "first_fail": null, "secs": 0.0}
+{"A": "A207026", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 19, "N": 19, "data_terms": 29, "checked_to": 58, "first_fail": null, "secs": 0.0}
+{"A": "A207027", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 28, "N": 28, "data_terms": 27, "checked_to": 95, "first_fail": null, "secs": 0.0}
+{"A": "A207028", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 37, "N": 37, "data_terms": 25, "checked_to": 140, "first_fail": null, "secs": 0.0}
+{"A": "A206933", "verdict": "TRUE", "k": 5, "q": 2, "m": 576, "order": 32, "N": 32, "data_terms": 18, "checked_to": 611, "first_fail": null, "secs": 0.4}
+{"A": "A206934", "verdict": "skipped-size", "k": 6}
+{"A": "A206937", "verdict": "TRUE", "k": 4, "q": 2, "m": 144, "order": 41, "N": 41, "data_terms": 19, "checked_to": 188, "first_fail": null, "secs": 0.0}
+{"A": "A206938", "verdict": "TRUE", "k": 5, "q": 2, "m": 400, "order": 93, "N": 93, "data_terms": 17, "checked_to": 496, "first_fail": null, "secs": 0.1}
+{"A": "A207029", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 46, "N": 46, "data_terms": 25, "checked_to": 193, "first_fail": null, "secs": 0.0}
+{"A": "A207030", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 55, "N": 55, "data_terms": 24, "checked_to": 254, "first_fail": null, "secs": 0.0}
+{"A": "A207064", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 5, "N": 0, "data_terms": 33, "checked_to": 87, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207065", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 6, "N": 0, "data_terms": 29, "checked_to": 203, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207071", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 34, "N": 34, "data_terms": 24, "checked_to": 101, "first_fail": null, "secs": 0.0}
+{"A": "A207072", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 46, "N": 46, "data_terms": 22, "checked_to": 149, "first_fail": null, "secs": 0.0}
+{"A": "A207073", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 58, "N": 58, "data_terms": 22, "checked_to": 205, "first_fail": null, "secs": 0.0}
+{"A": "A207074", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 70, "N": 70, "data_terms": 21, "checked_to": 269, "first_fail": null, "secs": 0.1}
+{"A": "A206997", "verdict": "TRUE", "k": 5, "q": 2, "m": 441, "order": 39, "N": 39, "data_terms": 18, "checked_to": 483, "first_fail": null, "secs": 0.2}
+{"A": "A206998", "verdict": "skipped-size", "k": 6}
+{"A": "A207001", "verdict": "TRUE", "k": 4, "q": 2, "m": 144, "order": 41, "N": 41, "data_terms": 19, "checked_to": 188, "first_fail": null, "secs": 0.0}
+{"A": "A207002", "verdict": "TRUE", "k": 5, "q": 2, "m": 400, "order": 83, "N": 83, "data_terms": 17, "checked_to": 486, "first_fail": null, "secs": 0.2}
+{"A": "A207066", "verdict": "TRUE", "k": 6, "q": 2, "m": 441, "order": 7, "N": 0, "data_terms": 27, "checked_to": 449, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207067", "verdict": "TRUE", "k": 7, "q": 2, "m": 961, "order": 8, "N": 0, "data_terms": 26, "checked_to": 970, "first_fail": null, "form": "polynomial", "secs": 0.2}
+{"A": "A207069", "verdict": "TRUE", "k": 2, "q": 2, "m": 16, "order": 10, "N": 10, "data_terms": 29, "checked_to": 29, "first_fail": null, "secs": 0.0}
+{"A": "A207070", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 22, "N": 22, "data_terms": 26, "checked_to": 61, "first_fail": null, "secs": 0.0}
+{"A": "A207089", "verdict": "TRUE", "k": 3, "q": 2, "m": 49, "order": 9, "N": 9, "data_terms": 20, "checked_to": 61, "first_fail": null, "secs": 0.0}
+{"A": "A207090", "verdict": "TRUE", "k": 4, "q": 2, "m": 144, "order": 33, "N": 33, "data_terms": 18, "checked_to": 180, "first_fail": null, "secs": 0.0}
+{"A": "A207091", "verdict": "TRUE", "k": 5, "q": 2, "m": 400, "order": 63, "N": 63, "data_terms": 16, "checked_to": 466, "first_fail": null, "secs": 0.2}
+{"A": "A207106", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 4, "N": 0, "data_terms": 40, "checked_to": 41, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207112", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 17, "N": 17, "data_terms": 28, "checked_to": 56, "first_fail": null, "secs": 0.0}
+{"A": "A207113", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 24, "N": 24, "data_terms": 26, "checked_to": 91, "first_fail": null, "secs": 0.0}
+{"A": "A207114", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 32, "N": 32, "data_terms": 25, "checked_to": 135, "first_fail": null, "secs": 0.0}
+{"A": "A207115", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 39, "N": 39, "data_terms": 24, "checked_to": 186, "first_fail": null, "secs": 0.0}
+{"A": "A207116", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 47, "N": 47, "data_terms": 23, "checked_to": 246, "first_fail": null, "secs": 0.0}
+{"A": "A207118", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 12, "N": 12, "data_terms": 33, "checked_to": 51, "first_fail": null, "secs": 0.0}
+{"A": "A207119", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 16, "N": 16, "data_terms": 30, "checked_to": 100, "first_fail": null, "secs": 0.0}
+{"A": "A207120", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 20, "N": 20, "data_terms": 27, "checked_to": 219, "first_fail": null, "secs": 0.0}
+{"A": "A207107", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 5, "N": 0, "data_terms": 34, "checked_to": 87, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207108", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 6, "N": 0, "data_terms": 31, "checked_to": 176, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207109", "verdict": "TRUE", "k": 6, "q": 2, "m": 324, "order": 7, "N": 0, "data_terms": 29, "checked_to": 332, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207110", "verdict": "TRUE", "k": 7, "q": 2, "m": 625, "order": 8, "N": 0, "data_terms": 26, "checked_to": 634, "first_fail": null, "form": "polynomial", "secs": 0.2}
+{"A": "A207083", "verdict": "TRUE", "k": 3, "q": 2, "m": 49, "order": 6, "N": 6, "data_terms": 22, "checked_to": 58, "first_fail": null, "secs": 0.0}
+{"A": "A207084", "verdict": "TRUE", "k": 4, "q": 2, "m": 169, "order": 19, "N": 19, "data_terms": 19, "checked_to": 191, "first_fail": null, "secs": 0.0}
+{"A": "A207085", "verdict": "TRUE", "k": 5, "q": 2, "m": 576, "order": 46, "N": 46, "data_terms": 16, "checked_to": 625, "first_fail": null, "secs": 0.5}
+{"A": "A207086", "verdict": "skipped-size", "k": 6}
+{"A": "A207167", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 5, "N": 0, "data_terms": 30, "checked_to": 367, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207168", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 5, "N": 0, "data_terms": 29, "checked_to": 790, "first_fail": null, "form": "polynomial", "secs": 0.1}
+{"A": "A207170", "verdict": "TRUE", "k": 2, "q": 2, "m": 16, "order": 6, "N": 7, "data_terms": 29, "checked_to": 25, "first_fail": null, "secs": 0.0}
+{"A": "A207171", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 9, "N": 11, "data_terms": 27, "checked_to": 48, "first_fail": null, "secs": 0.0}
+{"A": "A207172", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 9, "N": 11, "data_terms": 25, "checked_to": 76, "first_fail": null, "secs": 0.0}
+{"A": "A207173", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 9, "N": 11, "data_terms": 24, "checked_to": 112, "first_fail": null, "secs": 0.0}
+{"A": "A207174", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 9, "N": 11, "data_terms": 23, "checked_to": 156, "first_fail": null, "secs": 0.0}
+{"A": "A207175", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 9, "N": 11, "data_terms": 22, "checked_to": 208, "first_fail": null, "secs": 0.0}
+{"A": "A207126", "verdict": "TRUE", "k": 6, "q": 2, "m": 256, "order": 55, "N": 55, "data_terms": 21, "checked_to": 314, "first_fail": null, "secs": 0.0}
+{"A": "A207127", "verdict": "TRUE", "k": 7, "q": 2, "m": 400, "order": 85, "N": 85, "data_terms": 19, "checked_to": 488, "first_fail": null, "secs": 0.1}
+{"A": "A207165", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 4, "N": 0, "data_terms": 35, "checked_to": 86, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207166", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 5, "N": 0, "data_terms": 32, "checked_to": 175, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207121", "verdict": "TRUE", "k": 6, "q": 2, "m": 441, "order": 24, "N": 24, "data_terms": 24, "checked_to": 468, "first_fail": null, "secs": 0.1}
+{"A": "A207122", "verdict": "TRUE", "k": 7, "q": 2, "m": 961, "order": 28, "N": 28, "data_terms": 22, "checked_to": 992, "first_fail": null, "secs": 0.5}
+{"A": "A207124", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 28, "N": 28, "data_terms": 23, "checked_to": 112, "first_fail": null, "secs": 0.0}
+{"A": "A207125", "verdict": "TRUE", "k": 5, "q": 2, "m": 144, "order": 49, "N": 49, "data_terms": 22, "checked_to": 196, "first_fail": null, "secs": 0.0}
+{"A": "A207184", "verdict": "TRUE", "k": 5, "q": 2, "m": 441, "order": 48, "N": 48, "data_terms": 16, "checked_to": 492, "first_fail": null, "secs": 0.3}
+{"A": "A207185", "verdict": "skipped-size", "k": 6}
+{"A": "A207237", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 14, "N": 14, "data_terms": 25, "checked_to": 53, "first_fail": null, "secs": 0.0}
+{"A": "A207238", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 35, "N": 35, "data_terms": 23, "checked_to": 119, "first_fail": null, "secs": 0.0}
+{"A": "A207239", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 92, "N": 92, "data_terms": 22, "checked_to": 264, "first_fail": null, "secs": 0.0}
+{"A": "A207243", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 17, "N": 17, "data_terms": 28, "checked_to": 56, "first_fail": null, "secs": 0.0}
+{"A": "A207244", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 28, "N": 28, "data_terms": 26, "checked_to": 112, "first_fail": null, "secs": 0.0}
+{"A": "A207245", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 49, "N": 49, "data_terms": 23, "checked_to": 248, "first_fail": null, "secs": 0.0}
+{"A": "A207251", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 14, "N": 14, "data_terms": 21, "checked_to": 117, "first_fail": null, "secs": 0.0}
+{"A": "A207252", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 16, "N": 16, "data_terms": 20, "checked_to": 163, "first_fail": null, "secs": 0.0}
+{"A": "A207253", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 20, "N": 20, "data_terms": 19, "checked_to": 219, "first_fail": null, "secs": 0.0}
+{"A": "A207255", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 5, "N": 0, "data_terms": 33, "checked_to": 106, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207256", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 6, "N": 0, "data_terms": 29, "checked_to": 263, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207257", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 7, "N": 0, "data_terms": 26, "checked_to": 684, "first_fail": null, "form": "polynomial", "secs": 0.1}
+{"A": "A207258", "verdict": "skipped-size", "k": 7}
+{"A": "A207264", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 14, "N": 15, "data_terms": 28, "checked_to": 53, "first_fail": null, "secs": 0.0}
+{"A": "A207177", "verdict": "TRUE", "k": 3, "q": 2, "m": 49, "order": 8, "N": 8, "data_terms": 21, "checked_to": 60, "first_fail": null, "secs": 0.0}
+{"A": "A207178", "verdict": "TRUE", "k": 4, "q": 2, "m": 169, "order": 24, "N": 24, "data_terms": 18, "checked_to": 196, "first_fail": null, "secs": 0.0}
+{"A": "A207179", "verdict": "TRUE", "k": 5, "q": 2, "m": 576, "order": 81, "N": 81, "data_terms": 16, "checked_to": 660, "first_fail": null, "secs": 0.5}
+{"A": "A207183", "verdict": "TRUE", "k": 4, "q": 2, "m": 144, "order": 21, "N": 21, "data_terms": 18, "checked_to": 168, "first_fail": null, "secs": 0.0}
+{"A": "A207270", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 19, "N": 19, "data_terms": 29, "checked_to": 58, "first_fail": null, "secs": 0.0}
+{"A": "A207271", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 34, "N": 34, "data_terms": 27, "checked_to": 118, "first_fail": null, "secs": 0.0}
+{"A": "A207272", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 54, "N": 54, "data_terms": 25, "checked_to": 253, "first_fail": null, "secs": 0.0}
+{"A": "A207273", "verdict": "TRUE", "k": 6, "q": 2, "m": 441, "order": 74, "N": 75, "data_terms": 24, "checked_to": 518, "first_fail": null, "secs": 0.1}
+{"A": "A207265", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 29, "N": 31, "data_terms": 25, "checked_to": 113, "first_fail": null, "secs": 0.0}
+{"A": "A207266", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 41, "N": 44, "data_terms": 24, "checked_to": 214, "first_fail": null, "secs": 0.0}
+{"A": "A207267", "verdict": "TRUE", "k": 6, "q": 2, "m": 324, "order": 47, "N": 50, "data_terms": 23, "checked_to": 375, "first_fail": null, "secs": 0.1}
+{"A": "A207268", "verdict": "TRUE", "k": 7, "q": 2, "m": 625, "order": 62, "N": 65, "data_terms": 22, "checked_to": 691, "first_fail": null, "secs": 0.3}
+{"A": "A207306", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 7, "N": 9, "data_terms": 26, "checked_to": 46, "first_fail": null, "secs": 0.0}
+{"A": "A207307", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 13, "N": 14, "data_terms": 25, "checked_to": 80, "first_fail": null, "secs": 0.0}
+{"A": "A207308", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 17, "N": 18, "data_terms": 23, "checked_to": 120, "first_fail": null, "secs": 0.0}
+{"A": "A207309", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 21, "N": 22, "data_terms": 22, "checked_to": 168, "first_fail": null, "secs": 0.0}
+{"A": "A206783", "verdict": "TRUE", "k": 6, "q": 2, "m": 1089, "order": 82, "N": 82, "data_terms": 17, "checked_to": 1174, "first_fail": null, "secs": 2.2}
+{"A": "A206866", "verdict": "TRUE", "k": 3, "q": 2, "m": 49, "order": 6, "N": 6, "data_terms": 22, "checked_to": 58, "first_fail": null, "secs": 0.0}
+{"A": "A206867", "verdict": "TRUE", "k": 4, "q": 2, "m": 169, "order": 21, "N": 21, "data_terms": 19, "checked_to": 193, "first_fail": null, "secs": 0.0}
+{"A": "A206868", "verdict": "TRUE", "k": 5, "q": 2, "m": 576, "order": 69, "N": 69, "data_terms": 16, "checked_to": 648, "first_fail": null, "secs": 0.4}
+{"A": "A207310", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 25, "N": 26, "data_terms": 22, "checked_to": 224, "first_fail": null, "secs": 0.0}
+{"A": "A207341", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 10, "N": 13, "data_terms": 25, "checked_to": 50, "first_fail": null, "secs": 0.0}
+{"A": "A207342", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 48, "N": 51, "data_terms": 23, "checked_to": 133, "first_fail": null, "secs": 0.0}
+{"A": "A207343", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 82, "N": 86, "data_terms": 21, "checked_to": 256, "first_fail": null, "secs": 0.0}
+{"A": "A207347", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 6, "N": 7, "data_terms": 30, "checked_to": 45, "first_fail": null, "secs": 0.0}
+{"A": "A207348", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 27, "N": 28, "data_terms": 26, "checked_to": 130, "first_fail": null, "secs": 0.0}
+{"A": "A207349", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 81, "N": 83, "data_terms": 24, "checked_to": 340, "first_fail": null, "secs": 0.0}
+{"A": "A207363", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 8, "N": 8, "data_terms": 36, "checked_to": 47, "first_fail": null, "secs": 0.0}
+{"A": "A207369", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 25, "N": 25, "data_terms": 26, "checked_to": 109, "first_fail": null, "secs": 0.0}
+{"A": "A207370", "verdict": "TRUE", "k": 5, "q": 2, "m": 144, "order": 34, "N": 34, "data_terms": 25, "checked_to": 181, "first_fail": null, "secs": 0.0}
+{"A": "A207371", "verdict": "TRUE", "k": 6, "q": 2, "m": 256, "order": 40, "N": 40, "data_terms": 23, "checked_to": 299, "first_fail": null, "secs": 0.0}
+{"A": "A207372", "verdict": "TRUE", "k": 7, "q": 2, "m": 400, "order": 49, "N": 49, "data_terms": 22, "checked_to": 452, "first_fail": null, "secs": 0.1}
+{"A": "A207364", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 12, "N": 12, "data_terms": 31, "checked_to": 96, "first_fail": null, "secs": 0.0}
+{"A": "A207365", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 16, "N": 16, "data_terms": 27, "checked_to": 188, "first_fail": null, "secs": 0.0}
+{"A": "A207366", "verdict": "TRUE", "k": 6, "q": 2, "m": 324, "order": 16, "N": 16, "data_terms": 27, "checked_to": 343, "first_fail": null, "secs": 0.0}
+{"A": "A207367", "verdict": "TRUE", "k": 7, "q": 2, "m": 625, "order": 20, "N": 20, "data_terms": 24, "checked_to": 648, "first_fail": null, "secs": 0.2}
+{"A": "A207393", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 22, "N": 22, "data_terms": 24, "checked_to": 89, "first_fail": null, "secs": 0.0}
+{"A": "A207394", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 28, "N": 28, "data_terms": 23, "checked_to": 131, "first_fail": null, "secs": 0.0}
+{"A": "A207395", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 34, "N": 34, "data_terms": 22, "checked_to": 181, "first_fail": null, "secs": 0.0}
+{"A": "A207396", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 40, "N": 40, "data_terms": 21, "checked_to": 239, "first_fail": null, "secs": 0.0}
+{"A": "A207246", "verdict": "TRUE", "k": 6, "q": 2, "m": 441, "order": 71, "N": 71, "data_terms": 22, "checked_to": 515, "first_fail": null, "secs": 0.1}
+{"A": "A207247", "verdict": "TRUE", "k": 7, "q": 2, "m": 961, "order": 94, "N": 94, "data_terms": 21, "checked_to": 1058, "first_fail": null, "secs": 0.8}
+{"A": "A207249", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 8, "N": 8, "data_terms": 23, "checked_to": 47, "first_fail": null, "secs": 0.0}
+{"A": "A207250", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 10, "N": 10, "data_terms": 22, "checked_to": 77, "first_fail": null, "secs": 0.0}
+{"A": "A207404", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 16, "N": 16, "data_terms": 30, "checked_to": 83, "first_fail": null, "secs": 0.0}
+{"A": "A207405", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 20, "N": 20, "data_terms": 27, "checked_to": 123, "first_fail": null, "secs": 0.0}
+{"A": "A207406", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 24, "N": 24, "data_terms": 25, "checked_to": 171, "first_fail": null, "secs": 0.0}
+{"A": "A207407", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 28, "N": 28, "data_terms": 24, "checked_to": 227, "first_fail": null, "secs": 0.0}
+{"A": "A207399", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 5, "N": 0, "data_terms": 33, "checked_to": 87, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207400", "verdict": "TRUE", "k": 5, "q": 2, "m": 144, "order": 6, "N": 0, "data_terms": 30, "checked_to": 151, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207401", "verdict": "TRUE", "k": 6, "q": 2, "m": 256, "order": 7, "N": 0, "data_terms": 28, "checked_to": 264, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207402", "verdict": "TRUE", "k": 7, "q": 2, "m": 400, "order": 8, "N": 0, "data_terms": 26, "checked_to": 409, "first_fail": null, "form": "polynomial", "secs": 0.1}
+{"A": "A207421", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 20, "N": 20, "data_terms": 25, "checked_to": 59, "first_fail": null, "secs": 0.0}
+{"A": "A207422", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 15, "N": 15, "data_terms": 21, "checked_to": 99, "first_fail": null, "secs": 0.0}
+{"A": "A207423", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 80, "N": 80, "data_terms": 19, "checked_to": 308, "first_fail": null, "secs": 0.1}
+{"A": "A207427", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 24, "N": 24, "data_terms": 23, "checked_to": 63, "first_fail": null, "secs": 0.0}
+{"A": "A207428", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 64, "N": 64, "data_terms": 20, "checked_to": 148, "first_fail": null, "secs": 0.0}
+{"A": "A207436", "verdict": "TRUE", "k": 2, "q": 2, "m": 16, "order": 6, "N": 7, "data_terms": 27, "checked_to": 25, "first_fail": null, "secs": 0.0}
+{"A": "A207437", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 9, "N": 10, "data_terms": 23, "checked_to": 48, "first_fail": null, "secs": 0.0}
+{"A": "A207438", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 17, "N": 18, "data_terms": 21, "checked_to": 101, "first_fail": null, "secs": 0.0}
+{"A": "A207414", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 16, "N": 16, "data_terms": 26, "checked_to": 55, "first_fail": null, "secs": 0.0}
+{"A": "A207415", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 25, "N": 25, "data_terms": 24, "checked_to": 109, "first_fail": null, "secs": 0.0}
+{"A": "A207416", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 46, "N": 46, "data_terms": 22, "checked_to": 245, "first_fail": null, "secs": 0.0}
+{"A": "A207417", "verdict": "TRUE", "k": 6, "q": 2, "m": 441, "order": 80, "N": 80, "data_terms": 21, "checked_to": 524, "first_fail": null, "secs": 0.1}
+{"A": "A207274", "verdict": "TRUE", "k": 7, "q": 2, "m": 961, "order": 97, "N": 99, "data_terms": 23, "checked_to": 1061, "first_fail": null, "secs": 0.4}
+{"A": "A207302", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 5, "N": 0, "data_terms": 32, "checked_to": 175, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207303", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 6, "N": 0, "data_terms": 29, "checked_to": 368, "first_fail": null, "form": "polynomial", "secs": 0.1}
+{"A": "A207304", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 6, "N": 0, "data_terms": 27, "checked_to": 791, "first_fail": null, "form": "polynomial", "secs": 0.3}
+{"A": "A207444", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 35, "N": 35, "data_terms": 21, "checked_to": 119, "first_fail": null, "secs": 0.0}
+{"A": "A207445", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 93, "N": 93, "data_terms": 19, "checked_to": 292, "first_fail": null, "secs": 0.0}
+{"A": "A207449", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 4, "N": 0, "data_terms": 35, "checked_to": 105, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207450", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 4, "N": 0, "data_terms": 32, "checked_to": 261, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207456", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 4, "N": 4, "data_terms": 21, "checked_to": 107, "first_fail": null, "secs": 0.0}
+{"A": "A207457", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 4, "N": 4, "data_terms": 21, "checked_to": 151, "first_fail": null, "secs": 0.0}
+{"A": "A207458", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 4, "N": 4, "data_terms": 20, "checked_to": 203, "first_fail": null, "secs": 0.0}
+{"A": "A207462", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 12, "N": 12, "data_terms": 24, "checked_to": 51, "first_fail": null, "secs": 0.0}
+{"A": "A207451", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 5, "N": 0, "data_terms": 29, "checked_to": 682, "first_fail": null, "form": "polynomial", "secs": 0.1}
+{"A": "A207452", "verdict": "skipped-size", "k": 7}
+{"A": "A207454", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 4, "N": 4, "data_terms": 24, "checked_to": 43, "first_fail": null, "secs": 0.0}
+{"A": "A207455", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 4, "N": 4, "data_terms": 23, "checked_to": 71, "first_fail": null, "secs": 0.0}
+{"A": "A207463", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 49, "N": 49, "data_terms": 21, "checked_to": 133, "first_fail": null, "secs": 0.0}
+{"A": "A207464", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 91, "N": 91, "data_terms": 20, "checked_to": 263, "first_fail": null, "secs": 0.0}
+{"A": "A207468", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 35, "N": 35, "data_terms": 24, "checked_to": 138, "first_fail": null, "secs": 0.0}
+{"A": "A207469", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 75, "N": 75, "data_terms": 22, "checked_to": 334, "first_fail": null, "secs": 0.0}
+{"A": "A207483", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 9, "N": 10, "data_terms": 27, "checked_to": 48, "first_fail": null, "secs": 0.0}
+{"A": "A207484", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 19, "N": 20, "data_terms": 25, "checked_to": 103, "first_fail": null, "secs": 0.0}
+{"A": "A207485", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 31, "N": 32, "data_terms": 23, "checked_to": 203, "first_fail": null, "secs": 0.0}
+{"A": "A207486", "verdict": "TRUE", "k": 6, "q": 2, "m": 324, "order": 52, "N": 53, "data_terms": 22, "checked_to": 379, "first_fail": null, "secs": 0.0}
+{"A": "A207388", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 6, "N": 0, "data_terms": 31, "checked_to": 203, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207389", "verdict": "TRUE", "k": 6, "q": 2, "m": 441, "order": 7, "N": 0, "data_terms": 28, "checked_to": 449, "first_fail": null, "form": "polynomial", "secs": 0.1}
+{"A": "A207390", "verdict": "TRUE", "k": 7, "q": 2, "m": 961, "order": 8, "N": 0, "data_terms": 26, "checked_to": 970, "first_fail": null, "form": "polynomial", "secs": 0.5}
+{"A": "A207392", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 15, "N": 15, "data_terms": 25, "checked_to": 54, "first_fail": null, "secs": 0.0}
+{"A": "A207495", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 7, "N": 8, "data_terms": 24, "checked_to": 46, "first_fail": null, "secs": 0.0}
+{"A": "A207496", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 17, "N": 18, "data_terms": 22, "checked_to": 101, "first_fail": null, "secs": 0.0}
+{"A": "A207497", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 34, "N": 35, "data_terms": 20, "checked_to": 206, "first_fail": null, "secs": 0.0}
+{"A": "A207498", "verdict": "TRUE", "k": 6, "q": 2, "m": 324, "order": 57, "N": 58, "data_terms": 19, "checked_to": 384, "first_fail": null, "secs": 0.1}
+{"A": "A207504", "verdict": "skipped-size", "k": 7}
+{"A": "A207509", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 10, "N": 11, "data_terms": 33, "checked_to": 49, "first_fail": null, "secs": 0.0}
+{"A": "A207510", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 28, "N": 32, "data_terms": 29, "checked_to": 114, "first_fail": null, "secs": 0.0}
+{"A": "A207511", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 43, "N": 49, "data_terms": 27, "checked_to": 219, "first_fail": null, "secs": 0.0}
+{"A": "A207487", "verdict": "TRUE", "k": 7, "q": 2, "m": 625, "order": 88, "N": 89, "data_terms": 21, "checked_to": 716, "first_fail": null, "secs": 0.2}
+{"A": "A207489", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 22, "N": 22, "data_terms": 27, "checked_to": 106, "first_fail": null, "secs": 0.0}
+{"A": "A207490", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 43, "N": 43, "data_terms": 26, "checked_to": 242, "first_fail": null, "secs": 0.0}
+{"A": "A207491", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 61, "N": 61, "data_terms": 24, "checked_to": 548, "first_fail": null, "secs": 0.1}
+{"A": "A207512", "verdict": "TRUE", "k": 6, "q": 2, "m": 324, "order": 54, "N": 60, "data_terms": 26, "checked_to": 385, "first_fail": null, "secs": 0.0}
+{"A": "A207513", "verdict": "TRUE", "k": 7, "q": 2, "m": 625, "order": 60, "N": 67, "data_terms": 26, "checked_to": 693, "first_fail": null, "secs": 0.1}
+{"A": "A207520", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 43, "N": 43, "data_terms": 23, "checked_to": 146, "first_fail": null, "secs": 0.0}
+{"A": "A207521", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 82, "N": 82, "data_terms": 20, "checked_to": 341, "first_fail": null, "secs": 0.0}
+{"A": "A207559", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 9, "N": 10, "data_terms": 25, "checked_to": 48, "first_fail": null, "secs": 0.0}
+{"A": "A207560", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 13, "N": 14, "data_terms": 23, "checked_to": 97, "first_fail": null, "secs": 0.0}
+{"A": "A207561", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 23, "N": 24, "data_terms": 21, "checked_to": 222, "first_fail": null, "secs": 0.0}
+{"A": "A207562", "verdict": "TRUE", "k": 6, "q": 2, "m": 441, "order": 35, "N": 36, "data_terms": 20, "checked_to": 479, "first_fail": null, "secs": 0.1}
+{"A": "A207568", "verdict": "skipped-size", "k": 7}
+{"A": "A207584", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 12, "N": 14, "data_terms": 29, "checked_to": 51, "first_fail": null, "secs": 0.0}
+{"A": "A207585", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 36, "N": 38, "data_terms": 27, "checked_to": 139, "first_fail": null, "secs": 0.0}
+{"A": "A207586", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 48, "N": 50, "data_terms": 25, "checked_to": 307, "first_fail": null, "secs": 0.0}
+{"A": "A207590", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 2, "N": 4, "data_terms": 28, "checked_to": 41, "first_fail": null, "secs": 0.0}
+{"A": "A207591", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 6, "N": 8, "data_terms": 25, "checked_to": 90, "first_fail": null, "secs": 0.0}
+{"A": "A207592", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 7, "N": 9, "data_terms": 24, "checked_to": 179, "first_fail": null, "secs": 0.0}
+{"A": "A207593", "verdict": "TRUE", "k": 6, "q": 2, "m": 324, "order": 9, "N": 11, "data_terms": 22, "checked_to": 336, "first_fail": null, "secs": 0.0}
+{"A": "A207499", "verdict": "TRUE", "k": 7, "q": 2, "m": 625, "order": 85, "N": 86, "data_terms": 19, "checked_to": 713, "first_fail": null, "secs": 0.3}
+{"A": "A207501", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 22, "N": 22, "data_terms": 27, "checked_to": 106, "first_fail": null, "secs": 0.0}
+{"A": "A207502", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 38, "N": 38, "data_terms": 24, "checked_to": 237, "first_fail": null, "secs": 0.0}
+{"A": "A207503", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 49, "N": 49, "data_terms": 22, "checked_to": 536, "first_fail": null, "secs": 0.1}
+{"A": "A207600", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 14, "N": 13, "data_terms": 26, "checked_to": 53, "first_fail": null, "secs": 0.0}
+{"A": "A207601", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 14, "N": 14, "data_terms": 23, "checked_to": 81, "first_fail": null, "secs": 0.0}
+{"A": "A207602", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 14, "N": 14, "data_terms": 22, "checked_to": 117, "first_fail": null, "secs": 0.0}
+{"A": "A207603", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 14, "N": 14, "data_terms": 21, "checked_to": 161, "first_fail": null, "secs": 0.0}
+{"A": "A207604", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 14, "N": 14, "data_terms": 21, "checked_to": 213, "first_fail": null, "secs": 0.0}
+{"A": "A207656", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 3, "N": 4, "data_terms": 27, "checked_to": 42, "first_fail": null, "secs": 0.0}
+{"A": "A207657", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 15, "N": 16, "data_terms": 23, "checked_to": 118, "first_fail": null, "secs": 0.0}
+{"A": "A207658", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 39, "N": 40, "data_terms": 20, "checked_to": 298, "first_fail": null, "secs": 0.0}
+{"A": "A207594", "verdict": "TRUE", "k": 7, "q": 2, "m": 625, "order": 14, "N": 16, "data_terms": 22, "checked_to": 642, "first_fail": null, "secs": 0.1}
+{"A": "A207596", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 4, "N": 0, "data_terms": 33, "checked_to": 230, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A207597", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 5, "N": 0, "data_terms": 29, "checked_to": 631, "first_fail": null, "form": "polynomial", "secs": 0.1}
+{"A": "A207598", "verdict": "skipped-size", "k": 7}
+{"A": "A207678", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 23, "N": 28, "data_terms": 29, "checked_to": 110, "first_fail": null, "secs": 0.0}
+{"A": "A207679", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 27, "N": 32, "data_terms": 27, "checked_to": 202, "first_fail": null, "secs": 0.0}
+{"A": "A207680", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 44, "N": 51, "data_terms": 26, "checked_to": 413, "first_fail": null, "secs": 0.0}
+{"A": "A207681", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 53, "N": 60, "data_terms": 25, "checked_to": 845, "first_fail": null, "secs": 0.2}
+{"A": "A207683", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 6, "N": 8, "data_terms": 28, "checked_to": 45, "first_fail": null, "secs": 0.0}
+{"A": "A207684", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 24, "N": 26, "data_terms": 27, "checked_to": 108, "first_fail": null, "secs": 0.0}
+{"A": "A207685", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 42, "N": 44, "data_terms": 25, "checked_to": 214, "first_fail": null, "secs": 0.0}
+{"A": "A207686", "verdict": "TRUE", "k": 6, "q": 2, "m": 324, "order": 66, "N": 72, "data_terms": 24, "checked_to": 397, "first_fail": null, "secs": 0.0}
+{"A": "A207659", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 64, "N": 65, "data_terms": 19, "checked_to": 743, "first_fail": null, "secs": 0.3}
+{"A": "A207662", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 26, "N": 29, "data_terms": 23, "checked_to": 111, "first_fail": null, "secs": 0.0}
+{"A": "A207663", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 58, "N": 60, "data_terms": 21, "checked_to": 257, "first_fail": null, "secs": 0.0}
+{"A": "A207664", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 85, "N": 87, "data_terms": 19, "checked_to": 572, "first_fail": null, "secs": 0.1}
+{"A": "A207563", "verdict": "TRUE", "k": 7, "q": 2, "m": 961, "order": 51, "N": 52, "data_terms": 19, "checked_to": 1015, "first_fail": null, "secs": 0.6}
+{"A": "A207565", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 16, "N": 16, "data_terms": 25, "checked_to": 100, "first_fail": null, "secs": 0.0}
+{"A": "A207566", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 25, "N": 25, "data_terms": 22, "checked_to": 224, "first_fail": null, "secs": 0.0}
+{"A": "A207567", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 25, "N": 25, "data_terms": 22, "checked_to": 512, "first_fail": null, "secs": 0.1}
+{"A": "A207689", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 6, "N": 8, "data_terms": 28, "checked_to": 90, "first_fail": null, "secs": 0.0}
+{"A": "A207690", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 27, "N": 29, "data_terms": 26, "checked_to": 255, "first_fail": null, "secs": 0.0}
+{"A": "A207691", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 45, "N": 47, "data_terms": 24, "checked_to": 673, "first_fail": null, "secs": 0.1}
+{"A": "A207694", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 4, "N": 7, "data_terms": 28, "checked_to": 44, "first_fail": null, "secs": 0.0}
+{"A": "A207695", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 36, "N": 39, "data_terms": 25, "checked_to": 121, "first_fail": null, "secs": 0.0}
+{"A": "A207696", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 49, "N": 52, "data_terms": 24, "checked_to": 222, "first_fail": null, "secs": 0.0}
+{"A": "A207697", "verdict": "TRUE", "k": 6, "q": 2, "m": 324, "order": 81, "N": 84, "data_terms": 23, "checked_to": 409, "first_fail": null, "secs": 0.0}
+{"A": "A207700", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 6, "N": 6, "data_terms": 29, "checked_to": 234, "first_fail": null, "secs": 0.0}
+{"A": "A207706", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 36, "N": 36, "data_terms": 21, "checked_to": 139, "first_fail": null, "secs": 0.0}
+{"A": "A207707", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 49, "N": 49, "data_terms": 20, "checked_to": 196, "first_fail": null, "secs": 0.0}
+{"A": "A207708", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 64, "N": 64, "data_terms": 19, "checked_to": 263, "first_fail": null, "secs": 0.0}
+{"A": "A207712", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 9, "N": 10, "data_terms": 23, "checked_to": 48, "first_fail": null, "secs": 0.0}
+{"A": "A207701", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 7, "N": 7, "data_terms": 26, "checked_to": 635, "first_fail": null, "secs": 0.2}
+{"A": "A207702", "verdict": "skipped-size", "k": 7}
+{"A": "A207704", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 16, "N": 16, "data_terms": 23, "checked_to": 55, "first_fail": null, "secs": 0.0}
+{"A": "A207705", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 25, "N": 25, "data_terms": 22, "checked_to": 92, "first_fail": null, "secs": 0.0}
+{"A": "A207722", "verdict": "skipped-size", "k": 7}
+{"A": "A207724", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 10, "N": 10, "data_terms": 28, "checked_to": 49, "first_fail": null, "secs": 0.0}
+{"A": "A207725", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 10, "N": 10, "data_terms": 27, "checked_to": 94, "first_fail": null, "secs": 0.0}
+{"A": "A207726", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 19, "N": 19, "data_terms": 23, "checked_to": 247, "first_fail": null, "secs": 0.0}
+{"A": "A207718", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 5, "N": 5, "data_terms": 23, "checked_to": 44, "first_fail": null, "secs": 0.0}
+{"A": "A207719", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 5, "N": 5, "data_terms": 20, "checked_to": 89, "first_fail": null, "secs": 0.0}
+{"A": "A207720", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 10, "N": 10, "data_terms": 19, "checked_to": 209, "first_fail": null, "secs": 0.0}
+{"A": "A207721", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 12, "N": 12, "data_terms": 16, "checked_to": 499, "first_fail": null, "secs": 0.2}
+{"A": "A207727", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 31, "N": 31, "data_terms": 20, "checked_to": 659, "first_fail": null, "secs": 0.2}
+{"A": "A207728", "verdict": "skipped-size", "k": 7}
+{"A": "A207730", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 9, "N": 9, "data_terms": 25, "checked_to": 48, "first_fail": null, "secs": 0.0}
+{"A": "A207731", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 16, "N": 16, "data_terms": 23, "checked_to": 100, "first_fail": null, "secs": 0.0}
+{"A": "A207439", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 33, "N": 34, "data_terms": 19, "checked_to": 232, "first_fail": null, "secs": 0.0}
+{"A": "A207440", "verdict": "TRUE", "k": 6, "q": 2, "m": 441, "order": 55, "N": 56, "data_terms": 17, "checked_to": 499, "first_fail": null, "secs": 0.2}
+{"A": "A207441", "verdict": "TRUE", "k": 7, "q": 2, "m": 961, "order": 96, "N": 97, "data_terms": 16, "checked_to": 1060, "first_fail": null, "secs": 1.4}
+{"A": "A207443", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 21, "N": 21, "data_terms": 25, "checked_to": 60, "first_fail": null, "secs": 0.0}
+{"A": "A207747", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 11, "N": 12, "data_terms": 25, "checked_to": 50, "first_fail": null, "secs": 0.0}
+{"A": "A207748", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 13, "N": 14, "data_terms": 23, "checked_to": 97, "first_fail": null, "secs": 0.0}
+{"A": "A207749", "verdict": "TRUE", "k": 5, "q": 2, "m": 144, "order": 23, "N": 24, "data_terms": 21, "checked_to": 170, "first_fail": null, "secs": 0.0}
+{"A": "A207750", "verdict": "TRUE", "k": 6, "q": 2, "m": 256, "order": 26, "N": 27, "data_terms": 20, "checked_to": 285, "first_fail": null, "secs": 0.0}
+{"A": "A207713", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 18, "N": 19, "data_terms": 20, "checked_to": 121, "first_fail": null, "secs": 0.0}
+{"A": "A207714", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 27, "N": 28, "data_terms": 18, "checked_to": 286, "first_fail": null, "secs": 0.0}
+{"A": "A207715", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 55, "N": 56, "data_terms": 16, "checked_to": 734, "first_fail": null, "secs": 0.6}
+{"A": "A207716", "verdict": "skipped-size", "k": 7}
+{"A": "A207751", "verdict": "TRUE", "k": 7, "q": 2, "m": 400, "order": 40, "N": 41, "data_terms": 19, "checked_to": 443, "first_fail": null, "secs": 0.1}
+{"A": "A207753", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 12, "N": 12, "data_terms": 30, "checked_to": 96, "first_fail": null, "secs": 0.0}
+{"A": "A207754", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 16, "N": 16, "data_terms": 27, "checked_to": 215, "first_fail": null, "secs": 0.0}
+{"A": "A207755", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 16, "N": 16, "data_terms": 25, "checked_to": 503, "first_fail": null, "secs": 0.1}
+{"A": "A207756", "verdict": "skipped-size", "k": 7}
+{"A": "A207758", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 23, "N": 24, "data_terms": 25, "checked_to": 107, "first_fail": null, "secs": 0.0}
+{"A": "A207759", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 29, "N": 31, "data_terms": 23, "checked_to": 201, "first_fail": null, "secs": 0.0}
+{"A": "A207760", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 38, "N": 41, "data_terms": 22, "checked_to": 403, "first_fail": null, "secs": 0.1}
+{"A": "A207732", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 16, "N": 16, "data_terms": 21, "checked_to": 215, "first_fail": null, "secs": 0.0}
+{"A": "A207733", "verdict": "TRUE", "k": 6, "q": 2, "m": 441, "order": 16, "N": 16, "data_terms": 19, "checked_to": 460, "first_fail": null, "secs": 0.1}
+{"A": "A207734", "verdict": "TRUE", "k": 7, "q": 2, "m": 961, "order": 16, "N": 16, "data_terms": 19, "checked_to": 980, "first_fail": null, "secs": 0.4}
+{"A": "A207737", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 6, "N": 7, "data_terms": 20, "checked_to": 90, "first_fail": null, "secs": 0.0}
+{"A": "A207738", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 21, "N": 22, "data_terms": 18, "checked_to": 249, "first_fail": null, "secs": 0.0}
+{"A": "A207739", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 28, "N": 29, "data_terms": 16, "checked_to": 656, "first_fail": null, "secs": 0.4}
+{"A": "A207740", "verdict": "skipped-size", "k": 7}
+{"A": "A207742", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 25, "N": 25, "data_terms": 20, "checked_to": 109, "first_fail": null, "secs": 0.0}
+{"A": "A207782", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 41, "N": 45, "data_terms": 23, "checked_to": 215, "first_fail": null, "secs": 0.0}
+{"A": "A207783", "verdict": "TRUE", "k": 6, "q": 2, "m": 324, "order": 59, "N": 71, "data_terms": 22, "checked_to": 396, "first_fail": null, "secs": 0.1}
+{"A": "A207786", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 28, "N": 28, "data_terms": 27, "checked_to": 112, "first_fail": null, "secs": 0.0}
+{"A": "A207787", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 38, "N": 39, "data_terms": 25, "checked_to": 210, "first_fail": null, "secs": 0.0}
+{"A": "A207761", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 56, "N": 60, "data_terms": 21, "checked_to": 845, "first_fail": null, "secs": 0.3}
+{"A": "A207763", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 12, "N": 14, "data_terms": 27, "checked_to": 51, "first_fail": null, "secs": 0.0}
+{"A": "A207764", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 17, "N": 19, "data_terms": 25, "checked_to": 101, "first_fail": null, "secs": 0.0}
+{"A": "A207765", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 23, "N": 25, "data_terms": 23, "checked_to": 222, "first_fail": null, "secs": 0.0}
+{"A": "A207771", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 61, "N": 62, "data_terms": 21, "checked_to": 320, "first_fail": null, "secs": 0.0}
+{"A": "A207772", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 79, "N": 83, "data_terms": 20, "checked_to": 760, "first_fail": null, "secs": 0.2}
+{"A": "A207775", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 82, "N": 87, "data_terms": 21, "checked_to": 284, "first_fail": null, "secs": 0.0}
+{"A": "A207781", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 27, "N": 31, "data_terms": 24, "checked_to": 113, "first_fail": null, "secs": 0.0}
+{"A": "A207766", "verdict": "TRUE", "k": 6, "q": 2, "m": 441, "order": 29, "N": 31, "data_terms": 22, "checked_to": 473, "first_fail": null, "secs": 0.1}
+{"A": "A207767", "verdict": "TRUE", "k": 7, "q": 2, "m": 961, "order": 35, "N": 37, "data_terms": 20, "checked_to": 999, "first_fail": null, "secs": 0.3}
+{"A": "A207769", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 6, "N": 7, "data_terms": 28, "checked_to": 45, "first_fail": null, "secs": 0.0}
+{"A": "A207770", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 24, "N": 25, "data_terms": 24, "checked_to": 127, "first_fail": null, "secs": 0.0}
+{"A": "A207844", "verdict": "skipped-size", "k": 7}
+{"A": "A207846", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 2, "N": 3, "data_terms": 27, "checked_to": 41, "first_fail": null, "secs": 0.0}
+{"A": "A207847", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 4, "N": 5, "data_terms": 24, "checked_to": 107, "first_fail": null, "secs": 0.0}
+{"A": "A207848", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 8, "N": 9, "data_terms": 22, "checked_to": 267, "first_fail": null, "secs": 0.0}
+{"A": "A207840", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 6, "N": 8, "data_terms": 25, "checked_to": 45, "first_fail": null, "secs": 0.0}
+{"A": "A207841", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 18, "N": 20, "data_terms": 23, "checked_to": 121, "first_fail": null, "secs": 0.0}
+{"A": "A207842", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 22, "N": 24, "data_terms": 21, "checked_to": 281, "first_fail": null, "secs": 0.0}
+{"A": "A207843", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 60, "N": 62, "data_terms": 19, "checked_to": 739, "first_fail": null, "secs": 0.2}
+{"A": "A207849", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 12, "N": 13, "data_terms": 20, "checked_to": 691, "first_fail": null, "secs": 0.2}
+{"A": "A207850", "verdict": "skipped-size", "k": 7}
+{"A": "A207854", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 10, "N": 10, "data_terms": 21, "checked_to": 94, "first_fail": null, "secs": 0.0}
+{"A": "A207855", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 52, "N": 52, "data_terms": 19, "checked_to": 280, "first_fail": null, "secs": 0.0}
+{"A": "A207809", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 6, "N": 6, "data_terms": 21, "checked_to": 109, "first_fail": null, "secs": 0.0}
+{"A": "A207810", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 10, "N": 10, "data_terms": 19, "checked_to": 269, "first_fail": null, "secs": 0.0}
+{"A": "A207811", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 16, "N": 16, "data_terms": 17, "checked_to": 695, "first_fail": null, "secs": 0.3}
+{"A": "A207812", "verdict": "skipped-size", "k": 7}
+{"A": "A207788", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 57, "N": 59, "data_terms": 23, "checked_to": 421, "first_fail": null, "secs": 0.1}
+{"A": "A207789", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 70, "N": 76, "data_terms": 22, "checked_to": 861, "first_fail": null, "secs": 0.4}
+{"A": "A207804", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 26, "N": 26, "data_terms": 21, "checked_to": 129, "first_fail": null, "secs": 0.0}
+{"A": "A207805", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 44, "N": 44, "data_terms": 19, "checked_to": 303, "first_fail": null, "secs": 0.0}
+{"A": "A207888", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 51, "N": 53, "data_terms": 22, "checked_to": 538, "first_fail": null, "secs": 0.1}
+{"A": "A207892", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 47, "N": 50, "data_terms": 21, "checked_to": 220, "first_fail": null, "secs": 0.0}
+{"A": "A207896", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 5, "N": 6, "data_terms": 27, "checked_to": 44, "first_fail": null, "secs": 0.0}
+{"A": "A207897", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 17, "N": 18, "data_terms": 24, "checked_to": 120, "first_fail": null, "secs": 0.0}
+{"A": "A207898", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 47, "N": 50, "data_terms": 22, "checked_to": 307, "first_fail": null, "secs": 0.0}
+{"A": "A207903", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 14, "N": 14, "data_terms": 29, "checked_to": 53, "first_fail": null, "secs": 0.0}
+{"A": "A207904", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 15, "N": 15, "data_terms": 27, "checked_to": 99, "first_fail": null, "secs": 0.0}
+{"A": "A207905", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 34, "N": 34, "data_terms": 24, "checked_to": 262, "first_fail": null, "secs": 0.0}
+{"A": "A207877", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 27, "N": 33, "data_terms": 25, "checked_to": 395, "first_fail": null, "secs": 0.0}
+{"A": "A207878", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 34, "N": 40, "data_terms": 24, "checked_to": 825, "first_fail": null, "secs": 0.2}
+{"A": "A207881", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 15, "N": 16, "data_terms": 24, "checked_to": 99, "first_fail": null, "secs": 0.0}
+{"A": "A207882", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 22, "N": 23, "data_terms": 23, "checked_to": 194, "first_fail": null, "secs": 0.0}
+{"A": "A207856", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 91, "N": 91, "data_terms": 18, "checked_to": 719, "first_fail": null, "secs": 0.3}
+{"A": "A207859", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 36, "N": 36, "data_terms": 21, "checked_to": 139, "first_fail": null, "secs": 0.0}
+{"A": "A207875", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 12, "N": 14, "data_terms": 27, "checked_to": 96, "first_fail": null, "secs": 0.0}
+{"A": "A207876", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 14, "N": 20, "data_terms": 26, "checked_to": 190, "first_fail": null, "secs": 0.0}
+{"A": "A207883", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 32, "N": 33, "data_terms": 22, "checked_to": 396, "first_fail": null, "secs": 0.1}
+{"A": "A207884", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 48, "N": 49, "data_terms": 20, "checked_to": 835, "first_fail": null, "secs": 0.3}
+{"A": "A207886", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 15, "N": 17, "data_terms": 25, "checked_to": 99, "first_fail": null, "secs": 0.0}
+{"A": "A207887", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 33, "N": 35, "data_terms": 24, "checked_to": 232, "first_fail": null, "secs": 0.0}
+{"A": "A207924", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 6, "N": 8, "data_terms": 23, "checked_to": 90, "first_fail": null, "secs": 0.0}
+{"A": "A207925", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 27, "N": 29, "data_terms": 21, "checked_to": 255, "first_fail": null, "secs": 0.0}
+{"A": "A207926", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 45, "N": 47, "data_terms": 20, "checked_to": 673, "first_fail": null, "secs": 0.1}
+{"A": "A207927", "verdict": "skipped-size", "k": 7}
+{"A": "A207929", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 4, "N": 5, "data_terms": 27, "checked_to": 43, "first_fail": null, "secs": 0.0}
+{"A": "A207930", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 14, "N": 15, "data_terms": 24, "checked_to": 117, "first_fail": null, "secs": 0.0}
+{"A": "A207931", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 58, "N": 59, "data_terms": 22, "checked_to": 317, "first_fail": null, "secs": 0.0}
+{"A": "A207935", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 6, "N": 6, "data_terms": 30, "checked_to": 205, "first_fail": null, "secs": 0.0}
+{"A": "A207941", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 15, "N": 16, "data_terms": 21, "checked_to": 118, "first_fail": null, "secs": 0.0}
+{"A": "A207942", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 18, "N": 19, "data_terms": 20, "checked_to": 165, "first_fail": null, "secs": 0.0}
+{"A": "A207943", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 21, "N": 22, "data_terms": 19, "checked_to": 220, "first_fail": null, "secs": 0.0}
+{"A": "A207946", "verdict": "TRUE", "k": 5, "q": 2, "m": 144, "order": 20, "N": 20, "data_terms": 20, "checked_to": 167, "first_fail": null, "secs": 0.0}
+{"A": "A207906", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 53, "N": 53, "data_terms": 21, "checked_to": 681, "first_fail": null, "secs": 0.3}
+{"A": "A207907", "verdict": "skipped-size", "k": 7}
+{"A": "A207909", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 25, "N": 25, "data_terms": 22, "checked_to": 109, "first_fail": null, "secs": 0.0}
+{"A": "A207914", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 29, "N": 29, "data_terms": 21, "checked_to": 113, "first_fail": null, "secs": 0.0}
+{"A": "A207936", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 7, "N": 7, "data_terms": 26, "checked_to": 494, "first_fail": null, "secs": 0.1}
+{"A": "A207937", "verdict": "skipped-size", "k": 7}
+{"A": "A207939", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 9, "N": 10, "data_terms": 24, "checked_to": 48, "first_fail": null, "secs": 0.0}
+{"A": "A207940", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 12, "N": 13, "data_terms": 22, "checked_to": 79, "first_fail": null, "secs": 0.0}
+{"A": "A207915", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 50, "N": 50, "data_terms": 20, "checked_to": 222, "first_fail": null, "secs": 0.0}
+{"A": "A207919", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 21, "N": 22, "data_terms": 23, "checked_to": 124, "first_fail": null, "secs": 0.0}
+{"A": "A207920", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 36, "N": 38, "data_terms": 21, "checked_to": 295, "first_fail": null, "secs": 0.0}
+{"A": "A207921", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 74, "N": 76, "data_terms": 19, "checked_to": 753, "first_fail": null, "secs": 0.4}
+{"A": "A207947", "verdict": "TRUE", "k": 6, "q": 2, "m": 256, "order": 15, "N": 15, "data_terms": 19, "checked_to": 274, "first_fail": null, "secs": 0.0}
+{"A": "A207948", "verdict": "TRUE", "k": 7, "q": 2, "m": 400, "order": 35, "N": 35, "data_terms": 19, "checked_to": 438, "first_fail": null, "secs": 0.1}
+{"A": "A207950", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 16, "N": 16, "data_terms": 29, "checked_to": 119, "first_fail": null, "secs": 0.0}
+{"A": "A207951", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 20, "N": 20, "data_terms": 26, "checked_to": 279, "first_fail": null, "secs": 0.0}
+{"A": "A207952", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 24, "N": 24, "data_terms": 23, "checked_to": 703, "first_fail": null, "secs": 0.2}
+{"A": "A207953", "verdict": "skipped-size", "k": 7}
+{"A": "A207956", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 15, "N": 16, "data_terms": 22, "checked_to": 99, "first_fail": null, "secs": 0.0}
+{"A": "A207957", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 22, "N": 23, "data_terms": 20, "checked_to": 194, "first_fail": null, "secs": 0.0}
+{"A": "A208004", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 13, "N": 14, "data_terms": 21, "checked_to": 212, "first_fail": null, "secs": 0.0}
+{"A": "A208005", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 13, "N": 14, "data_terms": 20, "checked_to": 500, "first_fail": null, "secs": 0.1}
+{"A": "A208006", "verdict": "skipped-size", "k": 7}
+{"A": "A208009", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 12, "N": 12, "data_terms": 30, "checked_to": 96, "first_fail": null, "secs": 0.0}
+{"A": "A207963", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 31, "N": 33, "data_terms": 21, "checked_to": 230, "first_fail": null, "secs": 0.0}
+{"A": "A207964", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 48, "N": 50, "data_terms": 19, "checked_to": 535, "first_fail": null, "secs": 0.2}
+{"A": "A207965", "verdict": "skipped-size", "k": 7}
+{"A": "A208003", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 9, "N": 10, "data_terms": 23, "checked_to": 93, "first_fail": null, "secs": 0.0}
+{"A": "A208015", "verdict": "TRUE", "k": 5, "q": 2, "m": 144, "order": 9, "N": 11, "data_terms": 23, "checked_to": 156, "first_fail": null, "secs": 0.0}
+{"A": "A208016", "verdict": "TRUE", "k": 6, "q": 2, "m": 256, "order": 6, "N": 8, "data_terms": 22, "checked_to": 265, "first_fail": null, "secs": 0.0}
+{"A": "A208017", "verdict": "TRUE", "k": 7, "q": 2, "m": 400, "order": 9, "N": 11, "data_terms": 21, "checked_to": 412, "first_fail": null, "secs": 0.1}
+{"A": "A208023", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 9, "N": 10, "data_terms": 25, "checked_to": 48, "first_fail": null, "secs": 0.0}
+{"A": "A208010", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 16, "N": 16, "data_terms": 27, "checked_to": 188, "first_fail": null, "secs": 0.0}
+{"A": "A208011", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 16, "N": 16, "data_terms": 27, "checked_to": 380, "first_fail": null, "secs": 0.1}
+{"A": "A208012", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 16, "N": 16, "data_terms": 24, "checked_to": 803, "first_fail": null, "secs": 0.2}
+{"A": "A208014", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 6, "N": 8, "data_terms": 24, "checked_to": 90, "first_fail": null, "secs": 0.0}
+{"A": "A207958", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 39, "N": 40, "data_terms": 19, "checked_to": 403, "first_fail": null, "secs": 0.1}
+{"A": "A207959", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 74, "N": 75, "data_terms": 17, "checked_to": 861, "first_fail": null, "secs": 0.5}
+{"A": "A207961", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 12, "N": 13, "data_terms": 26, "checked_to": 51, "first_fail": null, "secs": 0.0}
+{"A": "A207962", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 12, "N": 15, "data_terms": 23, "checked_to": 97, "first_fail": null, "secs": 0.0}
+{"A": "A208041", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 49, "N": 49, "data_terms": 19, "checked_to": 221, "first_fail": null, "secs": 0.0}
+{"A": "A208064", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 4, "N": 5, "data_terms": 43, "checked_to": 43, "first_fail": null, "secs": 0.0}
+{"A": "A208065", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 8, "N": 9, "data_terms": 35, "checked_to": 111, "first_fail": null, "secs": 0.0}
+{"A": "A208066", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 8, "N": 9, "data_terms": 32, "checked_to": 267, "first_fail": null, "secs": 0.0}
+{"A": "A208024", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 24, "N": 25, "data_terms": 23, "checked_to": 127, "first_fail": null, "secs": 0.0}
+{"A": "A208025", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 36, "N": 37, "data_terms": 20, "checked_to": 295, "first_fail": null, "secs": 0.0}
+{"A": "A208026", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 81, "N": 82, "data_terms": 19, "checked_to": 760, "first_fail": null, "secs": 0.4}
+{"A": "A208029", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 4, "N": 4, "data_terms": 21, "checked_to": 88, "first_fail": null, "secs": 0.0}
+{"A": "A208067", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 8, "N": 9, "data_terms": 29, "checked_to": 687, "first_fail": null, "secs": 0.1}
+{"A": "A208068", "verdict": "skipped-size", "k": 7}
+{"A": "A208070", "verdict": "TRUE", "k": 5, "q": 2, "m": 144, "order": 9, "N": 11, "data_terms": 23, "checked_to": 156, "first_fail": null, "secs": 0.0}
+{"A": "A208071", "verdict": "TRUE", "k": 6, "q": 2, "m": 256, "order": 6, "N": 8, "data_terms": 22, "checked_to": 265, "first_fail": null, "secs": 0.0}
+{"A": "A208072", "verdict": "TRUE", "k": 7, "q": 2, "m": 400, "order": 9, "N": 11, "data_terms": 21, "checked_to": 412, "first_fail": null, "secs": 0.0}
+{"A": "A208074", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 52, "N": 52, "data_terms": 20, "checked_to": 155, "first_fail": null, "secs": 0.0}
+{"A": "A208075", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 80, "N": 80, "data_terms": 18, "checked_to": 339, "first_fail": null, "secs": 0.1}
+{"A": "A208079", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 3, "N": 3, "data_terms": 20, "checked_to": 87, "first_fail": null, "secs": 0.0}
+{"A": "A208036", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 24, "N": 25, "data_terms": 21, "checked_to": 252, "first_fail": null, "secs": 0.0}
+{"A": "A208037", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 36, "N": 37, "data_terms": 19, "checked_to": 664, "first_fail": null, "secs": 0.3}
+{"A": "A208038", "verdict": "skipped-size", "k": 7}
+{"A": "A208040", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 16, "N": 16, "data_terms": 21, "checked_to": 100, "first_fail": null, "secs": 0.0}
+{"A": "A208030", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 7, "N": 7, "data_terms": 19, "checked_to": 179, "first_fail": null, "secs": 0.0}
+{"A": "A208031", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 11, "N": 11, "data_terms": 19, "checked_to": 375, "first_fail": null, "secs": 0.1}
+{"A": "A208032", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 13, "N": 13, "data_terms": 17, "checked_to": 800, "first_fail": null, "secs": 0.5}
+{"A": "A208035", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 6, "N": 7, "data_terms": 23, "checked_to": 90, "first_fail": null, "secs": 0.0}
+{"A": "A208109", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 9, "N": 9, "data_terms": 23, "checked_to": 93, "first_fail": null, "secs": 0.0}
+{"A": "A208110", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 9, "N": 9, "data_terms": 21, "checked_to": 208, "first_fail": null, "secs": 0.0}
+{"A": "A208111", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 9, "N": 9, "data_terms": 20, "checked_to": 496, "first_fail": null, "secs": 0.1}
+{"A": "A208112", "verdict": "skipped-size", "k": 7}
+{"A": "A208104", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 6, "N": 7, "data_terms": 26, "checked_to": 90, "first_fail": null, "secs": 0.0}
+{"A": "A208105", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 10, "N": 11, "data_terms": 21, "checked_to": 238, "first_fail": null, "secs": 0.0}
+{"A": "A208106", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 14, "N": 15, "data_terms": 19, "checked_to": 642, "first_fail": null, "secs": 0.2}
+{"A": "A208107", "verdict": "skipped-size", "k": 7}
+{"A": "A208119", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 8, "N": 8, "data_terms": 22, "checked_to": 92, "first_fail": null, "secs": 0.0}
+{"A": "A208120", "verdict": "TRUE", "k": 5, "q": 2, "m": 144, "order": 14, "N": 14, "data_terms": 21, "checked_to": 161, "first_fail": null, "secs": 0.0}
+{"A": "A208121", "verdict": "TRUE", "k": 6, "q": 2, "m": 256, "order": 8, "N": 8, "data_terms": 20, "checked_to": 267, "first_fail": null, "secs": 0.0}
+{"A": "A208122", "verdict": "TRUE", "k": 7, "q": 2, "m": 400, "order": 14, "N": 14, "data_terms": 19, "checked_to": 417, "first_fail": null, "secs": 0.1}
+{"A": "A208138", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 5, "N": 0, "data_terms": 33, "checked_to": 87, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A208139", "verdict": "TRUE", "k": 5, "q": 2, "m": 144, "order": 6, "N": 0, "data_terms": 32, "checked_to": 151, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A208140", "verdict": "TRUE", "k": 6, "q": 2, "m": 256, "order": 7, "N": 0, "data_terms": 26, "checked_to": 264, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A208141", "verdict": "TRUE", "k": 7, "q": 2, "m": 400, "order": 8, "N": 0, "data_terms": 25, "checked_to": 409, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A208143", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 16, "N": 16, "data_terms": 28, "checked_to": 83, "first_fail": null, "secs": 0.0}
+{"A": "A208144", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 20, "N": 20, "data_terms": 27, "checked_to": 123, "first_fail": null, "secs": 0.0}
+{"A": "A208145", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 24, "N": 24, "data_terms": 24, "checked_to": 171, "first_fail": null, "secs": 0.0}
+{"A": "A208146", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 28, "N": 28, "data_terms": 24, "checked_to": 227, "first_fail": null, "secs": 0.0}
+{"A": "A208114", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 8, "N": 8, "data_terms": 33, "checked_to": 92, "first_fail": null, "secs": 0.0}
+{"A": "A208115", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 12, "N": 12, "data_terms": 29, "checked_to": 240, "first_fail": null, "secs": 0.0}
+{"A": "A208116", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 16, "N": 16, "data_terms": 25, "checked_to": 644, "first_fail": null, "secs": 0.2}
+{"A": "A208117", "verdict": "skipped-size", "k": 7}
+{"A": "A208286", "verdict": "skipped-size", "k": 7}
+{"A": "A208288", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 5, "N": 5, "data_terms": 22, "checked_to": 72, "first_fail": null, "secs": 0.0}
+{"A": "A208289", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 6, "N": 6, "data_terms": 21, "checked_to": 109, "first_fail": null, "secs": 0.0}
+{"A": "A208290", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 7, "N": 7, "data_terms": 19, "checked_to": 154, "first_fail": null, "secs": 0.0}
+{"A": "A208160", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 33, "N": 33, "data_terms": 23, "checked_to": 117, "first_fail": null, "secs": 0.0}
+{"A": "A208161", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 53, "N": 53, "data_terms": 21, "checked_to": 225, "first_fail": null, "secs": 0.0}
+{"A": "A208165", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 21, "N": 23, "data_terms": 24, "checked_to": 105, "first_fail": null, "secs": 0.0}
+{"A": "A208166", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 38, "N": 40, "data_terms": 21, "checked_to": 237, "first_fail": null, "secs": 0.0}
+{"A": "A208291", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 8, "N": 8, "data_terms": 19, "checked_to": 207, "first_fail": null, "secs": 0.0}
+{"A": "A208365", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 58, "N": 58, "data_terms": 21, "checked_to": 161, "first_fail": null, "secs": 0.0}
+{"A": "A208370", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 8, "N": 8, "data_terms": 20, "checked_to": 92, "first_fail": null, "secs": 0.0}
+{"A": "A208371", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 12, "N": 12, "data_terms": 19, "checked_to": 211, "first_fail": null, "secs": 0.0}
+{"A": "A208080", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 8, "N": 8, "data_terms": 18, "checked_to": 236, "first_fail": null, "secs": 0.0}
+{"A": "A208081", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 10, "N": 10, "data_terms": 16, "checked_to": 638, "first_fail": null, "secs": 0.5}
+{"A": "A208082", "verdict": "skipped-size", "k": 7}
+{"A": "A208103", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 6, "N": 7, "data_terms": 26, "checked_to": 45, "first_fail": null, "secs": 0.0}
+{"A": "A208377", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 3, "N": 1, "data_terms": 33, "checked_to": 681, "first_fail": null, "form": "polynomial", "secs": 0.1}
+{"A": "A208378", "verdict": "skipped-size", "k": 7}
+{"A": "A208380", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 6, "N": 8, "data_terms": 24, "checked_to": 73, "first_fail": null, "secs": 0.0}
+{"A": "A208381", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 6, "N": 8, "data_terms": 23, "checked_to": 109, "first_fail": null, "secs": 0.0}
+{"A": "A208382", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 6, "N": 8, "data_terms": 23, "checked_to": 153, "first_fail": null, "secs": 0.0}
+{"A": "A208383", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 6, "N": 8, "data_terms": 22, "checked_to": 205, "first_fail": null, "secs": 0.0}
+{"A": "A208416", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 27, "N": 27, "data_terms": 25, "checked_to": 130, "first_fail": null, "secs": 0.0}
+{"A": "A208417", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 41, "N": 41, "data_terms": 23, "checked_to": 300, "first_fail": null, "secs": 0.0}
+{"A": "A208167", "verdict": "TRUE", "k": 6, "q": 2, "m": 441, "order": 63, "N": 65, "data_terms": 20, "checked_to": 507, "first_fail": null, "secs": 0.1}
+{"A": "A208283", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 5, "N": 0, "data_terms": 33, "checked_to": 106, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A208284", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 6, "N": 0, "data_terms": 29, "checked_to": 263, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A208285", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 7, "N": 0, "data_terms": 26, "checked_to": 684, "first_fail": null, "form": "polynomial", "secs": 0.2}
+{"A": "A208423", "verdict": "TRUE", "k": 6, "q": 2, "m": 324, "order": 12, "N": 12, "data_terms": 19, "checked_to": 339, "first_fail": null, "secs": 0.0}
+{"A": "A208424", "verdict": "TRUE", "k": 7, "q": 2, "m": 625, "order": 13, "N": 13, "data_terms": 19, "checked_to": 641, "first_fail": null, "secs": 0.2}
+{"A": "A208496", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 9, "N": 11, "data_terms": 30, "checked_to": 48, "first_fail": null, "secs": 0.0}
+{"A": "A208497", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 27, "N": 29, "data_terms": 27, "checked_to": 130, "first_fail": null, "secs": 0.0}
+{"A": "A208418", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 68, "N": 68, "data_terms": 21, "checked_to": 747, "first_fail": null, "secs": 0.3}
+{"A": "A208419", "verdict": "skipped-size", "k": 7}
+{"A": "A208421", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 5, "N": 5, "data_terms": 21, "checked_to": 89, "first_fail": null, "secs": 0.0}
+{"A": "A208422", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 10, "N": 10, "data_terms": 20, "checked_to": 182, "first_fail": null, "secs": 0.0}
+{"A": "A208498", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 36, "N": 38, "data_terms": 26, "checked_to": 295, "first_fail": null, "secs": 0.0}
+{"A": "A208499", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 90, "N": 92, "data_terms": 24, "checked_to": 769, "first_fail": null, "secs": 0.1}
+{"A": "A208502", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 2, "N": 4, "data_terms": 26, "checked_to": 86, "first_fail": null, "secs": 0.0}
+{"A": "A208503", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 3, "N": 5, "data_terms": 24, "checked_to": 175, "first_fail": null, "secs": 0.0}
+{"A": "A208558", "verdict": "TRUE", "k": 6, "q": 2, "m": 256, "order": 3, "N": 3, "data_terms": 20, "checked_to": 262, "first_fail": null, "secs": 0.0}
+{"A": "A208559", "verdict": "TRUE", "k": 7, "q": 2, "m": 400, "order": 4, "N": 4, "data_terms": 19, "checked_to": 407, "first_fail": null, "secs": 0.1}
+{"A": "A208684", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 19, "N": 19, "data_terms": 23, "checked_to": 122, "first_fail": null, "secs": 0.0}
+{"A": "A208685", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 19, "N": 19, "data_terms": 22, "checked_to": 278, "first_fail": null, "secs": 0.0}
+{"A": "A208504", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 5, "N": 7, "data_terms": 24, "checked_to": 369, "first_fail": null, "secs": 0.0}
+{"A": "A208505", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 5, "N": 7, "data_terms": 22, "checked_to": 792, "first_fail": null, "secs": 0.2}
+{"A": "A208551", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 12, "N": 12, "data_terms": 30, "checked_to": 115, "first_fail": null, "secs": 0.0}
+{"A": "A208552", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 12, "N": 12, "data_terms": 28, "checked_to": 271, "first_fail": null, "secs": 0.0}
+{"A": "A208553", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 16, "N": 16, "data_terms": 25, "checked_to": 695, "first_fail": null, "secs": 0.2}
+{"A": "A208554", "verdict": "skipped-size", "k": 7}
+{"A": "A208556", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 3, "N": 3, "data_terms": 22, "checked_to": 87, "first_fail": null, "secs": 0.0}
+{"A": "A208557", "verdict": "TRUE", "k": 5, "q": 2, "m": 144, "order": 4, "N": 4, "data_terms": 21, "checked_to": 151, "first_fail": null, "secs": 0.0}
+{"A": "A208686", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 31, "N": 31, "data_terms": 20, "checked_to": 710, "first_fail": null, "secs": 0.2}
+{"A": "A208687", "verdict": "skipped-size", "k": 7}
+{"A": "A208689", "verdict": "TRUE", "k": 3, "q": 2, "m": 36, "order": 3, "N": 3, "data_terms": 25, "checked_to": 42, "first_fail": null, "secs": 0.0}
+{"A": "A208690", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 4, "N": 4, "data_terms": 23, "checked_to": 88, "first_fail": null, "secs": 0.0}
+{"A": "A208779", "verdict": "skipped-size", "k": 7}
+{"A": "A208836", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 10, "N": 11, "data_terms": 22, "checked_to": 113, "first_fail": null, "secs": 0.0}
+{"A": "A208837", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 10, "N": 11, "data_terms": 21, "checked_to": 269, "first_fail": null, "secs": 0.0}
+{"A": "A208838", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 14, "N": 15, "data_terms": 19, "checked_to": 693, "first_fail": null, "secs": 0.2}
+{"A": "A208699", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 18, "N": 19, "data_terms": 21, "checked_to": 121, "first_fail": null, "secs": 0.0}
+{"A": "A208700", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 31, "N": 32, "data_terms": 19, "checked_to": 290, "first_fail": null, "secs": 0.0}
+{"A": "A208701", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 65, "N": 66, "data_terms": 18, "checked_to": 744, "first_fail": null, "secs": 0.3}
+{"A": "A208778", "verdict": "TRUE", "k": 6, "q": 2, "m": 676, "order": 2, "N": 4, "data_terms": 31, "checked_to": 681, "first_fail": null, "secs": 0.1}
+{"A": "A208691", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 4, "N": 4, "data_terms": 21, "checked_to": 203, "first_fail": null, "secs": 0.0}
+{"A": "A208692", "verdict": "TRUE", "k": 6, "q": 2, "m": 441, "order": 4, "N": 4, "data_terms": 19, "checked_to": 448, "first_fail": null, "secs": 0.1}
+{"A": "A208693", "verdict": "TRUE", "k": 7, "q": 2, "m": 961, "order": 4, "N": 4, "data_terms": 19, "checked_to": 968, "first_fail": null, "secs": 0.4}
+{"A": "A208695", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 68, "N": 68, "data_terms": 19, "checked_to": 267, "first_fail": null, "secs": 0.0}
+{"A": "A208839", "verdict": "skipped-size", "k": 7}
+{"A": "A208841", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 3, "N": 3, "data_terms": 23, "checked_to": 87, "first_fail": null, "secs": 0.0}
+{"A": "A208842", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 3, "N": 3, "data_terms": 21, "checked_to": 202, "first_fail": null, "secs": 0.0}
+{"A": "A208843", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 3, "N": 3, "data_terms": 19, "checked_to": 490, "first_fail": null, "secs": 0.1}
+{"A": "A209647", "verdict": "TRUE", "k": 5, "q": 2, "m": 196, "order": 5, "N": 0, "data_terms": 32, "checked_to": 202, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A209648", "verdict": "TRUE", "k": 6, "q": 2, "m": 484, "order": 5, "N": 0, "data_terms": 29, "checked_to": 490, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A209649", "verdict": "skipped-size", "k": 7}
+{"A": "A209651", "verdict": "TRUE", "k": 4, "q": 2, "m": 64, "order": 17, "N": 18, "data_terms": 23, "checked_to": 84, "first_fail": null, "secs": 0.0}
+{"A": "A208844", "verdict": "skipped-size", "k": 7}
+{"A": "A209220", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 6, "N": 8, "data_terms": 31, "checked_to": 90, "first_fail": null, "secs": 0.0}
+{"A": "A209221", "verdict": "TRUE", "k": 5, "q": 2, "m": 225, "order": 27, "N": 29, "data_terms": 28, "checked_to": 255, "first_fail": null, "secs": 0.0}
+{"A": "A209222", "verdict": "TRUE", "k": 6, "q": 2, "m": 625, "order": 45, "N": 47, "data_terms": 27, "checked_to": 673, "first_fail": null, "secs": 0.1}
+{"A": "A209652", "verdict": "TRUE", "k": 5, "q": 2, "m": 100, "order": 23, "N": 24, "data_terms": 22, "checked_to": 126, "first_fail": null, "secs": 0.0}
+{"A": "A209653", "verdict": "TRUE", "k": 6, "q": 2, "m": 144, "order": 29, "N": 30, "data_terms": 21, "checked_to": 176, "first_fail": null, "secs": 0.0}
+{"A": "A209654", "verdict": "TRUE", "k": 7, "q": 2, "m": 196, "order": 35, "N": 36, "data_terms": 21, "checked_to": 234, "first_fail": null, "secs": 0.0}
+{"A": "A209225", "verdict": "TRUE", "k": 4, "q": 2, "m": 81, "order": 4, "N": 7, "data_terms": 26, "checked_to": 89, "first_fail": null, "secs": 0.0}
+{"A": "A209226", "verdict": "TRUE", "k": 5, "q": 2, "m": 169, "order": 9, "N": 12, "data_terms": 25, "checked_to": 182, "first_fail": null, "secs": 0.0}
+{"A": "A209227", "verdict": "TRUE", "k": 6, "q": 2, "m": 361, "order": 25, "N": 28, "data_terms": 24, "checked_to": 390, "first_fail": null, "secs": 0.0}
+{"A": "A209228", "verdict": "TRUE", "k": 7, "q": 2, "m": 784, "order": 25, "N": 28, "data_terms": 23, "checked_to": 813, "first_fail": null, "secs": 0.1}
+{"A": "A208372", "verdict": "TRUE", "k": 6, "q": 2, "m": 441, "order": 17, "N": 17, "data_terms": 17, "checked_to": 461, "first_fail": null, "secs": 0.2}
+{"A": "A208373", "verdict": "TRUE", "k": 7, "q": 2, "m": 961, "order": 25, "N": 25, "data_terms": 16, "checked_to": 989, "first_fail": null, "secs": 1.4}
+{"A": "A208375", "verdict": "TRUE", "k": 4, "q": 2, "m": 100, "order": 3, "N": 1, "data_terms": 40, "checked_to": 105, "first_fail": null, "form": "polynomial", "secs": 0.0}
+{"A": "A208376", "verdict": "TRUE", "k": 5, "q": 2, "m": 256, "order": 3, "N": 1, "data_terms": 37, "checked_to": 261, "first_fail": null, "form": "polynomial", "secs": 0.0}
