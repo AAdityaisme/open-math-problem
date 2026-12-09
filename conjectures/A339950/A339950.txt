@@ -1,0 +1,13 @@
+reg shift {0,1} {0,1} "([0,0]|[0,1][1,1]*[1,0])*";
+def phin "?msd_fib (s=0&n=0) | Ex $shift(n-1,x) & s=x+1";
+def fibrs "?msd_fib $phin(2*n,s)";
+def fibts "?msd_fib Er $phin(n,r) & s=r+n";
+def a189378 "?msd_fib En,x,y n>=1 & $fibrs(n,x) & $fibts(n,y) & z=n+x+y";
+def three0 "?msd_fib Ei (F[i]=@0) & (F[i+n]=@0) & (F[i+2*n]=@0)";
+def three1 "?msd_fib Ei (F[i]=@1) & (F[i+n]=@1) & (F[i+2*n]=@1)";
+def reble2 "?msd_fib n>=1 & ~$three0(n) & ~$three1(n)";
+eval rebleconj2 "?msd_fib An (n>=1) => ($reble2(n+1) <=> $a189378(n))";
+eval one "?msd_fib $reble2(1)";
+eval inc "?msd_fib An,x,y (n>=1 & $fibrs(n,x) & $fibts(n,y)) => (Ex2,y2 $fibrs(n+1,x2) & $fibts(n+1,y2) & n+1+x2+y2 > n+x+y)";
+eval sync "?msd_fib (An Es $phin(n,s)) & (An,s,t ($phin(n,s) & $phin(n,t)) => s=t)";
+def a189378val "?msd_fib Ex,y n>=1 & $fibrs(n,x) & $fibts(n,y) & z=n+x+y";

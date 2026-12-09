@@ -1,0 +1,28 @@
+## Walnut c61231a, JDK openjdk version "21.0.13.1" 2026-11-17 LTS, heap -Xmx3g
+## command: ./walnut A339950.txt   (file copied into Walnut/Command Files/)
+reg shift {0,1} {0,1} "([0,0]|[0,1][1,1]*[1,0])*";
+Set from brics:2 states - 13ms
+def phin "?msd_fib (s=0&n=0) | Ex $shift(n-1,x) & s=x+1";
+Converted from brics:1 states - 1ms
+Converted from brics:2 states - 1ms
+def fibrs "?msd_fib $phin(2*n,s)";
+def fibts "?msd_fib Er $phin(n,r) & s=r+n";
+def a189378 "?msd_fib En,x,y n>=1 & $fibrs(n,x) & $fibts(n,y) & z=n+x+y";
+def three0 "?msd_fib Ei (F[i]=@0) & (F[i+n]=@0) & (F[i+2*n]=@0)";
+def three1 "?msd_fib Ei (F[i]=@1) & (F[i+n]=@1) & (F[i+2*n]=@1)";
+def reble2 "?msd_fib n>=1 & ~$three0(n) & ~$three1(n)";
+eval rebleconj2 "?msd_fib An (n>=1) => ($reble2(n+1) <=> $a189378(n))";
+____
+TRUE
+eval one "?msd_fib $reble2(1)";
+____
+TRUE
+eval inc "?msd_fib An,x,y (n>=1 & $fibrs(n,x) & $fibts(n,y)) => (Ex2,y2 $fibrs(n+1,x2) & $fibts(n+1,y2) & n+1+x2+y2 > n+x+y)";
+____
+TRUE
+eval sync "?msd_fib (An Es $phin(n,s)) & (An,s,t ($phin(n,s) & $phin(n,t)) => s=t)";
+____
+TRUE
+def a189378val "?msd_fib Ex,y n>=1 & $fibrs(n,x) & $fibts(n,y) & z=n+x+y";
+Starting Walnut session: Session/2026_12_09_00_45_29/
+

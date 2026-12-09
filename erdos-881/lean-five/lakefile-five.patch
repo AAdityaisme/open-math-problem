@@ -1,0 +1,8 @@
+@@ -27,3 +27,7 @@
+ [[lean_lib]]
+ name = "Erdos881Low"
+ globs = ["Erdos881Low.+"]
++
++[[lean_lib]]
++name = "Erdos881Five"
++globs = ["Erdos881Five.+"]

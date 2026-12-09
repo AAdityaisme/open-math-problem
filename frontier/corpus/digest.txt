@@ -1,0 +1,234 @@
+A. proofs files 57211 whole-problem 33508 steps 23703
+   statements 41424 reductions 26169
+   whole by source (n, disproofs): [('mo', 16870, 3255), ('oeis', 12069, 1425), ('arxiv', 2123, 338), ('fc-erdos', 1273, 41), ('fc-other', 402, 18), ('mse', 181, 43), ('fc-green', 152, 2), ('fc-oeis', 117, 16), ('opg', 113, 55), ('fc-arxiv', 60, 3), ('erdos', 57, 20), ('wp', 57, 19), ('other', 21, 5), ('wpc', 13, 2)]
+   whole disproofs total 5242
+   whole bytes: median 5900 p90 64146 max 653151 total GB 0.93
+   step bytes: median 8674 total GB 1.70
+   whole proofs with no helper declaration 9001
+   import roots over all proof files: {'OMAReductions': 23701, 'Mathlib': 57822, 'FormalConjectures': 2006, 'OMAStatements': 31504}
+   tactic present in % of proof files: [('intro', 92.7), ('have', 92.4), ('rw', 89.7), ('exact', 86.8), ('simp', 83.5), ('refine', 77.2), ('rfl', 75.3), ('obtain', 74.3), ('omega', 68.5), ('apply', 60.3), ('simpa', 58.8), ('show', 58.3), ('rcases', 56.4), ('ring', 55.9)]
+   top qualified Mathlib names by #files: [('Finset.sum_congr', 13950), ('Finset.range', 10799), ('Finset.mul_sum', 9734), ('Finset.mem_filter', 9187), ('Finset.mem_univ', 8839), ('Finset.sum_le_sum', 8318), ('Finset.sum_add_distrib', 7560), ('Nat.zero_le', 7530), ('Finset.mem_filter.mp', 7480), ('Nat.mul_le_mul_left', 7107), ('Nat.cast_nonneg', 7093), ('Finset.univ', 7056), ('Nat.le_of_dvd', 7033), ('Nat.mod_lt', 6892), ('Nat.cast_one', 6667), ('Fin.ext', 6444)]
+   helper names copied across most distinct problems: [(1275, 'F'), (1160, 'P'), (1155, 'S'), (1067, 'G'), (1050, 'V'), (964, 'a_eq'), (962, 'main_proof'), (952, 'key'), (947, 'T'), (931, 'E'), (924, 'R'), (905, 'D'), (902, 'gf'), (873, 'A')]
+   helper names used in >=2 problems: 96077 of 567946
+['whole proofs 33508', 'no helper declarations: 9001', 'with >=4 helper declarations: 20105', 'template families (>=5 proofs sharing >=70% of helper names): 130 families, 1528 proofs', '  >=20: 14 families, 646 proofs']
+
+B. OEIS conjectures 18452 {'no proof': 2821, 'partial (reduction open)': 2996, 'proved': 10644, 'disproved': 1425, 'untouched': 566}
+   all                                          total 18452 proved 10644 disproved 1425 unsolved  6383 (34.6%) false-of-decided 11.8%
+   identity shapes gf/crec/prec/periodic        total  5007 proved  4566 disproved  278 unsolved   163 (3.3%) false-of-decided 5.7%
+   prime/exists/infinite/finite-set shapes      total  5610 proved  1720 disproved  357 unsolved  3533 (63.0%) false-of-decided 17.2%
+   everything else                              total  7998 proved  4464 disproved  799 unsolved  2735 (34.2%) false-of-decided 15.2%
+   shape gf                                     total  3658 proved  3369 disproved  218 unsolved    71 (1.9%) false-of-decided 6.1%
+   shape crec                                   total  3028 proved  2708 disproved  208 unsolved   112 (3.7%) false-of-decided 7.1%
+   shape prec                                   total   750 proved   721 disproved   25 unsolved     4 (0.5%) false-of-decided 3.4%
+   shape periodic                               total    29 proved    27 disproved    1 unsolved     1 (3.4%) false-of-decided 3.6%
+   shape closed_form                            total  1705 proved  1165 disproved  150 unsolved   390 (22.9%) false-of-decided 11.4%
+   shape cross_seq                              total  1512 proved  1038 disproved  147 unsolved   327 (21.6%) false-of-decided 12.4%
+   shape congruence                             total  2767 proved  1650 disproved  264 unsolved   853 (30.8%) false-of-decided 13.8%
+   shape asymptotic                             total  1582 proved   825 disproved  158 unsolved   599 (37.9%) false-of-decided 16.1%
+   shape irrational_bound                       total   212 proved   141 disproved   20 unsolved    51 (24.1%) false-of-decided 12.4%
+   shape bijection                              total   453 proved   170 disproved   20 unsolved   263 (58.1%) false-of-decided 10.5%
+   shape inequality                             total  1647 proved   659 disproved  179 unsolved   809 (49.1%) false-of-decided 21.4%
+   shape finite_set                             total   673 proved   169 disproved   43 unsolved   461 (68.5%) false-of-decided 20.3%
+   shape infinite                               total   988 proved   200 disproved   50 unsolved   738 (74.7%) false-of-decided 20.0%
+   shape prime                                  total  3361 proved  1057 disproved  225 unsolved  2079 (61.9%) false-of-decided 17.6%
+   shape positivity_exists                      total  1834 proved   435 disproved   85 unsolved  1314 (71.6%) false-of-decided 16.3%
+   shape other                                  total   842 proved   528 disproved  107 unsolved   207 (24.6%) false-of-decided 16.9%
+   shape (no Lean statement)                    total   265 proved     1 disproved    0 unsolved   264 (99.6%) false-of-decided 0.0%
+   kind other                                   total  8529 proved  5299 disproved  784 unsolved  2446 (28.7%) false-of-decided 12.9%
+   kind series expansion                        total  1225 proved   976 disproved   62 unsolved   187 (15.3%) false-of-decided 6.0%
+   kind combinatorial count                     total   974 proved   768 disproved   56 unsolved   150 (15.4%) false-of-decided 6.8%
+   kind primes / arithmetic functions           total  4734 proved  1121 disproved  330 unsolved  3283 (69.3%) false-of-decided 22.7%
+   kind Diophantine                             total   423 proved   146 disproved   32 unsolved   245 (57.9%) false-of-decided 18.0%
+   kind morphic / Beatty / positions            total   488 proved   338 disproved   96 unsolved    54 (11.1%) false-of-decided 22.1%
+   kind cellular automaton                      total   469 proved   412 disproved   47 unsolved    10 (2.1%) false-of-decided 10.2%
+   kind array_count (Hardin-type)               total  1181 proved  1164 disproved   11 unsolved     6 (0.5%) false-of-decided 0.9%
+   kind coordination sequence                   total   429 proved   420 disproved    7 unsolved     2 (0.5%) false-of-decided 1.6%
+   by other/unattributed                        total 14468 proved  7260 disproved 1144 unsolved  6064 (41.9%) false-of-decided 13.6%
+   by Colin Barker                              total  2392 proved  2180 disproved  197 unsolved    15 (0.6%) false-of-decided 8.3%
+   by Chai Wah Wu                               total   606 proved   567 disproved   16 unsolved    23 (3.8%) false-of-decided 2.7%
+   by Peter Bala                                total   192 proved   184 disproved    6 unsolved     2 (1.0%) false-of-decided 3.2%
+   by Zhi-Wei Sun                               total   104 proved    16 disproved    6 unsolved    82 (78.8%) false-of-decided 27.3%
+   by R. J. Mathar                              total    82 proved    76 disproved    1 unsolved     5 (6.1%) false-of-decided 1.3%
+   by Robert Israel                             total    67 proved    44 disproved    4 unsolved    19 (28.4%) false-of-decided 8.3%
+   by N. J. A. Sloane                           total    66 proved    45 disproved    5 unsolved    16 (24.2%) false-of-decided 10.0%
+   by Jianing Song                              total    43 proved    18 disproved    4 unsolved    21 (48.8%) false-of-decided 18.2%
+   by Vaclav Kotesovec                          total    38 proved    28 disproved    1 unsolved     9 (23.7%) false-of-decided 3.4%
+   by Antti Karttunen                           total    37 proved    19 disproved    1 unsolved    17 (45.9%) false-of-decided 5.0%
+   by Simon Plouffe                             total    34 proved    19 disproved   15 unsolved     0 (0.0%) false-of-decided 44.1%
+   by Jon E. Schoenfield                        total    24 proved    12 disproved    1 unsolved    11 (45.8%) false-of-decided 7.7%
+   identity-shape share of OEIS proofs: 4566 of 10644 = 42.9%
+   unsolved 6383 hard shapes 3533 identity 163
+   identity-shape Lean: files 4844 total MB 158 median KB 12.4
+   all OEIS Lean: files 12069 total MB 357 median KB 9.6
+    array_count (Hardin-type) Lean files 1175 total MB 42.7 median KB 21.3
+      UNSOLVED oeis-a202454 ['asymptotic'] | Number of (n+2) X (n+2) binary arrays with consecutive windows of three bits considere
+      UNSOLVED oeis-a365469 ['asymptotic'] | Number of n X n nonnegative integer arrays with upper left entry 0, lower right entry 
+      UNSOLVED oeis-a146123 ['gf', 'crec'] | Number of n X n arrays of squares of integers with every (n-3) X (n-3) subblock summin
+      UNSOLVED oeis-a146126 ['gf', 'crec'] | Number of n X n arrays of squares of integers with every (n-2) X (n-2) subblock summin
+      UNSOLVED oeis-a172671 ['prec'] | Number of 3*n X 6 0..2 arrays with row sums 2 and column sums n.
+      UNSOLVED oeis-a264946 ['asymptotic'] | Number of 3 X n arrays containing n copies of 0..3-1 with no equal horizontal neighbor
+    cellular automaton Lean files 459 total MB 7.7 median KB 6.0
+      UNSOLVED oeis-a131389 ['bijection'] | Sequence (d(n)) generated by Rule 1 (see Comments) with a(1) = 1 and d(1) = 0.
+      UNSOLVED oeis-a131393 ['bijection'] | Conjectured permutation of the positive integers using Rule 2 with a(1)=1.
+      UNSOLVED oeis-a131394 ['bijection'] | Conjectured permutation of the integers using Rule 2 with A131393(1)=1.
+      UNSOLVED oeis-a384193 ['(no Lean statement)'] | Slice of elementary triangular automaton rule 210, starting from a lone 1 cell.
+      UNSOLVED oeis-a257876 ['bijection'] | Sequence (a(n)) generated by Rule 1 (in Comments) with a(1) = 0 and d(1) = 2.
+      UNSOLVED oeis-a257879 ['bijection'] | Sequence (a(n)) generated by Rule 1 (in Comments) with a(1) = 2 and d(1) = 0.
+      UNSOLVED oeis-a257880 ['bijection'] | Sequence (d(n)) generated by Rule 1 (in Comments) with a(1) = 2 and d(1) = 0.
+      UNSOLVED oeis-a257881 ['bijection'] | Sequence (a(n)) generated by Rule 1 (in Comments) with a(1) = 2 and d(1) = 1.
+      UNSOLVED oeis-a257882 ['bijection'] | Sequence (a(n)) generated by Rule 1 (in Comments) with a(1) = 2 and d(1) = 2.
+      UNSOLVED oeis-a257918 ['bijection'] | Sequence (d(n)) generated by Rule 1 (in Comments) with a(1) = 2 and d(1) = 2.
+    coordination sequence Lean files 427 total MB 59.7 median KB 110.8
+      UNSOLVED oeis-a299274 ['gf'] | Coordination sequence for "hal" 3D uniform tiling.
+      UNSOLVED oeis-a299896 ['closed_form'] | Coordination sequence for "bar" 3D tiling with respect to second type of node.
+
+C. template families (top 12): size, MB, majority kind, first id
+    125 14.4 ('coordination sequence', 125) oeis-a310018 | inner_nonneg beV ruleT inner S_eq_b
+    70 6.0 ('coordination sequence', 70) oeis-a310096 | cT_eq inner_nonneg b ruleT Bx
+    61 1.1 ('other', 61) oeis-a277797 | v2 border_nbr v0 cell outside
+    51 9.1 ('coordination sequence', 51) oeis-a298038 | val coeff_polyOf hasCert polyOf out_sound
+    46 0.8 ('morphic / Beatty / positions', 45) oeis-a283964 | G step_ok mu hs2 cnt_take
+    42 0.5 ('morphic / Beatty / positions', 42) oeis-a284469 | iter_prefix E_nil infinite_P E_append len_tau_single
+    42 13.7 ('coordination sequence', 42) oeis-a310374 | hr20 hq12 cost_parts val coeff_polyOf
+    39 1.3 ('series expansion', 20) oeis-a000483 | rel dnum keyC cnum key
+    38 5.4 ('coordination sequence', 38) oeis-a310019 | beV ruleT hi A_W cert_ok
+    35 1.8 ('other', 8) Constant7a.c7a_le_42 | q18 q19 q7 q11 q30
+    30 0.3 ('other', 3) mo-121243 | Q4 Q2 Q1 Q7 Q6
+    26 0.1 ('other', 26) oeis-a176611 | convRec B A G squareRelation
+
+D. reduction graph
+reductions 26169 of which newer than clone (hyp count inferred, >=2): 0
+bases with a reduction tree: 6574 {'open': 5514, 'closed_by_reduction': 111, 'whole_proof': 949}
+open bases by number of open leaves (10=10+): [(1, 2003), (2, 1709), (3, 691), (4, 402), (5, 204), (6, 154), (7, 84), (8, 56), (9, 41), (10, 170)]
+open base problems with a reduction tree: 5514  open leaves (first 50 per problem): 15966
+
+== 1. what is left over: shape of open leaves
+shape                                           leaves  problems
+existence / distribution of primes                4857      2217
+existence for every n (∀∃)                        3630      1628
+inequality / positivity for all large n           2989      1647
+identity / equation                               1862       822
+asymptotic / limit                                1164       535
+bounded range (computation)                        618       355
+other                                              360       193
+bounded range, primes (computation)                181       130
+zeta / L-function zeros                            138        52
+existence of an object                              84        60
+irrationality / transcendence                       83        47
+
+
+   shared self-contained open leaves (>=2 problems): 42
+    10 | RiemannHypothesis | Erdos233.erdos_233.variants.upper_bound_unconditional, Mills.mem_Ioo, OeisA38098
+    5 | ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, ∀ a b c : ℕ, 0 < a → 0 < b → 0 < c → ({a, b, c} : Set ℕ).Pairwise Nat.Coprime → a + b = c → (c : ℝ) < K * ((∏ p ∈  | Erdos935.erdos_935.parts.iii, Erdos936.erdos_936.variants.factorial_add_one, Erd
+    4 | Filter.Tendsto (fun N : ℕ => (goodCount N : ℝ) / N) Filter.atTop (nhds 1) | a269420, a269424, a269513, a269519
+    3 | ∀ x : ℝ, 2 ≤ x → ∃ p : ℕ, p.Prime ∧ x < (p : ℝ) ∧ (p : ℝ) ≤ x + (Real.log x) ^ 2 | a093504, a229610, a252477
+    3 | ∀ x : ℝ, 100000000 ≤ x → |Chebyshev.theta x - x| ≤ x / Real.log x ^ 3 | OeisA7918.conjecture2, a235112, a366274
+    3 | ∀ n : ℕ, 48 ≤ n → let z := Real.log n (π n : ℝ) < (n : ℝ) * (1 / (z - 1 - 1 / z - 3.024334 / z^2 - 12.975666 / z^3 - 71.048668 / z^4 - 461.3 | a342070, a342071, a342839
+    3 | ∀ n : ℕ, 3000 < n → ∃ p : ℕ, p.Prime ∧ pr n < p ∧ (p : ℝ) < (pr n : ℝ) ^ (1 + 1 / (n : ℝ)) | a246781, a246782, a246810
+    3 | ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0 | Erdos770.erdos_770.parts.iii, Erdos985.erdos_985, Idoneal.idoneal_numbers_comple
+    3 | ∀ (K : Type) [Field K] [NumberField K], ExtendedRiemannHypothesis K | ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i, ArtinPrimitiveRoots
+    2 | ∃ ε₀ : ℝ, 0 < ε₀ ∧ ε₀ ≤ 1 / 100 ∧ ∃ k : ℕ, 2 ≤ k ∧ ∀ᶠ X : ℕ in Filter.atTop, ∃ p₀ : ℕ, ∀ (W b : ℕ) (h : Fin k → ℕ), 1 ≤ W → Squarefree W → ( | Erdos5.erdos_5.variants.hildebrand_maier_measure, Erdos5.erdos_5.variants.pintz
+    2 | ∃ A D : ℕ, ∀ m n : ℕ, n ≤ 2^m → let H := D * (m + 1)^A 64 ≤ H ∧ ((Ioc n (n + H)).filter fun q => ∃ p : ℕ, p.Prime ∧ H / 8 < p ∧ p * p ∣ q).c | Erdos945.erdos_945, Erdos945.erdos_945.variants.constant
+    2 | ∃ (M₀ : BusyBeaver.Machine (Fin 2) (Fin 230)) (P : SetTheorySentence → SetTheorySentence), (M₀.IsHalting → Entailment.Provable 𝗭𝗙 ⊥) ∧ (∀ φ, | Constant14.c14_le_432, Constant14.c14_le_748
+    2 | ∀ ε : ℝ, 0 < ε → ∃ H₀ : ℕ, ∀ H : ℕ, H₀ ≤ H → ∃ Y₀ : ℕ, ∀ Y : ℕ, Y₀ ≤ Y → ∀ g : ℕ → ℂ, g 1 = 1 → (∀ m n : ℕ, g (m * n) = g m * g n) → (∀ n :  | Erdos67.erdos_67, Erdos67.erdos_67.variants.complex
+    2 | ∀ δ : ℝ, 0 < δ → ∃ M : ℕ, ∀ A B C : ℕ, 0 < A → 0 < B → 0 < C → ({A, B, C} : Set ℕ).Pairwise Nat.Coprime → A + B = C → (∃ u : ℕ, A = u ^ 4) → | ABC.abc, ABC.abc.variants.lt_constant_mul
+    2 | ∀ β : ℝ, 15 / (32 * Real.sqrt (Real.exp 1)) < β → ∃ C : ℝ, 1 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ ∀ᶠ x : ℝ in atTop, c * x / Real.log x ^ C ≤ (({p : ℕ | p | Erdos1057.erdos_1057.variants.harman_lower_bound, Erdos1057.erdos_1057.variants.
+    2 | ∀ β : ℝ, 0 < β → β < 1 → (∃ C : ℝ, 1 ≤ C ∧ ∃ c : ℝ, 0 < c ∧ ∀ᶠ x : ℝ in atTop, c * x / Real.log x ^ C ≤ (({p : ℕ | p.Prime ∧ x < (p : ℝ) ∧ ( | Erdos1057.erdos_1057.variants.harman_lower_bound, Erdos1057.erdos_1057.variants.
+   named (problems naming it in a reduction / as an open leaf):
+    Goldbach (binary or ternary)                                             100    24  
+    primes in short intervals (Legendre, Cramér, Oppermann)                   83    11  
+    prime k-tuples (Dickson, Schinzel H, Bateman-Horn, Hardy-Littlewood)      75     3  
+    twin primes / Polignac / bounded gaps                                     71    22  
+    effective Diophantine (Baker, Roth, S-units, Mordell, Thue, Siegel)       70     1  
+    Collatz                                                                   42    16  
+    Riemann hypothesis / GRH                                                  39    23  
+    abc / Szpiro / Vojta                                                      29     5  
+    Elliott-Halberstam / zero density                                         22     0  
+    Schanuel                                                                  16    12  
+    Skolem / zeros or sign of a linear recurrence                              4     0  
+    Artin primitive roots                                                      0     0  
+    
+
+E. named conjecture in catalogue text or reduction (open / solved):
+    total ids 44464 open 12417
+    named hub                                                                          open solved  in text via 
+    Twin primes / bounded gaps / Polignac                                               317     79      278     
+    Dickson / Schinzel H / Bunyakovsky / Bateman-Horn / Hardy-Littlewood k-tuples       298    157      239     
+    Goldbach (binary/ternary/variants)                                                  284     83      231     
+    Mersenne / Fermat / Wieferich / Wall-Sun-Sun primes                                 245     80      155     
+    Irrationality / transcendence of a constant                                         206    204      118     
+    Lehmer / Carmichael totient / perfect numbers / odd perfect                         195     78      128     
+    Legendre / Cramer / Oppermann / Andrica / Firoozbakht (primes in short intervals)    186     67      135    
+    Collatz / 3x+1                                                                      174    170      160     
+    Baker / linear forms in logarithms / S-unit / Roth / Siegel / Mordell / Thue        149    475       85     
+    Riemann hypothesis (RH/GRH/ERH)                                                      81     35       48     
+    Ramsey numbers                                                                       69     72       21     
+    Elliott-Halberstam / Lindelof / density hypothesis / pair correlation                62     39       31     
+    Hadamard / design existence                                                          50    104       29     
+    abc / Szpiro / Vojta                                                                 44     36       28     
+    Erdős-Straus / unit fractions                                                        35     36       19     
+    Artin primitive root                                                                 35     13       30     
+    Landau n^2+1 / primes of polynomial form                                             33     31       21     
+    Normality / digits of constants                                                      31     53       17     
+    P vs NP / complexity lower bounds                                                    29     16       21     
+    Schanuel                                                                             29     10       14     
+    BSD / Birch-Swinnerton-Dyer                                                          27      7       20     
+    Skolem / linear recurrence zeros / positivity problem                                 8      8        5     
+    
+
+F. linear-recurrence statements
+   total 498 {'open': 96, 'proved': 370, 'disproved': 32}
+   identity / closed form / recurrence                          tot  331 proved  290 disproved  20 open  21
+   arithmetic of terms (primes, divisibility)                   tot  103 proved   48 disproved   7 open  48
+   sign / inequality for all n (Positivity)                     tot   23 proved   10 disproved   3 open  10
+   intersection / exponential Diophantine (LRS = other family)  tot   20 proved    9 disproved   1 open  10
+   asymptotic                                                   tot   14 proved   10 disproved   1 open   3
+   zero set (Skolem)                                            tot    7 proved    3 disproved   0 open   4
+      OPEN zero set (Sk mo-223769 | : ∃ M : Pic Fib, ∀ g : Polynomial ℚ, g.eval 0 ≠ 0 → ∀ (Bg : Type) [CommRing Bg] [Algebra B Bg] [IsLocalization.Away (aev
+      OPEN zero set (Sk oeis-a113191 | : ∀ m n : ℕ, 1 < m → n < m → IsPerfectPower (lucas m - lucas n) → ¬ IsSquare (lucas m - lucas n) → (m = 7 ∧ n = 0) ∨ (m 
+      OPEN zero set (Sk oeis-a276464 | : {m : ℕ | (∃ k : ℕ, Nat.fib k = m) ∧ m &&& (2 * m) = 0} = ({0, 1, 2, 5, 8, 21, 34, 144, 4181, 75025} : Set ℕ)
+      OPEN zero set (Sk oeis-a373049 | : Set.Infinite {k : ℕ | ∃ a b : ℕ, 2 ≤ b ∧ a ^ b = ((Nat.digits 10 (Nat.fib k)).filter (fun d => d ≠ 0)).prod}
+      OPEN sign / inequ mse-1595838 | : ∀ n m : ℕ, 8 < n → 8 < m → n ≠ m → (Nat.fib n).totient ≠ (Nat.fib m).totient
+      OPEN sign / inequ oeis-a117769 | : ∀ k : ℕ, 18 < lucas k → IsFib (Nat.digits 10 (lucas k)).prod → 0 ∈ Nat.digits 10 (lucas k)
+      OPEN sign / inequ oeis-a117770 | : ∀ k : ℕ, 21 < Nat.fib k → IsFib (Nat.digits 10 (Nat.fib k)).prod → 0 ∈ Nat.digits 10 (Nat.fib k)
+      OPEN sign / inequ oeis-a154290 | : ∀ n : ℕ, 5 ≤ n → 0 < a n
+      OPEN sign / inequ oeis-a177374 | : ∀ n : ℕ, 8 ∉ Nat.digits 10 (Nat.fib n) → Nat.fib n ≤ Nat.fib 142
+      OPEN sign / inequ oeis-a214027 | : ∀ e : ℕ, 1 ≤ e → RelDens e 1 (1 / 6) ∧ RelDens e 2 (2 / 3) ∧ RelDens e 4 (1 / 6)
+      OPEN sign / inequ oeis-a233359 | : ∀ n : ℕ, 1 < n → 0 < a n
+      OPEN intersection mo-185469 | : ∀ m : ℤ, (∃ x y z : ℤ, f x y z = m) ↔ ¬ ∃ n : ℕ, m = lucas (6 * n + 1) ∨ m = -lucas (6 * n + 1) ∨ m = lucas (6 * n + 5
+      OPEN intersection mo-485037 | : {x : ℕ | IsPerfectPower x ∧ ∃ m n : ℕ, 2 < m ∧ m < n ∧ x = Nat.fib m * Nat.fib n} = {2 ^ 4} ∧ {x : ℕ | IsPerfectPower 
+      OPEN intersection oeis-a049997 | : ∀ m n : ℕ, 2 < m → m < n → (IsPerfectPower' (Nat.fib m * Nat.fib n) ↔ (m = 3 ∧ n = 6))
+      OPEN intersection oeis-a233515 | : Set.Finite {m : ℕ | ∃ n : ℕ, 3 ≤ n ∧ IsA233514 n ∧ Nat.fib n = m}
+      OPEN intersection oeis-a236539 | : ∀ a b c A : ℕ, (0 < a ∧ a ≤ b ∧ b ≤ c ∧ c < a + b ∧ 0 < A ∧ (∃ i, Nat.fib i = a) ∧ (∃ j, Nat.fib j = b) ∧ (∃ k, Nat.fi
+      OPEN intersection oeis-a259503 | : {k : ℕ | ∃ i j : ℕ, k ^ 2 + 1 = Nat.fib i * lucas j}.Finite
+      OPEN intersection oeis-a362528 | : ∀ k : ℕ, {xy : ℕ × ℕ | lucas xy.1 + xy.2 ^ 2 = k}.ncard ≤ 3
+
+G. OEIS scan
+   entries with an unproved recurrence/g.f. line 14434 listed 3525 unlisted 10909
+    R. H. Hardin listed 1354 unlisted 10564
+    Robert Price listed 781 unlisted 11
+    Clark Kimberling listed 154 unlisted 54
+    N. J. A. Sloane listed 159 unlisted 34
+
+H. Hardin experiment
+    hardin_results.jsonl 1123 {'skipped-k': 109, 'TRUE': 1012, 'unparsed-name': 2}
+    hardin_results_b.jsonl 631 {'skipped-size': 53, 'TRUE': 578}
+   big 162 {('TRUE', 'left'): 93, ('TRUE', 'right'): 67, ('undetermined', None): 2} max states 16384
+   big2 [('A207086', 'TRUE', 1936), ('A207907', 'TRUE', 1600)]
+   validate 1590 {('TRUE', 'left'): 1001, ('TRUE', 'right'): 571, ('undetermined', None): 18}
+   FINAL verdicts {'TRUE': 1752, 'unparsed-name': 2} total 1754
+   verdict x LTS status {('TRUE', 'not listed'): 1678, ('unparsed-name', 'not listed'): 2, ('TRUE', 'proved'): 74}
+   TRUE 1752 states median 120.5 max 16384 order median 17.0 max 99 cpu s 345
+   other verdicts: [('A299589', 'unparsed-name', ''), ('A303713', 'unparsed-name', '')]
+
+I. prediction
+train (12-02): 17898 conjectures, 11316 with verdict; in-sample AUC 0.849
+test: 6582 open on 12-02, 602 got a verdict by 12-09 (9.1%); out-of-time AUC 0.718
+  predicted quintile 1: 1316 problems,  279 decided in the week (21.2%)
+  predicted quintile 2: 1316 problems,  145 decided in the week (11.0%)
+  predicted quintile 3: 1316 problems,   98 decided in the week (7.4%)
+  predicted quintile 4: 1316 problems,   54 decided in the week (4.1%)
+  predicted quintile 5: 1318 problems,   26 decided in the week (2.0%)
+
+verdict rate on 12-02 by feature (n >= 150):
+
