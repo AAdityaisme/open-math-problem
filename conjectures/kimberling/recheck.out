@@ -1,0 +1,70 @@
+== 1. The 21 conjectures, every term up to 2,000,000
+A325444          of A325417 S  holds=True  exact=True  counts={1: 581862, 2: 530414, 3: 91807, 4: 20472}
+A325445          of A325417 C  holds=True  exact=True  counts={1: 132751, 2: 329832, 3: 91807, 4: 197079, 6: 23974}
+A325494          of A325419 S  holds=True  exact=True  counts={1: 472220, 2: 513886, 3: 166669}
+A325495          of A325419 C  holds=True  exact=True  counts={1: 166669, 2: 277779, 3: 333332, 4: 69443}
+A325496          of A077477 S  holds=True  exact=True  counts={1: 581874, 2: 530413, 3: 91813, 4: 20465}
+A325497          of A077477 C  holds=True  exact=True  counts={1: 132743, 2: 329823, 3: 91813, 4: 197078, 6: 23976}
+A325518          of A325425 S  holds=True  exact=True  counts={1: 478947, 2: 393765, 3: 156260, 4: 27800, 5: 26938, 6: 3142}
+A325519          of A325425 C  holds=True  exact=True  counts={1: 305242, 2: 232819, 3: 296640, 4: 63452, 5: 8239, 6: 3084, 7: 3670}
+A325520          of A325427 S  holds=True  exact=True  counts={1: 522819, 2: 236990, 3: 108573, 4: 63301, 5: 36457, 6: 40332}
+A325522          of A325429 S  holds=True  exact=True  counts={1: 562507, 2: 249999, 3: 312498}
+A325523          of A325429 C  holds=True  exact=True  counts={1: 312498, 2: 208329, 3: 249998, 5: 104169}
+A325526          of A325462 S  holds=True  exact=True  counts={1: 581875, 2: 530414, 3: 91813, 4: 20464}
+A325527          of A325462 C  holds=True  exact=True  counts={1: 132741, 2: 329822, 3: 91813, 4: 197081, 6: 23975}
+A325528          of A325464 S  holds=True  exact=True  counts={1: 472220, 2: 513885, 3: 166667, 4: 2}
+A325529          of A325464 C  holds=True  exact=True  counts={1: 166671, 2: 277780, 3: 333328, 4: 69443, 5: 2}
+A325530          of A325440 S  holds=True  exact=True  counts={1: 581869, 2: 530400, 3: 91814, 4: 20472}
+A325531          of A325440 C  holds=True  exact=True  counts={1: 132758, 2: 329824, 3: 91815, 4: 197065, 6: 23981}
+A325532          of A325442 S  holds=True  exact=True  counts={1: 472220, 2: 513886, 3: 166669}
+A325533          of A325442 C  holds=True  exact=True  counts={1: 166669, 2: 277778, 3: 333333, 4: 69443}
+A325541          of A325539 S  holds=True  exact=True  counts={1: 666674, 2: 249996, 3: 166665, 4: 83334}
+A325542          of A325539 C  holds=True  exact=True  counts={1: 333334, 2: 249998, 3: 55551, 4: 69445, 5: 55551, 6: 41671, 7: 27779}
+
+== 2. Free residue classes mod 6 (no preimage, so always a member)
+A325417: free residues mod 6 = [3, 5]
+A325419: free residues mod 6 = [2, 4]
+A077477: free residues mod 6 = [0, 2]
+A325425: free residues mod 6 = [5]
+A325427: free residues mod 6 = [2]
+A325429: free residues mod 6 = [2, 5]
+A325462: free residues mod 6 = [1, 3]
+A325464: free residues mod 6 = [3, 5]
+A325440: free residues mod 6 = [0, 4]
+A325442: free residues mod 6 = [2, 4]
+A325539: free residues mod 6 = [0, 4]
+
+== 3. Valuation lemmas, every n up to 2,000,000
+A325445: n = 0 mod 6 is in A325417 iff v2(n - (0)) is even: exceptions = 0
+A325497: n = 5 mod 6 is in A077477 iff v2(n - (-1)) is even: exceptions = 0
+A325527: n = 0 mod 6 is in A325462 iff v2(n - (0)) is even: exceptions = 0
+A325529: n = 0 mod 6 is in A325464 iff v2(n - (0)) is even: exceptions = 0
+A325529: n = 1 mod 6 is in A325464 iff v3(n - (1)) is even: exceptions = 0
+A325531: n = 1 mod 6 is in A325440 iff v2(n - (1)) is even: exceptions = 0
+
+== 4. Corruption test: first 40 labels random, true rule after; runs of 20 with a violation in (150,000, 300,000]
+A325444           0 of 20
+A325445          14 of 20
+A325494          20 of 20
+A325495          20 of 20
+A325496           0 of 20
+A325497          10 of 20
+A325518           0 of 20
+A325519           3 of 20
+A325520           0 of 20
+A325522           0 of 20
+A325523           0 of 20
+A325526           0 of 20
+A325527          10 of 20
+A325528           0 of 20
+A325529          17 of 20
+A325530           0 of 20
+A325531          16 of 20
+A325532          20 of 20
+A325533          20 of 20
+A325541           0 of 20
+A325542           0 of 20
+
+== 5. One-flip ghost: A077477's rule with 8 declared a non-member
+complement gaps outside {1,2,3,4,6}: (start, gap) = [(8, 5), (425, 8), (1721, 8), (6905, 8), (27641, 8), (110585, 8), (442361, 8), (1769465, 8)]
+27 * 4^j - 7 for j = 2..8: [425, 1721, 6905, 27641, 110585, 442361, 1769465]

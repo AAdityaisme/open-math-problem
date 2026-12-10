@@ -1,0 +1,218 @@
+<title>Kimberling's 21 Gap Conjectures</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, max 900px; the first screen is a verdict and one bar chart at scale; tables carry the rest. */
+:root {
+  --bg: #f7f9f8; --surface: #ffffff; --fg: #17211f; --muted: #5a6966; --line: #d9e1df;
+  --accent: #0d6b5f;
+  --t1: #8a9aa0; --t2: #c98a1b; --t3: #0d6b5f;
+  --ok: #1f7a4d; --warn: #a8660a;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101615; --surface: #18201f; --fg: #e6eeec; --muted: #9aaba7; --line: #2b3735;
+  --accent: #4fc3b1; --t1: #6f7f84; --t2: #e0a63c; --t3: #4fc3b1; --ok: #5ccf96; --warn: #e0a63c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #101615; --surface: #18201f; --fg: #e6eeec; --muted: #9aaba7; --line: #2b3735;
+  --accent: #4fc3b1; --t1: #6f7f84; --t2: #e0a63c; --t3: #4fc3b1; --ok: #5ccf96; --warn: #e0a63c; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; }
+main { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1 { font-family: var(--display); font-size: clamp(1.6rem, 4.5vw, 2.3rem); line-height: 1.15; margin: 0; text-wrap: balance; font-weight: 600; }
+h2 { font-family: var(--display); font-size: 1.25rem; margin: 0 0 12px; font-weight: 600; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.verdict { font-size: 1.05rem; color: var(--fg); margin-top: 12px; }
+nav { position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); border-bottom: 1px solid var(--line); padding-block: 8px; z-index: 5; display: flex; gap: 16px; flex-wrap: wrap; font-size: .85rem; }
+nav a { color: var(--accent); text-decoration: none; }
+nav a:hover, nav a:focus-visible { text-decoration: underline; }
+a { color: var(--accent); }
+.tally { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 16px; }
+.tally div { display: flex; align-items: baseline; gap: 8px; }
+.tally b { font-family: var(--display); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.tally span { color: var(--muted); font-size: .85rem; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.chart h3 { font-size: .9rem; margin: 0 0 4px; font-weight: 600; }
+.chart .sub { color: var(--muted); font-size: .8rem; margin-bottom: 12px; }
+.row { display: grid; grid-template-columns: 5.4rem 1fr 3.2rem; align-items: center; gap: 8px; height: 19px; }
+.row .id { font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+.row .track { height: 9px; background: color-mix(in srgb, var(--line) 60%, transparent); border-radius: 2px; min-width: 0; }
+.row .bar { height: 9px; border-radius: 2px; min-width: 2px; }
+.row .n { font-size: .74rem; font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
+.axis { display: grid; grid-template-columns: 5.4rem 1fr 3.2rem; gap: 8px; font-size: .7rem; color: var(--muted); margin-top: 6px; }
+.axis div:nth-child(2) { display: flex; justify-content: space-between; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin-top: 12px; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+.tw.wide table { min-width: 620px; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+td.m, .m { font-family: var(--mono); font-size: .8rem; white-space: nowrap; }
+td.num { font-variant-numeric: tabular-nums; text-align: right; padding-right: 14px; }
+.pill { display: inline-block; font-size: .72rem; padding: 1px 7px; border-radius: 10px; border: 1px solid currentColor; white-space: nowrap; }
+.p1 { color: var(--t1); } .p2 { color: var(--t2); } .p3 { color: var(--t3); }
+.take { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 6px; max-width: 70ch; }
+details { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 12px; }
+summary { cursor: pointer; color: var(--accent); font-size: .9rem; }
+summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+details > * + * { margin-top: 10px; }
+code { font-family: var(--mono); font-size: .82em; }
+.ok { color: var(--ok); font-weight: 600; } .warn { color: var(--warn); font-weight: 600; }
+footer { color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">OEIS guide A325417 · 9 December 2026</div>
+  <h1>All 21 of Kimberling's gap conjectures are now proved in Lean</h1>
+  <p class="verdict">Clark Kimberling posted them in May 2019. None had a proof. Sixteen were done this morning; the last five fell tonight, and every file was re-run by a session other than the one that wrote it.</p>
+  <div class="tally">
+    <div><b>11</b><span><i class="sw" style="background:var(--t1)"></i>one case split</span></div>
+    <div><b>5</b><span><i class="sw" style="background:var(--t2)"></i>one extra lemma</span></div>
+    <div><b>5</b><span><i class="sw" style="background:var(--t3)"></i>new structure, tonight</span></div>
+  </div>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#test">The test</a><a href="#all">All 21</a><a href="#five">The last five</a><a href="#checked">What was checked</a><a href="#next">Your calls</a>
+</nav>
+
+<section id="test">
+  <div class="chart">
+    <h3>A cheap test predicted how hard each conjecture would be</h3>
+    <div class="sub">Scramble the first 40 terms, keep the rule, and count how many of 20 runs still break the conjecture far out (between 150,000 and 300,000).</div>
+    <div id="bars"></div>
+    <div class="axis"><div></div><div><span>0</span><span>5</span><span>10</span><span>15</span><span>20 runs</span></div><div></div></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--t1)"></i>case split was enough</span>
+      <span><i class="sw" style="background:var(--t2)"></i>needed one lemma</span>
+      <span><i class="sw" style="background:var(--t3)"></i>needed new structure</span>
+    </div>
+  </div>
+  <p class="take"><b>Zero breaks meant a case split would work, every time.</b> The four that broke in all 20 runs needed the most new mathematics. A325519 sits low but not at zero, and its proof does use two long-range relations.</p>
+</section>
+
+<section id="all">
+  <h2>The 21, by set</h2>
+  <div class="tw wide"><table>
+    <thead><tr><th>Base set</th><th>Avoids</th><th>Gaps of the set</th><th>Gaps of the complement</th></tr></thead>
+    <tbody id="sets"></tbody>
+  </table></div>
+  <p class="take">Each set is built greedily: the next term is the least number that is not one of the two maps applied to an earlier term. Each conjecture says the gaps take only the listed values.</p>
+</section>
+
+<section id="five">
+  <h2>How the last five fell</h2>
+  <div class="tw"><table>
+    <thead><tr><th>x mod 6</th><th>Is x in A325419? (avoid 3y and 2y + 1)</th></tr></thead>
+    <tbody>
+      <tr><td class="m">2, 4</td><td>always</td></tr>
+      <tr><td class="m">0</td><td>exactly when the power of 3 in x is even</td></tr>
+      <tr><td class="m">5</td><td>exactly when the power of 2 in x + 1 is even</td></tr>
+      <tr><td class="m">3</td><td><b>never</b> (the step that was missing)</td></tr>
+      <tr><td class="m">1</td><td>x ≡ 7 (mod 12): always. x ≡ 1 (mod 12): exactly when the power of 3 in x − 1 is odd</td></tr>
+    </tbody>
+  </table></div>
+  <p class="take"><b>Four conjectures from one table.</b> The earlier attempt stopped at 3 mod 6, reading it as a mix of base 2 and base 3. It is simply never a member, and that fact and the last row prove each other by one induction. A325442 is the mirror image.</p>
+  <div class="tw wide" style="margin-top:20px"><table>
+    <thead><tr><th>Fact about A325425 (avoid 2y and floor(3y/2))</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>x is a member exactly when 3x is</td><td>lets every case be divided by 3</td></tr>
+      <tr><td>For even M: 1 + 3ᶜM is a member iff (1 + 2ᶜM is a member) xor (c is odd)</td><td>ties two far-apart numbers together</td></tr>
+      <tr><td>x ≡ 10 (mod 18) and x ≡ 16 (mod 24) are never members</td><td>follow from the two above</td></tr>
+      <tr><td>36k, 36k + 3 and 36k + 4 are never all members</td><td>the only place a gap above 7 could hide</td></tr>
+    </tbody>
+  </table></div>
+  <p class="take"><b>The fifth has no closed form, and the proof does not need one.</b> Membership of odd numbers follows a walk that behaves like a Collatz iteration. Two relations and a case split modulo 36 are enough for A325519.</p>
+  <details>
+    <summary>The five Lean theorems and my re-run times (5)</summary>
+    <div class="tw wide"><table>
+      <thead><tr><th>Entry</th><th>Statement</th><th>Lines</th><th>Re-run</th></tr></thead>
+      <tbody>
+        <tr><td class="m">A325494</td><td class="m">∀ n, 1 ≤ n → A325494 n ∈ {1,2,3}</td><td class="num">454</td><td class="num">22 s</td></tr>
+        <tr><td class="m">A325495</td><td class="m">∀ n, 1 ≤ n → A325495 n ∈ {1,2,3,4}</td><td class="num">567</td><td class="num">53 s</td></tr>
+        <tr><td class="m">A325532</td><td class="m">∀ n, 1 ≤ n → A325532 n ∈ {1,2,3}</td><td class="num">470</td><td class="num">22 s</td></tr>
+        <tr><td class="m">A325533</td><td class="m">∀ n, 1 ≤ n → A325533 n ∈ {1,2,3,4}</td><td class="num">571</td><td class="num">54 s</td></tr>
+        <tr><td class="m">A325519</td><td class="m">∀ n, 1 ≤ n → A325519 n ∈ {1,2,3,4,5,6,7}</td><td class="num">651</td><td class="num">81 s</td></tr>
+      </tbody>
+    </table></div>
+    <p>Each log ends with <code>depends on axioms: [propext, Classical.choice, Quot.sound]</code> and exit 0. Files: <code>conjectures/kimberling/lean/</code>.</p>
+  </details>
+</section>
+
+<section id="checked">
+  <h2>What was checked, and by whom</h2>
+  <div class="tw wide"><table>
+    <thead><tr><th>Check</th><th>Result</th><th>Who</th></tr></thead>
+    <tbody>
+      <tr><td>Lean compiles, standard axioms only</td><td><span class="ok">21 of 21</span></td><td>re-run by Claude Fable, not the prover</td></tr>
+      <tr><td>No <code>sorry</code>, <code>native_decide</code> or added axiom in the last five</td><td><span class="ok">none found</span></td><td>Claude Fable</td></tr>
+      <tr><td>Shared definitions identical to the earlier files</td><td><span class="ok">line for line</span>, apart from the namespace and one comment</td><td>Claude Fable, by diff</td></tr>
+      <tr><td>Paper proofs of the last five read line by line</td><td><span class="ok">all correct</span>, minor fixes applied</td><td>Gemini 4 Hydrogen (a different model)</td></tr>
+      <tr><td>Every lemma tested by brute force</td><td><span class="ok">0 exceptions</span> to 6,000,000, and again to 2,000,000 by the referee's own program</td><td>Claude Fable; Gemini</td></tr>
+      <tr><td>All 21 conjectures tested directly</td><td><span class="ok">hold</span> for every term to 2,000,000; every listed gap value occurs</td><td>Claude Fable</td></tr>
+      <tr><td>Still unclaimed</td><td>OEIS data of 9 Dec says "Conjecture" on all 21; 0 hits on Left to Solve</td><td>Claude Fable</td></tr>
+    </tbody>
+  </table></div>
+  <details>
+    <summary>What was not checked (5)</summary>
+    <ul>
+      <li><b>No mathematician has read any of it.</b></li>
+      <li><b>No new web or arXiv search for the last five.</b> The family search this morning found nothing; I did not repeat it tonight.</li>
+      <li><b>The five one-lemma proofs</b> have no different-model referee. They are Lean-checked.</li>
+      <li><b>Inside Lean, only the first 16 to 40 terms</b> of each sequence are compared with OEIS data. The longer comparisons were done in Python.</li>
+      <li><b>The live OEIS pages</b> were not reloaded tonight; the check used the data download of 9 December.</li>
+    </ul>
+  </details>
+  <p class="take"><b>These are light results.</b> Each is a bounded-gap statement about one greedy set; the longest proof is two pages. The interesting part is the test in the chart above, which said in advance which ones a case split could never reach.</p>
+</section>
+
+<section id="next">
+  <h2>Your calls</h2>
+  <div class="tw wide"><table>
+    <thead><tr><th>Decision</th><th>What it does</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td><b>Say "push"</b></td><td>Puts the five new proofs, the write-up of all 21 and today's other notes into the public repository through a pull request</td><td class="warn">local only</td></tr>
+      <tr><td><b>OEIS comments</b></td><td>A short comment on each of the 21 entries turns "Conjecture" into a proved statement with your name on it. Needs your OEIS account</td><td class="warn">not drafted</td></tr>
+      <tr><td><b>Post</b></td><td>"All 21 of a 2019 OEIS conjecture family, proved in Lean in one day" is a cleaner claim than 16 of 21</td><td class="warn">not drafted</td></tr>
+    </tbody>
+  </table></div>
+  <p class="take">Erdős #881 at orders 3 and 4 turned out to be settled already: Xiao-Hui Yan's preprint (arXiv 2612.11282, 7 December) proves every order from 3 up on paper. Our Lean proofs for orders 5 and up are independent checks, not first proofs.</p>
+</section>
+
+<footer>Directed by Aadi. Proved and checked by AI agents: Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Hydrogen. Sources: <a href="https://oeis.org/A325417">oeis.org/A325417</a>; write-up <code>conjectures/kimberling/all-21-gap-conjectures.md</code>; proofs <code>last-five-proofs.md</code>; referee <code>REFEREE.md</code>.</footer>
+</main>
+
+<script>
+const T = {1: "var(--t1)", 2: "var(--t2)", 3: "var(--t3)"};
+const data = [
+  ["A325494",20,3],["A325495",20,3],["A325532",20,3],["A325533",20,3],
+  ["A325529",17,2],["A325531",16,2],["A325445",14,2],["A325497",10,2],["A325527",10,2],
+  ["A325519",3,3],
+  ["A325444",0,1],["A325496",0,1],["A325518",0,1],["A325520",0,1],["A325522",0,1],["A325523",0,1],
+  ["A325526",0,1],["A325528",0,1],["A325530",0,1],["A325541",0,1],["A325542",0,1]
+];
+document.getElementById("bars").innerHTML = data.map(([id, n, t]) =>
+  `<div class="row"><span class="id">${id}</span><div class="track">${n ? `<div class="bar" style="width:${n / 20 * 100}%;background:${T[t]}"></div>` : ""}</div><span class="n">${n} of 20</span></div>`).join("");
+const pill = (id, set, t) => id ? `<a class="m" href="https://oeis.org/${id}">${id}</a> in {${set}} <span class="pill p${t}">${["", "case split", "one lemma", "new"][t]}</span>` : "not in the list";
+const sets = [
+  ["A325417","2y, 3y+1",["A325444","1,2,3,4",1],["A325445","1,2,3,4,6",2]],
+  ["A325419","3y, 2y+1",["A325494","1,2,3",3],["A325495","1,2,3,4",3]],
+  ["A077477","2y+1, 3y+1",["A325496","1,2,3,4",1],["A325497","1,2,3,4,6",2]],
+  ["A325425","2y, floor(3y/2)",["A325518","1,…,6",1],["A325519","1,…,7",3]],
+  ["A325427","2y+1, floor(3y/2)",["A325520","1,…,6",1],[null]],
+  ["A325429","3y, floor(3y/2)",["A325522","1,2,3",1],["A325523","1,2,3,5",1]],
+  ["A325462","2y, 3y−1",["A325526","1,2,3,4",1],["A325527","1,2,3,4,6",2]],
+  ["A325464","2y, 3y−2",["A325528","1,2,3,4",1],["A325529","1,…,5",2]],
+  ["A325440","2y−1, 3y−1",["A325530","1,2,3,4",1],["A325531","1,2,3,4,6",2]],
+  ["A325442","2y−1, 3y",["A325532","1,2,3",3],["A325533","1,2,3,4",3]],
+  ["A325539","2y+1, 3y+2",["A325541","1,2,3,4",1],["A325542","1,…,7",1]]
+];
+document.getElementById("sets").innerHTML = sets.map(([s, m, a, b]) =>
+  `<tr><td class="m">${s}</td><td class="m">${m}</td><td>${pill(...a)}</td><td>${pill(...b)}</td></tr>`).join("");
+</script>

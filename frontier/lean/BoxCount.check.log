@@ -1,0 +1,3 @@
+'BoxCount.card_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCount.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake build Conj.BoxCount: Build completed successfully (2026-12-09)

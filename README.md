@@ -1,10 +1,40 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Erdős Problem #881: Lean-checked results at order 2 and at every order from 5 up
+# Open math problems, Lean-checked: Kimberling's 21 OEIS gap conjectures, and Erdős Problem #881 at order 2 and every order from 5 up
 
 Created in [T3 Code](https://t3.codes).
 
+## 9 December 2026: all 21 of Kimberling's OEIS gap conjectures, proved in Lean
+
+In May 2019 Clark Kimberling added 21 conjectures to the OEIS, indexed by the guide entry [A325417](https://oeis.org/A325417). Each concerns a set built greedily ("a(n) is the least number not f(a(m)) or g(a(m)) for any m < n") and says that the gaps of the set, or of its complement, take only a short list of values. All 21 are proved here, each as one Lean 4 file ending in `theorem main`, checked by the Lean kernel with the standard axioms only and no `sorry`.
+
+| Set | Avoids | Gaps of the set | Gaps of the complement |
+|---|---|---|---|
+| [A325417](https://oeis.org/A325417) | 2y, 3y+1 | [A325444](https://oeis.org/A325444) · [Lean](conjectures/route2/A325444/A325444.lean) | [A325445](https://oeis.org/A325445) · [Lean](frontier/lean/A325445.lean) |
+| [A325419](https://oeis.org/A325419) | 3y, 2y+1 | [A325494](https://oeis.org/A325494) · [Lean](conjectures/kimberling/lean/A325494.lean) | [A325495](https://oeis.org/A325495) · [Lean](conjectures/kimberling/lean/A325495.lean) |
+| [A077477](https://oeis.org/A077477) | 2y+1, 3y+1 | [A325496](https://oeis.org/A325496) · [Lean](conjectures/route2/A325496/A325496.lean) | [A325497](https://oeis.org/A325497) · [Lean](frontier/lean/A325497.lean) |
+| [A325425](https://oeis.org/A325425) | 2y, floor(3y/2) | [A325518](https://oeis.org/A325518) · [Lean](conjectures/route2/A325518/A325518.lean) | [A325519](https://oeis.org/A325519) · [Lean](conjectures/kimberling/lean/A325519.lean) |
+| [A325427](https://oeis.org/A325427) | 2y+1, floor(3y/2) | [A325520](https://oeis.org/A325520) · [Lean](conjectures/route2/A325520/A325520.lean) | not in the list |
+| [A325429](https://oeis.org/A325429) | 3y, floor(3y/2) | [A325522](https://oeis.org/A325522) · [Lean](conjectures/route2/A325522/A325522.lean) | [A325523](https://oeis.org/A325523) · [Lean](conjectures/route2/A325523/A325523.lean) |
+| [A325462](https://oeis.org/A325462) | 2y, 3y-1 | [A325526](https://oeis.org/A325526) · [Lean](conjectures/route2/A325526/A325526.lean) | [A325527](https://oeis.org/A325527) · [Lean](frontier/lean/A325527.lean) |
+| [A325464](https://oeis.org/A325464) | 2y, 3y-2 | [A325528](https://oeis.org/A325528) · [Lean](conjectures/route2/A325528/A325528.lean) | [A325529](https://oeis.org/A325529) · [Lean](frontier/lean/A325529.lean) |
+| [A325440](https://oeis.org/A325440) | 2y-1, 3y-1 | [A325530](https://oeis.org/A325530) · [Lean](conjectures/route2/A325530/A325530.lean) | [A325531](https://oeis.org/A325531) · [Lean](frontier/lean/A325531.lean) |
+| [A325442](https://oeis.org/A325442) | 2y-1, 3y | [A325532](https://oeis.org/A325532) · [Lean](conjectures/kimberling/lean/A325532.lean) | [A325533](https://oeis.org/A325533) · [Lean](conjectures/kimberling/lean/A325533.lean) |
+| [A325539](https://oeis.org/A325539) | 2y+1, 3y+2 | [A325541](https://oeis.org/A325541) · [Lean](conjectures/route2/A325541/A325541.lean) | [A325542](https://oeis.org/A325542) · [Lean](conjectures/route2/A325542/A325542.lean) |
+
+- **Write-up:** [conjectures/kimberling/all-21-gap-conjectures.md](conjectures/kimberling/all-21-gap-conjectures.md). Paper proofs of the last five: [last-five-proofs.md](conjectures/kimberling/last-five-proofs.md), with a referee report by a different model ([REFEREE.md](conjectures/kimberling/REFEREE.md)).
+- **Dates.** Sixteen were proved and made public here on 9 December 2026 at 11:30 PST (commit `54ad63b`). The last five (A325494, A325495, A325532, A325533, A325519) were proved and made public that evening.
+- **Prior work, checked 9 December 2026.** The live OEIS page of each of the 21 still reads "Conjecture", with no proof or later comment. Searches of arXiv (by A-number and by description), GitHub code and Left to Solve found no proof of any of them. If you know of one, please open an issue.
+- **Size.** These are light results: bounded-gap statements proved by case splits and short inductions, the longest about two pages on paper.
+- **Proposed OEIS comments**, not yet submitted: [conjectures/kimberling/oeis-comments.md](conjectures/kimberling/oeis-comments.md).
+
+Also proved in Lean the same day: three of R. H. Hardin's "Empirical" formulas for 3-step tour counts on an n × n board, [A187028](https://oeis.org/A187028), [A187047](https://oeis.org/A187047) and [A187508](https://oeis.org/A187508), as instances of one box-counting theorem ([frontier/lean/Tours3.lean](frontier/lean/Tours3.lean), [BoxCount.lean](frontier/lean/BoxCount.lean)).
+
+Credit: Aadi Sharma (GitHub [AAdityaisme](https://github.com/AAdityaisme)) directed the work; the proofs were found, formalised and cross-checked by AI models (Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Hydrogen). Not reviewed by a mathematician yet.
+
 ## New, 9 December 2026: the answer is no at every order k ≥ 5
+
+**Read this first (added 9 December, evening).** Yan's preprint [arXiv 2612.11282](https://arxiv.org/abs/2612.11282), submitted 7 December, proves on paper that the answer is no at every order k ≥ 3. What is here is a Lean-checked proof for k ≥ 5 by a different construction, found independently. Details in the correction further down.
 
 ```lean
 theorem Erdos881Low.erdos_881_counterexample_ge_five :
@@ -32,7 +62,7 @@ Lean: [erdos-881/lean-lower](erdos-881/lean-lower/README.md). Paper proof: [erdo
 
 ## Also in this repository
 
-- [conjectures](conjectures/README.md): Lean-checked proofs of 16 of the 21 "every difference is in {…}" conjectures Clark Kimberling posted in the OEIS in May 2019 (guide entry A325417). Eleven are in [conjectures/route2](conjectures/route2/SUMMARY.md) and five in [frontier/lean](frontier/lean). The ledger records what was searched for prior work, and lists the proofs we wrote that turned out to be duplicates of other people's.
+- [conjectures](conjectures/README.md): the ledger for the results above (all 21 Kimberling gap conjectures and three Hardin tour counts), with what was checked for each and by which model. Eleven of the Kimberling proofs are in [conjectures/route2](conjectures/route2/SUMMARY.md), five in [frontier/lean](frontier/lean), five in [conjectures/kimberling/lean](conjectures/kimberling/lean).
 - [frontier](frontier): two research notes. [PROGRAMME.md](frontier/PROGRAMME.md) asks when a statement about a recursively defined set of integers can be proved by a finite case split, and gives a certificate ("ghost") that it cannot; one such certificate is Lean-checked, the general equivalence is a paper proof. [CORPUS.md](frontier/CORPUS.md) measures what the tens of thousands of machine-checked proofs on [Left to Solve](https://lefttosolve.com) have in common. Both are unreviewed.
 - [oeis-a350520](oeis-a350520/README.md): a Lean-checked proof of the power-of-2 step of Pfoertner's conjecture on self-compositions of polynomials over F_2 (OEIS A350520), with a paper proof of the full conjecture.
 
@@ -51,6 +81,8 @@ Lean: [erdos-881/lean-lower](erdos-881/lean-lower/README.md). Paper proof: [erdo
 **Update, 7 December 2026.** Orders 6 to 16 are settled by the order-6 result above, and orders from 17 up by the dilation corollary in the Guillabert and Camelo paper. Orders 3, 4 and 5 are open.
 
 **Update, 9 December 2026.** Order 5 is settled by the result at the top of this page. Orders 3 and 4 are open.
+
+**Correction, 9 December 2026 (evening).** Orders 3 and 4 are not open, and the two lines above were wrong when written. Xiao-Hui Yan's preprint "Infinite deletions from asymptotic bases" ([arXiv 2612.11282](https://arxiv.org/abs/2612.11282), submitted 7 December 2026, 15:18 UTC) gives a negative answer on paper at every order k ≥ 3, by a different construction (the unreachable target belongs to a triple of deleted elements, not to one). It was submitted about three hours before the order-6 commit here. So the results on this page are independent, Lean-checked proofs for k ≥ 5, not first proofs; with Lee's order-2 result, 3 is the least order where the answer is no. The preprint is not peer reviewed and not machine-checked; an AI referee pass here found no gap ([conjectures/erdos-881-order-4](conjectures/erdos-881-order-4/RESULT.md)).
 
 ## Check it yourself
 
