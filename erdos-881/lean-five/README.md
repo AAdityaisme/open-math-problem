@@ -11,6 +11,8 @@ theorem Erdos881Low.erdos_881_counterexample_ge_five :
 
 Order 5 is new here. Orders 6 and up are the result in [`../lean-lower`](../lean-lower/README.md), which this folder imports. Orders 3 and 4 remain open; order 2 is "yes".
 
+**Correction, 2026-12-09 (evening).** Orders 3 and 4 are not open, and order 5 was not new as an existence result: Xiao-Hui Yan's preprint [arXiv 2612.11282](https://arxiv.org/abs/2612.11282) (submitted 2026-12-07) proves a negative answer on paper at every order k ≥ 3. This folder is an independent, Lean-checked proof for k ≥ 5. The preprint is not peer reviewed or machine-checked.
+
 ## What changed to reach order 5
 
 The order-6 proof uses w = k − 1 and needs w ≥ 5 at three steps. At w = 4:

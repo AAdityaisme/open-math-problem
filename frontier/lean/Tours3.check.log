@@ -1,0 +1,5 @@
+'Tours3.A187028' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tours3.A187047' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tours3.A187508' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tours3.A186862' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

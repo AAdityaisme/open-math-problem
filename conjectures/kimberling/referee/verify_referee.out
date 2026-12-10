@@ -1,0 +1,37 @@
+=== Checking Set A (A325419 / A325494 / A325495) ===
+  OEIS A325419: matched all 64 listed terms
+  OEIS A325420: matched all 61 listed terms
+  OEIS A325494: matched all 86 listed terms
+  OEIS A325495: matched all 86 listed terms
+  Lemma A + intermediate steps: 0 exceptions for 2 <= x <= 2000000
+  Key step (Set A): 0 exceptions
+  A325494 gap distribution (1152775 gaps): {1: 472220, 2: 513886, 3: 166669}
+  A325495 gap distribution (847223 gaps): {1: 166669, 2: 277779, 3: 333332, 4: 69443}
+  Done in 4.91s
+
+=== Checking Set B (A325442 / A325532 / A325533) ===
+  OEIS A325442: matched all 64 listed terms
+  OEIS A325443: matched all 61 listed terms
+  OEIS A325532: matched all 86 listed terms
+  OEIS A325533: matched all 86 listed terms
+  Lemma B + intermediate steps: 0 exceptions for 2 <= x <= 2000000
+  Key step (Set B, n >= 6): 0 exceptions
+  A325532 gap distribution (1152775 gaps): {1: 472220, 2: 513886, 3: 166669}
+  A325533 gap distribution (847223 gaps): {1: 166669, 2: 277778, 3: 333333, 4: 69443}
+  Done in 4.42s
+
+=== Checking Set C (A325425 / A325519) ===
+  OEIS A325425: matched all 63 listed terms
+  OEIS A325426: matched all 61 listed terms
+  OEIS A325519: matched all 86 listed terms
+  C1: 0 exceptions
+  C2 + intermediate preimage checks (1 <= x <= 666666): 0 exceptions
+  C3, C3', C4: 0 exceptions
+  C5 (and all 4 subcases): 0 exceptions
+  C6 (999999 pairs (M, c) with M > 0 checked up to 2000000): 0 exceptions
+  C7 + steps 1-2 (1 <= k <= 222222): 0 exceptions
+  C8 + intermediate equivalences (1 <= k <= 55555): 0 exceptions
+  A325519 gap distribution (913146 gaps): {1: 305242, 2: 232819, 3: 296640, 4: 63452, 5: 8239, 6: 3084, 7: 3670}
+  Done in 4.20s
+
+ALL INDEPENDENT CHECKS PASSED.

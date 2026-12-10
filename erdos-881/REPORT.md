@@ -2,6 +2,13 @@
 
 Updated: 2026-12-09
 
+**Correction, 2026-12-09 (evening).** Orders 3 and 4 are not open. Xiao-Hui Yan,
+"Infinite deletions from asymptotic bases", arXiv 2612.11282 (submitted
+2026-12-07 15:18 UTC), proves a negative answer on paper at every order k ≥ 3.
+The two updates below said otherwise and were wrong when written. The Lean
+proofs here for k ≥ 5 are independent of that paper and are not first proofs.
+The preprint is not peer reviewed or machine-checked.
+
 **Update, 2026-12-09.** Order 5 also has a negative answer: Lean proof in
 `lean-five/`, paper proof in `order5-proof.tex`. Orders 3 and 4 are open.
 Where the text below says orders 3 to 5 are open, read 3 and 4.
