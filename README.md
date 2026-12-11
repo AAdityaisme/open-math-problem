@@ -30,7 +30,7 @@ In May 2019 Clark Kimberling added 21 conjectures to the OEIS, indexed by the gu
 
 Also proved in Lean the same day: three of R. H. Hardin's "Empirical" formulas for 3-step tour counts on an n × n board, [A187028](https://oeis.org/A187028), [A187047](https://oeis.org/A187047) and [A187508](https://oeis.org/A187508), as instances of one box-counting theorem ([frontier/lean/Tours3.lean](frontier/lean/Tours3.lean), [BoxCount.lean](frontier/lean/BoxCount.lean)).
 
-Credit: Aadi Sharma (GitHub [AAdityaisme](https://github.com/AAdityaisme)) directed the work; the proofs were found, formalised and cross-checked by AI models (Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Hydrogen). Not reviewed by a mathematician yet.
+Credit: Aaditya (Aadi) Sharma (GitHub [AAdityaisme](https://github.com/AAdityaisme)) directed the work; the proofs were found, formalised and cross-checked by AI models (Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Hydrogen). Not reviewed by a mathematician yet.
 
 ## New, 9 December 2026: the answer is no at every order k ≥ 5
 
