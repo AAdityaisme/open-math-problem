@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these proofs, please cite this repository."
+title: "Lean 4 proofs of Clark Kimberling's 21 OEIS gap conjectures (guide entry A325417)"
+type: software
+authors:
+  - given-names: Aaditya
+    family-names: Sharma
+    alias: AAdityaisme
+repository-code: "https://github.com/AAdityaisme/open-math-problem"
+url: "https://github.com/AAdityaisme/open-math-problem/blob/main/conjectures/kimberling/all-21-gap-conjectures.md"
+date-released: 2026-12-09
+abstract: "Machine-checked proofs (Lean 4 with Mathlib, standard axioms only) that the gap conjectures stated in May 2019 in OEIS entries A325444, A325445, A325494-A325497, A325518-A325520, A325522, A325523, A325526-A325533, A325541 and A325542 are true. Aaditya Sharma directed the work; the proofs were found, formalised and cross-checked by AI models (Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Hydrogen). Not yet reviewed by a mathematician."
+keywords:
+  - OEIS
+  - Lean 4
+  - Mathlib
+  - integer sequences
+  - formal verification
