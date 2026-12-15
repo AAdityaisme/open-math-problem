@@ -1,0 +1,1460 @@
+\documentclass[12pt,reqno]{article}
+\usepackage[usenames]{color}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[colorlinks=true,
+linkcolor=webgreen,
+filecolor=webbrown,
+citecolor=webgreen]{hyperref}
+
+\definecolor{webgreen}{rgb}{0,.5,0}
+\definecolor{webbrown}{rgb}{.6,0,0}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\oddsidemargin}{.1in}
+\setlength{\evensidemargin}{.1in}
+\setlength{\topmargin}{-.1in}
+\setlength{\textheight}{8.4in}
+
+\newcommand{\seqnum}[1]{\href{https://oeis.org/#1}{\rm \underline{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\nm}{\mathrm{C}}
+\usepackage{newunicodechar}
+\newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{→}{\ensuremath{\to}}
+
+\begin{document}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\begin{center}
+\vskip 1cm{\LARGE\bf
+Twenty-One Gap Conjectures of Kimberling \\
+\vskip .1in
+for Greedy Sets Avoiding Two Maps
+}
+\vskip 1cm
+\large
+Aaditya Sharma\\
+Diablo Valley College\\
+Pleasant Hill, California\\
+USA\\
+% TODO(author): contact email
+\end{center}
+
+\vskip .2 in
+
+\begin{abstract}
+\noindent
+Fix two maps $f$ and $g$ such as $f(y)=2y$ and $g(y)=3y+1$, and let $S$
+be the set built greedily from $1$ by never admitting $f(y)$ or $g(y)$
+for an earlier member $y$. Kimberling recorded thirteen such sets in a
+guide entry of the On-Line Encyclopedia of Integer Sequences, with the
+difference sequences of each set and of its complement, and conjectured for
+each difference sequence that all of its terms lie in a small finite set.
+We prove $21$ of these conjectures, belonging to eleven of the
+sets. Eleven of the $21$ follow from a case split over residue classes.
+Five need one extra lemma each, stating that on one residue class membership is
+the parity of a $2$-adic or $3$-adic valuation. The last five need a
+fuller description of the set. Every main theorem has been checked in the
+Lean~4 proof assistant with the Mathlib library. We also
+define when a statement about a window of such a set is \emph{local}, meaning
+that it follows from the defining rule near the window alone, and we prove
+in Lean that, for the set avoiding $2y+1$ and $3y+1$, the gap statement for the
+set is local and the gap statement for its complement is not. In one run, a cheap
+randomized test for failures of locality separated the eleven statements that a
+residue case split had already proved from the ten it had not; the test is a
+heuristic and is unreliable for one of the sets. The proofs and the
+Lean files were produced by AI systems directed by the author.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The sets}
+
+Let $f,g\colon \N\to\N$ be two of the maps
+\[
+2y,\quad 2y+1,\quad 2y-1,\quad 3y,\quad 3y+1,\quad 3y-1,\quad 3y-2,\quad 3y+2,
+\quad \floor{3y/2}.
+\]
+Kimberling's rule, as written in the OEIS entries, is
+\begin{center}
+$a(n)$ is the least number not $f(a(m))$ or $g(a(m))$ for any $m<n$,
+\end{center}
+with $a(1)=1$ and with the understanding (made explicit in
+Definition~\ref{def:greedy}) that $a(n)$ is also different from every earlier
+term. Write $S=S(f,g)$ for the set of terms and $\nm=\N_{+}\setminus S$ for
+its complement in the positive integers. Kimberling's guide entry
+\seqnum{A325417} lists thirteen pairs $(f,g)$, and for each pair the sequence
+$S$, its complement $\nm$, and the difference sequences of both
+\cite{OEIS}. Each of the $26$ difference sequences in that guide carries a
+conjecture of the form ``every term is in $D$'' for an explicit finite set $D$.
+
+This paper treats the $21$ of these conjectures listed in
+Table~\ref{tab:main}. They belong to eleven of the thirteen pairs.
+The two pairs not treated are $(2y,3y)$, with sets \seqnum{A036668} and
+\seqnum{A325424} and difference sequences \seqnum{A325498}, \seqnum{A325499},
+and $(3y,4y)$, with difference sequences \seqnum{A325524},
+\seqnum{A325525}.\footnote{The table in \seqnum{A325417} lists
+\seqnum{A325525} and \seqnum{A325526} in the row for $(3y,4y)$; the entries
+themselves state that \seqnum{A325524} and \seqnum{A325525} are the
+difference sequences of \seqnum{A325431} and \seqnum{A325432}.}
+The one conjecture of the eleven treated pairs that is not treated here is
+\seqnum{A325521}, on the complement of \seqnum{A325427}; see
+Question~\ref{q:a325521}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llllll}
+\toprule
+$S$ & $f(y)$, $g(y)$ & gaps of $S$ & $D$ & gaps of $\nm$ & $D$\\
+\midrule
+\seqnum{A325417} & $2y$, $3y+1$ & \seqnum{A325444} & $\{1,2,3,4\}$ & \seqnum{A325445} & $\{1,2,3,4,6\}$\\
+\seqnum{A325419} & $3y$, $2y+1$ & \seqnum{A325494} & $\{1,2,3\}$ & \seqnum{A325495} & $\{1,2,3,4\}$\\
+\seqnum{A077477} & $2y+1$, $3y+1$ & \seqnum{A325496} & $\{1,2,3,4\}$ & \seqnum{A325497} & $\{1,2,3,4,6\}$\\
+\seqnum{A325425} & $2y$, $\floor{3y/2}$ & \seqnum{A325518} & $\{1,\dots,6\}$ & \seqnum{A325519} & $\{1,\dots,7\}$\\
+\seqnum{A325427} & $2y+1$, $\floor{3y/2}$ & \seqnum{A325520} & $\{1,\dots,6\}$ & (not treated) & \\
+\seqnum{A325429} & $3y$, $\floor{3y/2}$ & \seqnum{A325522} & $\{1,2,3\}$ & \seqnum{A325523} & $\{1,2,3,5\}$\\
+\seqnum{A325462} & $2y$, $3y-1$ & \seqnum{A325526} & $\{1,2,3,4\}$ & \seqnum{A325527} & $\{1,2,3,4,6\}$\\
+\seqnum{A325464} & $2y$, $3y-2$ & \seqnum{A325528} & $\{1,2,3,4\}$ & \seqnum{A325529} & $\{1,\dots,5\}$\\
+\seqnum{A325440} & $2y-1$, $3y-1$ & \seqnum{A325530} & $\{1,2,3,4\}$ & \seqnum{A325531} & $\{1,2,3,4,6\}$\\
+\seqnum{A325442} & $2y-1$, $3y$ & \seqnum{A325532} & $\{1,2,3\}$ & \seqnum{A325533} & $\{1,2,3,4\}$\\
+\seqnum{A325539} & $2y+1$, $3y+2$ & \seqnum{A325541} & $\{1,2,3,4\}$ & \seqnum{A325542} & $\{1,\dots,7\}$\\
+\bottomrule
+\end{tabular}
+\caption{The eleven sets and the $21$ statements proved here. In each row the
+complement $\nm$ is the OEIS entry named in the definition of the
+complement's difference sequence (for example \seqnum{A325445} is the difference
+sequence of \seqnum{A325418}, the complement of \seqnum{A325417}).}
+\label{tab:main}
+\end{table}
+
+\begin{theorem}\label{thm:main}
+For each of the $21$ pairs $(U,D)$ in Table~\ref{tab:main}, where $U$ is the
+set $S$ or its complement $\nm$, the set $U$ is infinite, and if
+$u_1<u_2<\cdots$ lists $U$ in increasing order then $u_{n+1}-u_n\in D$ for every
+$n\ge 1$.
+\end{theorem}
+
+The Lean form of each case is $\forall n\ge 1,\ u_{n+1}-u_n\in D$, with $u_n$
+defined from Kimberling's rule as in the OEIS entry; infinitude follows from it
+(Section~\ref{sec:lean}).
+
+Each case of Theorem~\ref{thm:main} has a proof in Lean~4 with Mathlib
+\cite{Lean4,mathlib}; Section~\ref{sec:lean} lists the files and theorem
+names. The proofs in Sections~\ref{sec:prelim}--\ref{sec:last} are meant to be
+checked without the Lean files.
+
+\subsection{Size of the result}
+
+The proofs are short. Eleven of the statements follow from the observation
+that a whole residue class modulo $6$ has no preimage under $f$ or $g$ and so lies
+in $S$. Five more need one lemma each, proved by a short induction. The last
+five need between one and two pages. What we offer beyond the proofs is the
+complete formalization and the notion of a local statement in
+Section~\ref{sec:local}, which is our account of why a residue case split
+proves the first eleven and did not prove the other ten. The account is a
+theorem for one of the ten (Theorem~\ref{thm:sep}) and a heuristic for the
+other nine (Section~\ref{sec:open}).
+
+\subsection{What was known}
+
+As of 2026-12-13 each of the $21$ OEIS entries in Table~\ref{tab:main}
+states its claim as a conjecture, and none contains a proof or a reference to
+one.\footnote{Searches made on 2026-12-13: the $21$ OEIS entries and the
+guide entry \seqnum{A325417}, read on \url{https://oeis.org}; the arXiv API,
+full-record search for \texttt{A325417}, \texttt{A325444}, \texttt{A077477},
+\texttt{A325497} and \texttt{A325519} (no results) and for
+\texttt{Kimberling} ($25$ results, none about these sets as far as titles and
+abstracts show); the issue and pull-request search of the GitHub repository
+\url{https://github.com/lefttosolve2/open-math-agents}, which collects
+problems attempted by AI agents, for each of the $21$ A-numbers and for
+\seqnum{A325417} (no results; the same search returns results for
+\seqnum{A325498}, \seqnum{A325499}, \seqnum{A325524} and \seqnum{A325525}).
+We did not search Google Scholar, MathSciNet or zbMATH. Earlier searches made
+on 2026-12-09 are recorded in the repository~\cite{Repo}.}
+Other conjectures that Kimberling recorded in the OEIS have recently been
+proved, often with automatic methods; see for example
+\cite{DPS,Ashburn1,Ashburn2}. Fokkink and Joshi \cite{FJ} study
+anti-recurrence sequences, which are defined by an avoidance rule that is
+additive rather than multiplicative.
+
+\subsection{Plan}
+
+Section~\ref{sec:prelim} proves the membership recursion that all later
+arguments use. Section~\ref{sec:local} defines local statements and ghosts.
+Sections~\ref{sec:eleven}, \ref{sec:five} and~\ref{sec:last} prove the three
+groups of statements. Section~\ref{sec:lean} describes the Lean
+formalization, Section~\ref{sec:comp} the computations, Section~\ref{sec:open}
+open questions, and Section~\ref{sec:ai} how AI systems were used.
+
+\section{The membership recursion}\label{sec:prelim}
+
+Throughout, $\N=\{0,1,2,\dots\}$ and $\N_+=\{1,2,\dots\}$. For a prime $p$ and
+$n\in\N_+$, $v_p(n)$ is the exponent of $p$ in $n$. For a statement $P$ we write
+$[P]$ for $1$ if $P$ holds and $0$ otherwise, and $\oplus$ for addition modulo~$2$.
+Subtraction in the maps $2y-1$, $3y-1$, $3y-2$ is only ever applied to $y\ge 1$,
+where it agrees with subtraction in $\N$.
+
+\begin{definition}\label{def:greedy}
+Let $f,g\colon\N\to\N$. For a finite list $L$ of natural numbers, call $x$
+\emph{excluded by $L$} if $x=0$, or $x\in L$, or $x=f(y)$ or $x=g(y)$ for some
+$y\in L$. Define $a(1)$ to be the least number not excluded by the empty list,
+and $a(n+1)$ to be the least number not excluded by $(a(1),\dots,a(n))$.
+The \emph{greedy set} is $S=S(f,g)=\{a(n):n\ge 1\}$, and $\nm=\N_+\setminus S$.
+\end{definition}
+
+The Lean files define the sequence in exactly this way. The empty list
+excludes only $0$, so $a(1)=1$.
+
+\begin{definition}
+For $x\in\N_+$, a \emph{preimage} of $x$ is a number $y$ with $1\le y<x$ and
+$f(y)=x$ or $g(y)=x$.
+\end{definition}
+
+\begin{lemma}[Membership recursion]\label{lem:rec}
+The sequence $a$ is strictly increasing, and for every $x\in\N$,
+\[
+x\in S \iff x\ge 1 \text{ and no preimage of $x$ lies in $S$.}
+\]
+\end{lemma}
+
+\begin{proof}
+Let $E_n$ be the set of numbers excluded by $(a(1),\dots,a(n))$, so $E_0=\{0\}$
+and $a(n+1)=\min(\N\setminus E_n)$; this minimum exists because $E_n$ is
+finite. The sets $E_n$ increase with $n$, and $a(n)\in E_n$.
+
+First, every $x\le a(n)$ lies in $E_n$. For $x=a(n)$ this was just noted. For
+$x<a(n)$, minimality of $a(n)$ gives $x\in E_{n-1}\subseteq E_n$. Hence
+$a(n+1)\notin E_n$ forces $a(n+1)>a(n)$, and $a$ is strictly increasing.
+In particular the members of $S$ smaller than $a(n)$ are exactly
+$a(1),\dots,a(n-1)$.
+
+Suppose $x=a(n)\in S$. Then $x\ge 1$ and $x\notin E_{n-1}$, so $x$ is neither
+$f$ nor $g$ of any of $a(1),\dots,a(n-1)$, which are the members below $x$.
+
+Conversely, let $x\ge 1$ have no preimage in $S$. As $a(1)=1\le x$ and $a$ is
+strictly increasing, there is a largest $n\ge 1$ with $a(n)\le x$. If
+$a(n)=x$ we are done. Otherwise $a(n)<x<a(n+1)$. Then $x\notin E_n$: it is not
+$0$, it is not one of $a(1),\dots,a(n)$, all smaller than $x$, and it is not
+$f$ or $g$ of any of them, since these are members below $x$ and none is a
+preimage of $x$. So $a(n+1)\le x$, a contradiction.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:rec} says that $S$ is the set of losing positions of the game
+in which a player at $x$ moves to a preimage of $x$ and a player with no move
+loses. In database theory the same recursion is the win-move program
+\cite{ZGL}.
+\end{remark}
+
+By strong induction on $x$, Lemma~\ref{lem:rec} determines $S$. We use three
+direct consequences.
+
+\begin{corollary}\label{cor:basic}
+Let $x\ge 1$.
+\begin{enumerate}
+\item[(F1)] If $x$ has no preimage, then $x\in S$. Such $x$ are called \emph{free}.
+\item[(F2)] If $y\in S$ and $x\in\{f(y),g(y)\}$ with $x>y$, then $x\notin S$.
+\item[(F3)] If $x$ has exactly one preimage $y$, then $x\in S$ if and only if $y\notin S$.
+\end{enumerate}
+\end{corollary}
+
+All sets here and their complements turn out to be infinite, because each
+contains a whole residue class. For an infinite set $U\subseteq\N_+$ the
+statement ``$u_{n+1}-u_n\in D$ for all $n$'' is the same as: for every
+$x\in U$, the least element of $U$ greater than $x$ is $x+d$ with $d\in D$.
+We call this $d$ the \emph{gap after $x$} in $U$. When $D=\{1,\dots,m\}$, it
+suffices that some element of $U$ lies in $\{x+1,\dots,x+m\}$ for every $x\in U$.
+
+The next lemma is used for ten of the $21$ statements.
+
+\begin{lemma}[Valuation chains]\label{lem:chain}
+Let $q\in\{2,3\}$, $c\in\{-1,0,1\}$, and let $R$ be a residue class modulo $6$.
+Suppose that for every $x\in R$ with $x\ge x_0$:
+\begin{enumerate}
+\item $x$ has exactly one preimage $\pi(x)$, and $\pi(x)-c=(x-c)/q$;
+\item if $v_q(x-c)=1$ then $\pi(x)$ is free;
+\item if $v_q(x-c)\ge 2$ then $\pi(x)\in R$ and $\pi(x)\ge x_0$.
+\end{enumerate}
+Then for every $x\in R$ with $x\ge x_0$ we have $v_q(x-c)\ge 1$ and
+$x\in S\iff v_q(x-c)$ is even.
+\end{lemma}
+
+\begin{proof}
+Condition (1) gives $q\mid x-c$. Induct on $v=v_q(x-c)$. If $v=1$, then
+$\pi(x)\in S$ by (F1), so $x\notin S$ by (F3), and $v$ is odd. If $v\ge 2$,
+then $\pi(x)\in R$, $\pi(x)\ge x_0$ and $v_q(\pi(x)-c)=v-1$, so by induction
+$\pi(x)\in S$ if and only if $v-1$ is even, and by (F3) $x\in S$ if and only
+if $v$ is even.
+\end{proof}
+
+Table~\ref{tab:chains} lists the ten instances used later. In every case the
+hypotheses are checked in the same way, and we do it once here for the first
+row. For $(f,g)=(2y,3y+1)$, a number $x\equiv 0\pmod 6$ is not $\equiv 1\pmod
+3$, so its only possible preimage is $x/2$, which is at least $3$ and less than
+$x$. If $v_2(x)=1$ then $x/2$ is odd and divisible by $3$, so $x/2\equiv 3\pmod
+6$, which is a free class for this pair (Section~\ref{sec:eleven}). If
+$v_2(x)\ge 2$ then $x/2\equiv 0\pmod 6$. The other rows are the same
+computation with the data in the table.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lllllll}
+\toprule
+$S$ & $f,g$ & $R$ & $q$ & $c$ & $\pi(x)$ & free class of $\pi(x)$ when $v_q(x-c)=1$\\
+\midrule
+\seqnum{A325417} & $2y$, $3y+1$ & $0$ & $2$ & $0$ & $x/2$ & $3$\\
+\seqnum{A325462} & $2y$, $3y-1$ & $0$ & $2$ & $0$ & $x/2$ & $3$\\
+\seqnum{A325464} & $2y$, $3y-2$ & $0$ & $2$ & $0$ & $x/2$ & $3$\\
+\seqnum{A325464} & $2y$, $3y-2$ & $1$ & $3$ & $1$ & $(x+2)/3$ & $3$ or $5$\\
+\seqnum{A077477} & $2y+1$, $3y+1$ & $5$ & $2$ & $-1$ & $(x-1)/2$ & $2$\\
+\seqnum{A325440} & $2y-1$, $3y-1$ & $1$ & $2$ & $1$ & $(x+1)/2$ & $4$\\
+\seqnum{A325419} & $3y$, $2y+1$ & $0$ & $3$ & $0$ & $x/3$ & $2$ or $4$\\
+\seqnum{A325419} & $3y$, $2y+1$ & $5$ & $2$ & $-1$ & $(x-1)/2$ & $2$\\
+\seqnum{A325442} & $2y-1$, $3y$ & $0$ & $3$ & $0$ & $x/3$ & $2$ or $4$\\
+\seqnum{A325442} & $2y-1$, $3y$ & $1$ & $2$ & $1$ & $(x+1)/2$ & $4$\\
+\bottomrule
+\end{tabular}
+\caption{Instances of Lemma~\ref{lem:chain}. Residues are modulo $6$. In
+each row $x_0=6$ for $R=0$, $x_0=5$ for $R=5$, and $x_0=7$ for $R=1$. The
+conclusion is: for $x\in R$, $x\ge x_0$, $x\in S$ if and only if $v_q(x-c)$
+is even.}
+\label{tab:chains}
+\end{table}
+
+For the rows with $R=1$ we spell out condition (3), the only one that needs a
+bound. For $(2y,3y-2)$ and $x=6j+1\ge 7$, the preimage is $(x+2)/3=2j+1$. If
+$3\nmid j$ then $v_3(x-1)=1$ and $2j+1$ is odd and not $\equiv 1\pmod 3$, hence
+$\equiv 3$ or $5\pmod 6$. If $3\mid j$ then $2j+1\equiv 1\pmod 6$ and
+$2j+1\ge 7$. For $(2y-1,3y-1)$ and $(2y-1,3y)$ and $x=6j+1\ge 7$, the only
+preimage is $(x+1)/2=3j+1$; if $v_2(x-1)=1$ then $j$ is odd and
+$3j+1\equiv 4\pmod 6$, and if $v_2(x-1)\ge 2$ then $j$ is even, $j\ge 2$, and
+$3j+1\equiv 1\pmod 6$ with $3j+1\ge 7$.
+
+\section{Local statements and ghosts}\label{sec:local}
+
+The first eleven statements were proved by a residue case split: unfold the
+rule of Lemma~\ref{lem:rec} a bounded number of times near $n$, and check
+each residue class of $n$ modulo a fixed number. For the other ten, the same
+method was pushed to six levels of unfolding and $6^7=279{,}936$ residue
+classes, and every one of the ten still had classes the method could not
+settle (Section~\ref{sec:comp}). This section gives a definition that
+separates the two groups, and proves that it does so in one case.
+
+\subsection{Definitions}
+
+Fix the pair $(f,g)$.
+
+\begin{definition}\label{def:local}
+A \emph{labelling} is a function $\mu\colon\N\to\{0,1\}$. For $y\ge 1$ it
+\emph{obeys the rule at $y$} if $\mu(y)=1$ exactly when no preimage $p$ of $y$
+has $\mu(p)=1$. A \emph{window statement} is a predicate $\Phi(\mu,n)$ on
+labellings $\mu$ and positions $n\in\N$; in every example in this paper,
+$\Phi(\mu,n)$ depends only on the values of $\mu$ on a bounded interval
+starting at $n$. For an integer $K\ge 1$, the statement $\Phi$ is \emph{local
+at scale $K$} if there is $N\in\N$ such that for all $n\ge N$ and all
+labellings $\mu$ that obey the rule at every $y\ge 1$ with $Ky>n$, the
+statement $\Phi(\mu,n)$ holds. A \emph{ghost} for $\Phi$ is a labelling that,
+for some $B\in\N$, obeys the rule at every $y>B$ and for which $\Phi(\mu,n)$
+fails for infinitely many $n$.
+\end{definition}
+
+By Lemma~\ref{lem:rec}, the indicator function of $S$, extended by
+$\mu(0)=0$, is the only labelling that obeys the rule at every $y\ge 1$. A
+local statement is one that holds near $n$ for every labelling that obeys the
+rule above $n/K$, whatever the labelling does below. So what happens in the true set
+below $n/K$ plays no part.
+
+For the pair $(2y+1,3y+1)$ of \seqnum{A077477} the two gap statements are
+\begin{align*}
+\mathrm{GapS}(\mu,n):&\quad \mu(n)=1\implies \mu(n+d)=1\text{ for some }1\le d\le 4,\\
+\mathrm{GapC}(\mu,n):&\quad \mu(n)=0\implies \text{for some } d\in\{1,2,3,4,6\},\\
+&\qquad\quad \mu(n+d)=0\text{ and }\mu(n+e)=1 \text{ for } 1\le e<d.
+\end{align*}
+For the true set, GapS at every $n\ge 1$ is the statement about \seqnum{A325496} and GapC
+at every $n\ge 1$ is the statement about \seqnum{A325497}.
+
+\begin{proposition}\label{prop:ghost}
+If $\Phi$ has a ghost, then $\Phi$ is local at no scale $K$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu$ obey the rule at every $y>B$ and fail $\Phi$ at infinitely many $n$.
+Suppose $\Phi$ is local at scale $K$ with constant $N$. Choose $n\ge N+KB$ with
+$\Phi(\mu,n)$ false. If $Ky>n$ then $Ky>KB$, so $y>B$ and $\mu$ obeys the
+rule at $y$. Locality then gives $\Phi(\mu,n)$, a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:unfolding}
+The reason for the definition is informal and we state it as such. A proof
+that unfolds the rule of Lemma~\ref{lem:rec} at most $d$ times starting
+from the numbers in the window at $n$, and then splits on the residue of $n$,
+uses the rule only at numbers of size roughly $n/a^{d}$ or more, where $a$ is
+the largest multiplier among $f$ and $g$ (the additive constants in $f$ and $g$
+move this bound slightly). Such a proof therefore proves the statement for
+every labelling that obeys the rule above that size, so it proves a local
+statement. If $\Phi$ has a ghost, we therefore expect no such proof at any
+depth. This is a heuristic and not a theorem, because we have not formalized
+the notion of a bounded unfolding proof. We do not state the converse.
+\end{remark}
+
+\subsection{One set, one local statement, one statement with a ghost}
+
+\begin{theorem}\label{thm:sep}
+For the pair $(2y+1,3y+1)$:
+\begin{enumerate}
+\item $\mathrm{GapS}$ is local at scale $1$;
+\item $\mathrm{GapC}$ is local at no scale $K$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of (1)]
+A number $y\ge 2$ with $y\equiv 0$ or $2\pmod 6$ is even and not $\equiv 1\pmod
+3$, so it has no preimage, and any labelling that obeys the rule at $y$ has
+$\mu(y)=1$. Among $n+1,\dots,n+4$ there is such a $y$, and $y>n$. So for
+$n\ge 1$ every labelling that obeys the rule at all $y>n$ satisfies
+$\mathrm{GapS}(\mu,n)$.
+\end{proof}
+
+For (2) we construct a ghost. Let $\chi_8$ be the labelling defined by
+$\chi_8(0)=0$, $\chi_8(1)=1$, $\chi_8(8)=0$, and the rule at every other
+$y\ge 2$, that is,
+\begin{align*}
+\chi_8(y)=1\iff{}& \text{neither } \bigl(y \text{ odd and } \chi_8((y-1)/2)=1\bigr)\\
+&\text{nor } \bigl(y\equiv 1 \ (\mathrm{mod}\ 3) \text{ and } \chi_8((y-1)/3)=1\bigr).
+\end{align*}
+For $y\ge 2$ the numbers $(y-1)/2$ (for odd $y$) and $(y-1)/3$ (for
+$y\equiv1\pmod 3$) are exactly the preimages of $y$, so $\chi_8$ obeys the
+rule at every $y\ge 2$ except $y=8$. The true indicator $\chi$ of
+\seqnum{A077477} has $\chi(8)=1$, because $8$ is free; $\chi_8$ differs from
+it by declaring $8$ a non-member and then following the rule.
+
+\begin{lemma}\label{lem:chi8}
+For every $j\ge 2$, put $X=27\cdot 4^{j}$. Then $\chi_8(X-7)=0$ and
+$\chi_8(X-e)=1$ for $e=1,\dots,6$.
+\end{lemma}
+
+\begin{proof}
+Every number below at which we apply the rule is at least $2$ and
+different from $8$, so $\chi_8$ obeys the rule there. Numbers $y\ge 2$ with
+$y\equiv 0,2\pmod 6$ have no preimage and so have label $1$.
+
+\emph{Three chains.} For $k\ge 1$ the number $9\cdot 2^k-1$ is odd and
+$\equiv 2\pmod 3$, so its only preimage is $9\cdot 2^{k-1}-1$, and its label is
+the opposite of that one. Since $\chi_8(8)=0$, we get $\chi_8(9\cdot
+2^k-1)=[k\text{ odd}]$ for all $k\ge 0$. In the same way $3\cdot 2^k-1$ and
+$27\cdot 2^k-1$ descend to the free numbers $2$ and $26$, so
+$\chi_8(3\cdot 2^k-1)=\chi_8(27\cdot 2^k-1)=[k\text{ even}]$.
+
+\emph{The window.} Each item gives the preimages of the number and then its label.
+\begin{itemize}
+\item $X-1=27\cdot 2^{2j}-1$: label $1$ by the chains.
+\item $X-2$: even, $\equiv 1\pmod 3$; only preimage $9\cdot 4^j-1$, label $0$.
+So $\chi_8(X-2)=1$.
+\item $X-3$: odd, $\equiv 0\pmod 3$; only preimage $27\cdot 2^{2j-1}-2$, which is even and
+$\equiv 1\pmod 3$ with only preimage $9\cdot 2^{2j-1}-1$, label $1$. So
+$27\cdot 2^{2j-1}-2$ has label $0$ and $\chi_8(X-3)=1$.
+\item $X-4\equiv 2\pmod 6$ is free, label $1$.
+\item $X-5$: odd, $\equiv 1\pmod 3$; preimages $27\cdot 2^{2j-1}-3$ and
+$9\cdot 4^{j}-2$. The first is odd and $\equiv 0\pmod 3$ with only preimage
+$27\cdot 2^{2j-2}-2$; as $j\ge 2$ this is even and $\equiv 1\pmod 3$ with only
+preimage $9\cdot 4^{j-1}-1$, label $0$; so $27\cdot 2^{2j-2}-2$ has label $1$
+and $27\cdot 2^{2j-1}-3$ has label $0$. The second, $9\cdot 4^j-2$, is even and
+$\equiv 1\pmod 3$ with only preimage $3\cdot 4^j-1$, label $1$; so it has
+label $0$. Both preimages have label $0$, so $\chi_8(X-5)=1$.
+\item $X-6\equiv 0\pmod 6$ is free, label $1$.
+\item $X-7$: odd, $\equiv 2\pmod 3$; only preimage $27\cdot 2^{2j-1}-4$, which is
+even and $\equiv 2\pmod 3$, hence free with label $1$. So $\chi_8(X-7)=0$.
+\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sep}(2)]
+By Lemma~\ref{lem:chi8}, at $n=27\cdot 4^j-7$ the next $n+d$ with label $0$
+has $d\ge 7$, so $\mathrm{GapC}(\chi_8,n)$ fails for every $j\ge 2$. Since
+$\chi_8$ obeys the rule at every $y>8$, it is a ghost, and
+Proposition~\ref{prop:ghost} applies.
+\end{proof}
+
+A computation (Section~\ref{sec:comp}) confirms that below $2\cdot 10^6$
+the labelling $\chi_8$ breaks GapC at $8$ (gap $5$) and at $27\cdot 4^j-7$ for
+$j=2,\dots,8$ (gap $8$), and nowhere else. One changed label at $8$ thus
+produces a violation near $1.7\cdot 10^6$.
+
+The same argument as in part (1) of Theorem~\ref{thm:sep} shows that each of
+the nine gap statements for $S$ in Section~\ref{sec:eleven} is local at
+scale~$1$: the free residue class listed there meets every window of the
+required length above $n$. Only the case of \seqnum{A325496} is formalized.
+The two complement statements of Section~\ref{sec:eleven}
+(\seqnum{A325523} and \seqnum{A325542}) are proved there by applying the rule also at
+a preimage of a number in the window, so this argument does not apply to them at
+scale~$1$, and we make no claim here about their scale.
+
+In the Lean file the rule for this pair is written as
+$\mu(y)=\lnot\bigl(([y \text{ odd}]\wedge\mu((y-1)/2))\vee([y\equiv 1\ (3)]\wedge\mu((y-1)/3))\bigr)$
+with truncated division. For $y\ge 2$ this is the rule of
+Definition~\ref{def:local}; for $y=1$ it refers to $\mu(0)$. The Lean
+definition of locality at scale $K$ therefore differs from
+Definition~\ref{def:local} only when $n<K$, so the two notions agree.
+
+\subsection{Where the ghost sits, and the lemma it suggests}
+
+The proof of Lemma~\ref{lem:chi8} runs along chains such as
+$9\cdot 2^k-1$, on which each number has a single preimage. For the true
+set the corresponding statement is the instance of Lemma~\ref{lem:chain}
+for \seqnum{A077477}: for $x\equiv 5\pmod 6$, $x\in S$ if and only if
+$v_2(x+1)$ is even. The chain $x\mapsto (x-1)/2$ moves towards $-1$, the fixed
+point of $y\mapsto 2y+1$, and its length $v_2(x+1)-1$ is unbounded. An argument
+that unfolds the rule a bounded number of times sees only a bounded part of
+such a chain, so it cannot know the parity at its end. The ghost $\chi_8$
+uses exactly this freedom. Adding the valuation lemma as a known fact
+removes it, and with it the statement about \seqnum{A325497} follows from a
+case split (Section~\ref{sec:five}).
+
+This reading is a heuristic. We used it to find the lemmas of
+Section~\ref{sec:five}; it does not prove them.
+
+\subsection{A test for ghosts}\label{sec:test}
+
+A cheap test suggests whether a statement has a ghost. Replace the labels
+of $1,\dots,40$ by random bits, follow the rule above $40$, and ask whether the
+gap statement fails at some $n$ in $(150{,}000,\,300{,}000]$. The labelling
+obeys the rule at every $y>40$, so a failure exhibits one labelling that
+obeys the rule far below $n$ and still breaks $\Phi$ at $n$. This is evidence
+of a ghost, not a proof: a ghost must fail infinitely often. Table~\ref{tab:test}
+gives the number of failing runs out of $20$ (script \texttt{recheck.py},
+Section~\ref{sec:comp}).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{p{4.6cm}p{6.2cm}p{3.2cm}}
+\toprule
+Group & Statements & Runs out of $20$ with a failure\\
+\midrule
+Residue case split (Section~\ref{sec:eleven}) & the eleven & $0$ each\\
+One valuation lemma (Section~\ref{sec:five}) & \seqnum{A325445}, \seqnum{A325497}, \seqnum{A325527}, \seqnum{A325529}, \seqnum{A325531} & $14$, $10$, $10$, $17$, $16$\\
+Bases $2$ and $3$ together (Section~\ref{sec:last}) & \seqnum{A325494}, \seqnum{A325495}, \seqnum{A325532}, \seqnum{A325533} & $20$ each\\
+The floor map (Section~\ref{sec:last}) & \seqnum{A325519} & $3$\\
+\bottomrule
+\end{tabular}
+\caption{The corruption test with random seed $881$.}
+\label{tab:test}
+\end{table}
+
+In this run the test separates the eleven statements that a residue case
+split had proved from the ten it had not, and it takes seconds. It finds
+violations below a fixed bound and proves nothing about locality. An earlier run of the
+same test with other random seeds, made before the proofs in
+Sections~\ref{sec:five} and~\ref{sec:last}, gave $15$, $13$, $11$, $14$ and $9$
+for the second group, $20$ each for the third, and $0$ for \seqnum{A325519};
+so for \seqnum{A325519} the test is not reliable at this size. The proof of
+\seqnum{A325519} in Section~\ref{sec:last} uses the relation
+$x\in S\iff 3x\in S$, which links numbers of very different size, in line
+with a ghost there.
+
+\subsection{Related notions}
+
+In $k$-induction for program verification the inductive step works with an
+over-approximation of the reachable states, and Gadelha et
+al.~\cite{GMSCN} use the counterexamples produced by that step to derive new
+properties. A ghost plays a similar role for a residue case split: a labelling
+that meets every constraint the split can see but is not the true set. Bilu et
+al.~\cite{BLNOPW} give an algorithm for the Skolem problem for simple linear
+recurrence sequences that outputs a certificate that no further zeros exist;
+its termination is proved assuming two conjectures, one of which is the Skolem
+conjecture, also called the exponential local-global principle.
+Dhiman and Pandey, in the first version of~\cite{DP}, use the word ghost for a $2$-adic solution of the
+Collatz cycle equation that satisfies all local parity constraints. We have not
+searched the literature systematically for the notion of
+Definition~\ref{def:local}.
+
+\section{Eleven statements from free residue classes}\label{sec:eleven}
+
+\begin{lemma}\label{lem:free}
+Let $x\ge 2$.
+\begin{enumerate}
+\item If $x$ is odd, then $x\ne 2y$; if $x$ is even, then $x\ne 2y\pm1$.
+\item If $x\not\equiv 0\pmod 3$, then $x\ne 3y$; if $x\not\equiv c\pmod 3$, then
+$x\ne 3y+c$ for $c\in\{1,-1,-2,2\}$.
+\item If $x\equiv 2\pmod 3$, then $x\ne\floor{3y/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts (1) and (2) are immediate. For (3), $\floor{3(2t)/2}=3t$ and
+$\floor{3(2t+1)/2}=3t+1$.
+\end{proof}
+
+Combining Lemma~\ref{lem:free} with (F1) gives a set of residue classes that
+lie entirely in $S$. Table~\ref{tab:free} lists them for the nine statements
+about $S$ proved in this section, together with the largest distance between
+cyclically consecutive free residues.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llllll}
+\toprule
+Statement & $f$, $g$ & free classes & modulus & largest cyclic distance & $D$\\
+\midrule
+\seqnum{A325444} & $2y$, $3y+1$ & $3,5$ & $6$ & $4$ & $\{1,\dots,4\}$\\
+\seqnum{A325496} & $2y+1$, $3y+1$ & $0,2$ & $6$ & $4$ & $\{1,\dots,4\}$\\
+\seqnum{A325518} & $2y$, $\floor{3y/2}$ & $5$ & $6$ & $6$ & $\{1,\dots,6\}$\\
+\seqnum{A325520} & $2y+1$, $\floor{3y/2}$ & $2$ & $6$ & $6$ & $\{1,\dots,6\}$\\
+\seqnum{A325522} & $3y$, $\floor{3y/2}$ & $2$ & $3$ & $3$ & $\{1,2,3\}$\\
+\seqnum{A325526} & $2y$, $3y-1$ & $1,3$ & $6$ & $4$ & $\{1,\dots,4\}$\\
+\seqnum{A325528} & $2y$, $3y-2$ & $3,5$ & $6$ & $4$ & $\{1,\dots,4\}$\\
+\seqnum{A325530} & $2y-1$, $3y-1$ & $0,4$ & $6$ & $4$ & $\{1,\dots,4\}$\\
+\seqnum{A325541} & $2y+1$, $3y+2$ & $0,4$ & $6$ & $4$ & $\{1,\dots,4\}$\\
+\bottomrule
+\end{tabular}
+\caption{Free residue classes. Every $x\ge 2$ in a listed class has no
+preimage, so it lies in $S$.}
+\label{tab:free}
+\end{table}
+
+\begin{theorem}\label{thm:eleven-S}
+For each row of Table~\ref{tab:free}, every gap of $S$ lies in $D$.
+\end{theorem}
+
+\begin{proof}
+Let $m=\max D$, which equals the largest cyclic distance in the row. For
+every $x\in S$, the numbers $x+1,\dots,x+m$ contain a member of a free
+class, and that member is at least $2$, so it lies in $S$. Hence the gap
+after $x$ is at most $m$, and $D=\{1,\dots,m\}$.
+\end{proof}
+
+The two remaining statements of this section concern complements. Here
+(F2) is used: if $y$ is free, then $f(y)$ and $g(y)$ lie in $\nm$ whenever
+they exceed $y$.
+
+\begin{theorem}[\seqnum{A325523}]\label{thm:523}
+For $(f,g)=(3y,\floor{3y/2})$, every gap of $\nm$ lies in $\{1,2,3,5\}$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:free}, every $x\equiv 2\pmod 3$ lies in $S$. Applying
+(F2) to free numbers $y$:
+$y=3k+2$ gives $3y=9k+6$; $y=6j+2$ gives $\floor{3y/2}=9j+3$; $y=6j+5$
+gives $\floor{3y/2}=9j+7$. Each image exceeds $y$. So every $x\equiv 3,6,7\pmod 9$
+lies in $\nm$, and no $x\equiv 2,5,8\pmod 9$ does. Let $x\in\nm$; then
+$x\equiv 0,1,3,4,6$ or $7\pmod 9$.
+\begin{itemize}
+\item $x\equiv 0$ or $3$: $x+3\equiv 3$ or $6$ lies in $\nm$, so the gap is at most $3$.
+\item $x\equiv 1$ or $4$: $x+1\equiv 2$ or $5$ lies in $S$ and $x+2\equiv 3$ or
+$6$ lies in $\nm$, so the gap is $2$.
+\item $x\equiv 6$: $x+1\equiv 7$ lies in $\nm$, so the gap is $1$.
+\item $x\equiv 7$: $x+1\equiv 8$ and $x+4\equiv 2$ lie in $S$ and $x+5\equiv
+3$ lies in $\nm$, so the gap is $2$, $3$ or $5$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[\seqnum{A325542}]\label{thm:542}
+For $(f,g)=(2y+1,3y+2)$, every gap of $\nm$ lies in $\{1,\dots,7\}$.
+\end{theorem}
+
+\begin{proof}
+The free classes are $0,4\pmod 6$. Applying (F2) to free $y$:
+$2(6j)+1=12j+1$ ($j\ge 1$), $2(6j+4)+1=12j+9$, $3(6j)+2=18j+2$ ($j\ge 1$) and
+$3(6j+4)+2=18j+14$. Modulo $36$ these cover every $x\ge 3$ with
+\[
+x \bmod 36 \in R=\{1,2,9,13,14,20,21,25,32,33\}.
+\]
+(The excluded small values are $x=1$ and $x=2$, which lie in $S$; every other
+$x$ in these classes is reached with $j$ in the stated range.) The cyclic
+distances between consecutive elements of $R$ are $1,7,4,1,6,1,4,7,1,4$, all
+at most $7$. If $x\in\nm$, then $x\ge 3$, and the least number greater than
+$x$ with residue in $R$ is at most $x+7$ and is at least $4$, so it lies in
+$\nm$.
+\end{proof}
+
+\section{Five statements that need one valuation lemma}\label{sec:five}
+
+The five complement statements \seqnum{A325445}, \seqnum{A325497},
+\seqnum{A325527}, \seqnum{A325529}, \seqnum{A325531} use three ingredients:
+free classes in $S$ (Lemma~\ref{lem:free}), forced classes in $\nm$ (images of
+free numbers, by (F2)), and the instances of Lemma~\ref{lem:chain} in
+Table~\ref{tab:chains}. Four of the five have $D=\{1,2,3,4,6\}$; for them we use
+the following criterion.
+
+\begin{lemma}\label{lem:crit}
+Let $x\in\nm$. Suppose that either $x+e\in\nm$ for some $1\le e\le 4$, or
+$x+5\in S$ and $x+6\in\nm$. Then the gap after $x$ in $\nm$ lies in
+$\{1,2,3,4,6\}$.
+\end{lemma}
+
+The proof is immediate. In the tables below, an entry ``$e$: reason'' in the row
+for a residue $r$ means that for every $x\in\nm$ with $x\equiv r$ the number
+$x+e$ lies in $\nm$ for the stated reason, and when $e=6$ also $x+5\in S$.
+Residues not listed contain no element of $\nm$, because they are free.
+Each forced class $x\equiv a\pmod{12}$ or $\pmod{18}$ below is the image of a
+free class, and every positive $x$ in it is such an image of a smaller
+number, except where a lower bound is stated; the witnesses always satisfy
+the bound.
+
+\subsection{\seqnum{A325445}: $(f,g)=(2y,3y+1)$, $D=\{1,2,3,4,6\}$}
+
+Free: $3,5\pmod 6$. Forced in $\nm$: $2y$ for free $y$ gives $6,10\pmod{12}$;
+$3y+1$ gives $10,16\pmod{18}$. Valuation (Table~\ref{tab:chains}): for
+$x\equiv 0\pmod 6$, $x\in S\iff v_2(x)$ is even.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+$x\bmod 12$ & witness\\
+\midrule
+$0$ & $6$: $x+6\equiv 6\pmod{12}$; $x+5\equiv 5$ is free\\
+$1$ & $1$: see below\\
+$2$, $4$, $6$ & $4$, $2$, $4$: $x+e\equiv 6$, $6$, $10\pmod{12}$\\
+$7$, $8$ & $3$, $2$: $x+e\equiv 10\pmod{12}$\\
+$10$ & see below\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{$x=12m+1\in\nm$.} Here $m\ge 1$, since $1\in S$. The number $x$ is odd and
+$\equiv 1\pmod 3$, so its only preimage is $4m$, and $x\notin S$ gives $4m\in S$.
+Since $4m=f(2m)$ and $2m<4m$, (F2) gives $2m\notin S$. The number $6m+1$ is odd and
+$\equiv 1\pmod 3$ with only preimage $2m$, so $6m+1\in S$. Hence
+$x+1=12m+2=f(6m+1)\in\nm$.
+
+\emph{$x\equiv 10\pmod{12}$.} Split modulo $36$. If $x\equiv 10$ or $22\pmod{36}$,
+then $x+6\equiv 16$ or $28\pmod{36}$, that is, $\equiv 16$ or $10\pmod{18}$,
+lies in $\nm$, and $x+5\equiv 15$ or $27\pmod{36}$ is free. If $x=36k+34$:
+when $v_2(k+1)$ is odd, $x+2=36(k+1)$ has $v_2=2+v_2(k+1)$ odd, so
+$x+2\in\nm$; when $v_2(k+1)$ is even, $18k+19$ is odd and $\equiv 1\pmod 3$ with
+only preimage $6(k+1)$, which has $v_2=1+v_2(k+1)$ odd and so lies in $\nm$;
+hence $18k+19\in S$ and $x+4=f(18k+19)\in\nm$.
+
+\subsection{\seqnum{A325527}: $(f,g)=(2y,3y-1)$, $D=\{1,2,3,4,6\}$}
+
+Free: $1,3\pmod 6$. Forced: $2y$ gives $2,6\pmod{12}$; $3y-1$ gives $2,8\pmod{18}$.
+Valuation: for $x\equiv 0\pmod 6$, $x\in S\iff v_2(x)$ is even.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+$x\bmod 12$ & witness\\
+\midrule
+$0$, $4$, $5$ & $2$, $2$, $1$: $x+e\equiv 2$, $6$, $6\pmod{12}$\\
+$2$ & $4$: $x+4\equiv 6\pmod{12}$\\
+$8$ & $6$: $x+6\equiv 2\pmod{12}$; $x+5\equiv 1$ is free\\
+$10$, $11$ & $4$, $3$: $x+e\equiv 2\pmod{12}$\\
+$6$ & see below\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{$x=12m+6$.} If $m\equiv 0$ or $1\pmod 3$, then $4m+3$ is odd and
+$\equiv 0$ or $1\pmod 3$, hence free, and $x+2=12m+8=g(4m+3)\in\nm$.
+If $m\equiv 2\pmod 3$, then $x=36k+30$. When $v_2(k+1)$ is even, $18k+17$ is odd
+and $\equiv 2\pmod 3$ with only preimage $6(k+1)$, which lies in $\nm$ since
+$v_2(6(k+1))$ is odd; so $18k+17\in S$ and $x+4=f(18k+17)\in\nm$. When
+$v_2(k+1)$ is odd, $x+6=36(k+1)$ has odd $v_2$ and lies in $\nm$, and
+$x+5=36k+35$ is odd and $\equiv 2\pmod 3$ with only preimage $12(k+1)$, which
+has odd $v_2$ and lies in $\nm$; so $x+5\in S$.
+
+\subsection{\seqnum{A325497}: $(f,g)=(2y+1,3y+1)$, $D=\{1,2,3,4,6\}$}
+
+Free: $0,2\pmod 6$. Forced: $2y+1$ gives $1\pmod{12}$ (for $x\ge 13$) and
+$5\pmod{12}$. Valuation: for $x\equiv 5\pmod 6$, $x\in S\iff v_2(x+1)$ is even.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+$x\bmod 12$ & witness\\
+\midrule
+$1$, $3$, $4$ & $4$, $2$, $1$: $x+e\equiv 5\pmod{12}$\\
+$7$ & $6$: $x+6\equiv 1\pmod{12}$ and $x+6\ge 13$; $x+5\equiv 0$ is free\\
+$9$, $10$, $11$ & $4$, $3$, $2$: $x+e\equiv 1\pmod{12}$ and $x+e\ge 13$\\
+$5$ & see below\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{$x=12m+5$.} If $m\equiv 0$ or $1\pmod 3$, then $4m+2\equiv 2$ or
+$0\pmod 6$ is free and $x+2=12m+7=g(4m+2)\in\nm$. If $m\equiv 2\pmod 3$, then
+$x=36k+29$. When $v_2(k+1)$ is even, $18k+16$ is even and $\equiv 1\pmod 3$ with
+only preimage $6k+5$, which lies in $\nm$ since $v_2(6k+6)$ is odd; so
+$18k+16\in S$ and $x+4=f(18k+16)\in\nm$. When $v_2(k+1)$ is odd, $x+6=36k+35$
+lies in $\nm$ because $v_2(36k+36)=2+v_2(k+1)$ is odd, and $x+5=36k+34$ is even and
+$\equiv 1\pmod 3$ with only preimage $12k+11$, which lies in $\nm$ since
+$v_2(12k+12)$ is odd; so $x+5\in S$.
+
+\subsection{\seqnum{A325531}: $(f,g)=(2y-1,3y-1)$, $D=\{1,2,3,4,6\}$}
+
+Free: $0,4\pmod 6$. Forced: $2y-1$ gives $11\pmod{12}$ (for $x\ge 11$) and
+$7\pmod{12}$; $3y-1$ gives $17\pmod{18}$ (for $x\ge 17$) and $11\pmod{18}$.
+Valuation: for $x\equiv 1\pmod 6$, $x\ge 7$, $x\in S\iff v_2(x-1)$ is even.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+$x\bmod 12$ & witness\\
+\midrule
+$1$ & $6$: $x+6\equiv 7\pmod{12}$; $x+5\equiv 6$ is free\\
+$3$, $5$ & $4$, $2$: $x+e\equiv 7\pmod{12}$\\
+$7$, $8$, $9$ & $4$, $3$, $2$: $x+e\equiv 11\pmod{12}$\\
+$2$, $11$ & see below\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{$x=12m+2\in\nm$.} For $m=0$, the elements of $\nm$ begin $2,5,7$, so the
+gap after $2$ is $3$. Let $m\ge 1$. The number $x$ is even and $\equiv 2\pmod 3$,
+so its only preimage is $4m+1$, which therefore lies in $S$. Since
+$4m+1=f(2m+1)$ and $2m+1<4m+1$, we get $2m+1\notin S$. The number $6m+2$ is
+even and $\equiv 2\pmod 3$ with only preimage $2m+1$, so $6m+2\in S$, and
+$x+1=12m+3=f(6m+2)\in\nm$.
+
+\emph{$x\equiv 11\pmod{12}$.} If $x\equiv 11$ or $23\pmod{36}$, then
+$x+6\equiv 17$ or $29\pmod{36}$, that is $\equiv 17$ or $11\pmod{18}$, lies in
+$\nm$, and $x+5\equiv 16$ or $28\pmod{36}$ is free. If $x=36k+35$: when
+$v_2(k+1)$ is odd, $x+2=36k+37\equiv 1\pmod 6$ lies in $\nm$ because
+$v_2(36k+36)=2+v_2(k+1)$ is odd; when $v_2(k+1)$ is even, $18k+20$ is even and $\equiv 2\pmod 3$
+with only preimage $6k+7$, which lies in $\nm$ since $v_2(6k+6)$ is odd; so
+$18k+20\in S$ and $x+4=f(18k+20)\in\nm$.
+
+\subsection{\seqnum{A325529}: $(f,g)=(2y,3y-2)$, $D=\{1,\dots,5\}$}
+
+Free: $3,5\pmod 6$. Forced: $2y$ gives $6,10\pmod{12}$; $3y-2$ gives
+$7,13\pmod{18}$. Valuations: for $x\equiv 0\pmod 6$, $x\in S\iff v_2(x)$ is
+even; for $x\equiv 1\pmod 6$, $x\ge 7$, $x\in S\iff v_3(x-1)$ is even. Here it is
+enough to find an element of $\nm$ among $x+1,\dots,x+5$.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+$x\bmod 12$ & witness\\
+\midrule
+$1$, $2$, $4$ & $5$, $4$, $2$: $x+e\equiv 6\pmod{12}$\\
+$6$, $7$, $8$ & $4$, $3$, $2$: $x+e\equiv 10\pmod{12}$\\
+$0$, $10$ & see below\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{$x=12m$, $m\ge 1$.} If $v_3(m)$ is even, then $x+1\equiv 1\pmod 6$ has
+$v_3(x)=1+v_3(m)$ odd and lies in $\nm$. If $v_3(m)$ is odd, then $6m+1$ has
+$v_3(6m)=1+v_3(m)$ even, so $6m+1\in S$ and $x+2=f(6m+1)\in\nm$.
+
+\emph{$x\equiv 10\pmod{12}$.} If $x\equiv 10$ or $22\pmod{36}$, then
+$x+3\equiv 13$ or $25\pmod{36}$, that is $\equiv 13$ or $7\pmod{18}$, lies in $\nm$.
+If $x=36k+34$: when $v_3(k+1)$ is odd, $x+3=36k+37$ has $v_3(36k+36)$ odd and
+lies in $\nm$; when $v_3(k+1)$ is even, $18k+19$ has $v_3(18k+18)$ even, so it
+lies in $S$, and $x+4=f(18k+19)\in\nm$.
+
+\begin{theorem}\label{thm:five}
+The statements \seqnum{A325445}, \seqnum{A325497}, \seqnum{A325527},
+\seqnum{A325529} and \seqnum{A325531} hold: every gap of $\nm$ lies in the set
+$D$ given in Table~\ref{tab:main}.
+\end{theorem}
+
+\begin{proof}
+For \seqnum{A325529} every $x\in\nm$ has an element of $\nm$ among
+$x+1,\dots,x+5$, by the table and the two special cases. For the other four,
+every $x\in\nm$ satisfies the hypothesis of Lemma~\ref{lem:crit}, with the
+single exception $x=2$ for \seqnum{A325531}, where the gap is $3$.
+\end{proof}
+
+The Lean proofs use the same three ingredients but a different case split:
+for $x\ge 60$ they split on $x$ modulo $12$ and then modulo $36$, with one
+witness per class closed by the \texttt{omega} decision procedure, and they
+check $x<60$ by computation.
+
+\section{Five statements that need a description of the set}\label{sec:last}
+
+\subsection{The pairs $(3y,2y+1)$ and $(2y-1,3y)$}
+
+For $(f,g)=(3y,2y+1)$, the preimages of $x$ are $x/3$ when $3\mid x$, and
+$(x-1)/2$ when $x\ge 3$ is odd.
+
+\begin{lemma}\label{lem:A}
+For $(f,g)=(3y,2y+1)$ (the set \seqnum{A325419}) and $x\ge 2$:
+\begin{enumerate}
+\item if $x\equiv 2,4\pmod 6$, then $x\in S$;
+\item if $x\equiv 0\pmod 6$, then $x\in S\iff v_3(x)$ is even;
+\item if $x\equiv 5\pmod 6$, then $x\in S\iff v_2(x+1)$ is even;
+\item if $x\equiv 3\pmod 6$, then $x\notin S$;
+\item if $x\equiv 7\pmod{12}$, then $x\in S$;
+\item if $x\equiv 1\pmod{12}$ and $x\ge 13$, then $x\in S\iff v_3(x-1)$ is odd.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (1) is Lemma~\ref{lem:free}; parts (2) and (3) are rows of
+Table~\ref{tab:chains}. We prove (4), (5) and (6) together by strong induction
+on $x$.
+
+(5) and (6): let $x=6j+1$ with $j\ge 1$. It is odd and prime to $3$, so its only
+preimage is $3j$. If $j$ is odd, $3j\equiv 3\pmod 6$ is not in $S$ by (4) for
+the smaller number $3j$, so $x\in S$; this is the case $x\equiv 7\pmod{12}$. If
+$j$ is even, $3j\equiv 0\pmod 6$ and $3j\ge 6$, so $3j\in S\iff v_3(3j)$ is
+even, and $v_3(3j)=v_3(6j)=v_3(x-1)$. By (F3), $x\in S\iff v_3(x-1)$ is odd.
+
+(4): let $x=6k+3$. Its preimages are $2k+1$ and $3k+1$, and it suffices that
+one of them lies in $S$.
+If $k=0$, the preimage $1$ lies in $S$. If $k$ is odd, $3k+1\equiv 4\pmod 6$
+lies in $S$. If $k=2j$ with $j$ odd, $3k+1=6j+1\equiv 7\pmod{12}$ lies in $S$ by
+(5). If $k=4i$ with $i\ge 1$, then $3k+1=12i+1\ge 13$ lies in $S$ if
+$v_3(12i)$ is odd, by (6). Otherwise $v_3(12i)=1+v_3(i)$ is even, so $3\mid i$;
+write $i=3t$. Then $v_3(36t)=2+v_3(t)$ is even, so $v_3(t)$ is even. The other
+preimage $2k+1=24t+1\equiv 1\pmod{12}$ is at least $25$, and $v_3(24t)=1+v_3(t)$
+is odd, so $2k+1\in S$ by (6).
+\end{proof}
+
+\begin{corollary}\label{cor:A}
+Let $n\equiv 0\pmod 6$, $n\ge 6$, for the pair $(3y,2y+1)$.
+\begin{enumerate}
+\item If $v_3(n)$ is odd, then $n+1\in S$.
+\item The numbers $n-1$, $n$, $n+1$ are not all in $S$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) If $n+1\equiv 7\pmod{12}$, use Lemma~\ref{lem:A}(5). Otherwise
+$n+1\equiv 1\pmod{12}$, $n+1\ge 13$, and $v_3(n)$ is odd, so Lemma~\ref{lem:A}(6)
+applies. (2) If $n\in S$, then $v_3(n)$ is even. If $n-1\in S$, then
+$v_2(n)$ is even by Lemma~\ref{lem:A}(3); as $n$ is even, $4\mid n$ and
+$n+1\equiv 1\pmod{12}$. Then $n+1\in S$ would need $v_3(n)$ odd.
+\end{proof}
+
+\begin{theorem}[\seqnum{A325494}, \seqnum{A325495}]\label{thm:A}
+For $(f,g)=(3y,2y+1)$, every gap of $S$ lies in $\{1,2,3\}$, and every gap of
+$\nm$ lies in $\{1,2,3,4\}$.
+\end{theorem}
+
+\begin{proof}
+The set $S$ contains $1$, $2$ and every $x\equiv 2,4\pmod 6$. For $k\ge 0$ put
+$n=6k+6$. If $v_3(n)$ is even then $n\in S$; otherwise $n+1\in S$ by
+Corollary~\ref{cor:A}(1). Either way one of $6k+5$, $6k+6$, $6k+7$ is in $S$,
+which cuts the stretch from $6k+4$ to $6k+8$ into gaps of at most $3$. All
+other gaps of $S$ are at most $2$.
+
+The complement contains every $x\equiv 3\pmod 6$, and its least element is
+$3$. Between $6k+3$ and $6k+9$ the numbers $6k+4$ and $6k+8$ lie in $S$. By
+Corollary~\ref{cor:A}(2), one of $6k+5$, $6k+6$, $6k+7$ lies in $\nm$, so the
+gaps of $\nm$ between $6k+3$ and $6k+9$ are at most $4$.
+\end{proof}
+
+The pair $(2y-1,3y)$ (the set \seqnum{A325442}) is the mirror image. Its
+preimages of $x$ are $x/3$ when $3\mid x$, and $(x+1)/2$ when $x\ge 3$ is odd.
+
+\begin{lemma}\label{lem:B}
+For $(f,g)=(2y-1,3y)$ and $x\ge 2$:
+\begin{enumerate}
+\item if $x\equiv 2,4\pmod 6$, then $x\in S$;
+\item if $x\equiv 0\pmod 6$, then $x\in S\iff v_3(x)$ is even;
+\item if $x\equiv 1\pmod 6$ and $x\ge 7$, then $x\in S\iff v_2(x-1)$ is even;
+\item if $x\equiv 3\pmod 6$, then $x\notin S$;
+\item if $x\equiv 5\pmod{12}$, then $x\in S$;
+\item if $x\equiv 11\pmod{12}$, then $x\in S\iff v_3(x+1)$ is odd.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (1) is Lemma~\ref{lem:free}; parts (2) and (3) are rows of
+Table~\ref{tab:chains}. We prove (4), (5) and (6) together by strong induction
+on $x$.
+
+(5) and (6): let $x=6j+5$, $j\ge 0$. It is odd and prime to $3$, so its only
+preimage is $3j+3$. If $j$ is even, $3j+3\equiv 3\pmod 6$ is not in $S$ by (4)
+for the smaller number $3j+3$, so $x\in S$; this is the case
+$x\equiv 5\pmod{12}$. If $j$ is odd, $3j+3\equiv 0\pmod 6$ and $3j+3\ge 6$, so
+$3j+3\in S\iff v_3(3j+3)$ is even, and $v_3(3j+3)=v_3(6j+6)=v_3(x+1)$. By (F3),
+$x\in S\iff v_3(x+1)$ is odd.
+
+(4): let $x=6k+3$, with preimages $2k+1$ and $3k+2$; it suffices that one of
+them lies in $S$. If $k$ is even,
+$3k+2\equiv 2\pmod 6$ lies in $S$. If $k=2j+1$ with $j$ even, $3k+2=6j+5\equiv
+5\pmod{12}$ lies in $S$. If $k=4i+3$, then $3k+2=12i+11$ lies in $S$ if
+$v_3(12i+12)$ is odd. Otherwise $1+v_3(i+1)$ is even, so $i+1=3t$, and
+$v_3(36t)=2+v_3(t)$ even gives $v_3(t)$ even. The other preimage
+$2k+1=24t-1\equiv 11\pmod{12}$ has $v_3(24t)=1+v_3(t)$ odd, so it lies in $S$.
+\end{proof}
+
+\begin{corollary}\label{cor:B}
+Let $n\equiv 0\pmod 6$, $n\ge 6$, for the pair $(2y-1,3y)$.
+\begin{enumerate}
+\item If $v_3(n)$ is odd, then $n-1\in S$.
+\item The numbers $n-1$, $n$, $n+1$ are not all in $S$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) $n-1\equiv 5$ or $11\pmod{12}$; use Lemma~\ref{lem:B}(5) or (6).
+(2) If $n\in S$ then $v_3(n)$ is even. If $n+1\in S$ then $v_2(n)$ is even by
+Lemma~\ref{lem:B}(3); as $n$ is even, $4\mid n$ and $n-1\equiv 11\pmod{12}$, and then
+$n-1\in S$ would need $v_3(n)$ odd.
+\end{proof}
+
+\begin{theorem}[\seqnum{A325532}, \seqnum{A325533}]\label{thm:B}
+For $(f,g)=(2y-1,3y)$, every gap of $S$ lies in $\{1,2,3\}$, and every gap of
+$\nm$ lies in $\{1,2,3,4\}$.
+\end{theorem}
+
+\begin{proof}
+The set $S$ contains $1$, $2$ and every $x\equiv 2,4\pmod 6$. For $k\ge 0$ put
+$n=6k+6$. If $v_3(n)$ is even then $n\in S$ by Lemma~\ref{lem:B}(2); otherwise
+$n-1\in S$ by Corollary~\ref{cor:B}(1). Either way one of $6k+5$, $6k+6$ is in
+$S$, which cuts the stretch from $6k+4$ to $6k+8$ into gaps of at most $3$. All
+other gaps of $S$ are at most $2$.
+
+The complement contains every $x\equiv 3\pmod 6$ by Lemma~\ref{lem:B}(4), and
+its least element is $3$. For $k\ge 0$, between $6k+3$ and $6k+9$ the numbers
+$6k+4$ and $6k+8$ lie in $S$. By Corollary~\ref{cor:B}(2) with $n=6k+6$, one of
+$6k+5$, $6k+6$, $6k+7$ lies in $\nm$, so the gaps of $\nm$ between $6k+3$ and
+$6k+9$ are at most $4$.
+\end{proof}
+
+\subsection{The pair $(2y,\floor{3y/2})$}
+
+For $(f,g)=(2y,\floor{3y/2})$ (the set \seqnum{A325425}) the preimages of $x$
+are $x/2$ when $x$ is even, $2x/3$ when $3\mid x$, and $(2x+1)/3$ when
+$x\equiv 1\pmod 3$ and $x>1$. Write $P(x)$ for $[x\in S]$.
+
+\begin{lemma}\label{lem:C}
+For $(f,g)=(2y,\floor{3y/2})$, with $x$ ranging over $\N_+$ unless stated
+otherwise:
+\begin{enumerate}
+\item[(C1)] every $x\equiv 5\pmod 6$ lies in $S$;
+\item[(C2)] for every $x\in\N$, $x\in S\iff 3x\in S$;
+\item[(C3)] every $x$ with $x\equiv 7\pmod 9$, $x\equiv 10\pmod{12}$ or
+$x\equiv 30\pmod{36}$ lies in $\nm$;
+\item[(C4)] every $x\equiv 10\pmod{18}$ lies in $\nm$;
+\item[(C5)] every $x\equiv 16\pmod{24}$ lies in $\nm$;
+\item[(C6)] for every $c\ge 0$ and every even $M\ge 2$,
+$P(1+3^cM)=P(1+2^cM)\oplus[c \text{ odd}]$;
+\item[(C7)] there is no $k\ge 1$ with $4k\in S$, $8k+1\notin S$ and $9k+1\in S$;
+\item[(C8)] for every $k\ge 1$, the numbers $36k$, $36k+3$, $36k+4$ are not all
+in $S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(C1) is Lemma~\ref{lem:free}.
+
+(C2) Strong induction on $x$; $x=0$ is clear. If $x\in S$, the preimages of
+$3x$ are $2x$, and $3x/2$ when $x$ is even. Now $2x=f(x)\notin S$, and for even
+$x$, $3x/2=g(x)\notin S$, both by (F2). So $3x\in S$. If $x\notin S$ with $x\ge 1$,
+some preimage $p$ of $x$ lies in $S$. If $x=2p$, then $3p\in S$ by induction
+and $3x=f(3p)\notin S$. If $x=3t$ and $p=2t$, then $6t\in S$ by induction and
+$3x=9t=g(6t)\notin S$. If $x=3t+1$ and $p=2t+1$, then $2x\equiv 2\pmod 3$ has
+the single preimage $x\notin S$, so $2x\in S$ and $3x=g(2x)\notin S$.
+
+(C3) $9s+7$ has the preimage $6s+5$, which lies in $S$ by (C1).
+$12s+10=f(6s+5)$. And $36s+30=3(12s+10)$, so (C2) applies.
+
+(C4) First, every $x\equiv 14\pmod{18}$ lies in $S$: such $x$ is
+$\equiv 2\pmod 3$, so its only preimage is $x/2\equiv 7\pmod 9$, which lies in
+$\nm$ by (C3). Now let $x=18s+10$. Its preimage $9s+5$ is $\equiv 5\pmod 6$ if
+$s$ is even, and $\equiv 14\pmod{18}$ if $s$ is odd; in both cases it lies in $S$.
+
+(C5) Let $x=24s+16$. Its preimages are $12s+8$ and $16s+11$. As $12s+8\equiv
+2\pmod 3$, its only preimage is $6s+4$, so $P(12s+8)=1-P(6s+4)$; and $6s+4$ has
+the preimages $3s+2$ and $4s+3$. If $s$ is odd, $3s+2\equiv 5\pmod 6$ lies in
+$S$, so $6s+4\notin S$, $12s+8\in S$ and $x\notin S$. If $s=2r$ with
+$r\equiv 0\pmod 3$, then $16s+11\equiv 5\pmod 6$ lies in $S$, so $x\notin S$. If $s=2r$ with
+$r\equiv 1\pmod 3$, then $4s+3\equiv 5\pmod 6$ lies in $S$, and as before
+$x\notin S$. If $s=2r$ with $r=3q+2$, then $3s+2=18q+14\in S$ by the first step
+of (C4), and again $x\notin S$.
+
+(C6) Induct on $c$; $c=0$ is trivial. For $c\ge 1$, $x=1+3^cM$ is odd and
+$\equiv 1\pmod 3$, so its only preimage is $(2x+1)/3=1+3^{c-1}(2M)$. Hence
+$P(1+3^cM)=1-P(1+3^{c-1}\cdot 2M)$, and the induction hypothesis for $c-1$ and
+the even number $2M$ gives $P(1+3^{c-1}\cdot2M)=P(1+2^{c}M)\oplus[c-1\text{ odd}]$.
+Together, $P(1+3^cM)=P(1+2^cM)\oplus[c-1\text{ odd}]\oplus 1=P(1+2^cM)\oplus[c\text{ odd}]$.
+
+(C7) Suppose $k\ge 1$ is such a number.
+\begin{enumerate}
+\item $k$ is even: for odd $k$, $9k+1\equiv 10\pmod{18}$ lies in $\nm$ by (C4).
+\item $4k+1\in S$: the number $6k+1$ is a preimage of $9k+1\in S$, so
+$6k+1\notin S$; and $6k+1$ is odd and $\equiv 1\pmod 3$ with only preimage
+$4k+1$.
+\item Write $k=3^bu$ with $3\nmid u$. Then $u$ is even and $4u\in S$ by (C2).
+If $u\equiv 1\pmod 3$, then $4u\equiv 16\pmod{24}$, against (C5). So
+$u\equiv 2\pmod 3$.
+\item By (C6) with $M=4u$ and $M=8u$ and $c=b$:
+$P(4k+1)=P(1+2^{b+2}u)\oplus[b\text{ odd}]$ and
+$P(8k+1)=P(1+2^{b+3}u)\oplus[b\text{ odd}]$.
+If $b$ is even, $2^{b+3}u\equiv 2\cdot 2\equiv 1\pmod 3$, so $1+2^{b+3}u\equiv
+5\pmod 6$ lies in $S$ and $P(8k+1)=1$, a contradiction. If $b$ is odd,
+$2^{b+2}u\equiv 1\pmod 3$, so $1+2^{b+2}u\in S$ and $P(4k+1)=1\oplus 1=0$,
+against step 2.
+\end{enumerate}
+
+(C8) By (C2), $P(36k)=P(4k)$ and $P(36k+3)=P(12k+1)$. The number $12k+1$ is odd
+and $\equiv 1\pmod 3$ with only preimage $8k+1$, so $P(36k+3)=1-P(8k+1)$. If
+$36k+4\in S$, its preimage $18k+2$ is not in $S$; as $18k+2\equiv 2\pmod 3$ its
+only preimage is $9k+1$, so $9k+1\in S$. If all three numbers were in $S$ we
+would have $4k\in S$, $8k+1\notin S$, $9k+1\in S$, against (C7).
+\end{proof}
+
+\begin{theorem}[\seqnum{A325519}]\label{thm:C}
+For $(f,g)=(2y,\floor{3y/2})$, every gap of $\nm$ lies in $\{1,\dots,7\}$.
+\end{theorem}
+
+\begin{proof}
+By (C3) and (C4) every $x$ with
+\[
+x\bmod 36\in\{7,10,16,22,25,28,30,34\}
+\]
+lies in $\nm$. Consecutive residues in this list differ by $3,6,6,3,3,2,4$, and
+from $34$ to $43$ by $9$. The least elements of $\nm$ are $2,4,6,7$. Let $x\in\nm$.
+If $x<7$, the gap after $x$ is at most $2$. If $x\ge 7$ and $x$ is not in an
+interval $[36k-2,\,36k+7)$ with $k\ge 1$, the next listed residue after $x$ is
+within $6$. Otherwise, by (C8), there is $c\in\{36k,36k+3,36k+4\}$ in $\nm$.
+If $x<c$ then $c-x\le 6$; if $x\ge c$ then $36k+7-x\le 7$.
+\end{proof}
+
+Membership in this set is not given by a rule on residues: for odd $x$, (C6)
+relates $1+3^cM$ to $1+2^cM$, and following this relation step by step behaves
+like an iteration of Collatz type. We have no closed form for $S$, and the proof
+above does not need one.
+
+\section{Formal verification}\label{sec:lean}
+
+\subsection{Setup}
+
+All Lean files import only \texttt{Mathlib}. They were checked with Lean
+\texttt{v4.35.0-rc2} (commit \texttt{11acb17e}) and Mathlib at tag
+\texttt{v4.35.0-rc2} (commit \texttt{065356127b1d}). The files are in the
+repository~\cite{Repo} at commit
+\texttt{f0c8505810e106b7df39830c7d466a9073f88ef0}, in the folders
+\texttt{conjectures/route2/}, \texttt{frontier/lean/} and
+\texttt{conjectures/kimberling/lean/}. To check a file, create a Lake project
+that requires Mathlib at tag \texttt{v4.35.0-rc2}, fetch the Mathlib cache, place
+the file in the project, and run \texttt{lake env lean <file>.lean}. Each file
+ends with \texttt{\#print axioms} for its main theorem.
+
+On 2026-12-13 we checked all $22$ files (the $21$ statements and the file of
+Theorem~\ref{thm:sep}) again, one at a time, on one machine. Every file
+compiled with exit status $0$ and no error, each in $13$ to $91$ seconds. For
+every main theorem, and for \lean{Ghost.gapS\_local}, \lean{Ghost.gapC\_not\_local}
+and \lean{Ghost.chi\_val}, Lean reports the axioms \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound} only. A text search of the $22$ files
+finds no \lean{sorry}, \lean{native\_decide}, \lean{axiom} declaration,
+\lean{unsafe}, \lean{implemented\_by} or \lean{extern}.
+
+\subsection{Statements}
+
+Each file fixes \lean{f} and \lean{g} as functions $\N\to\N$; subtraction is
+truncated, which agrees with ordinary subtraction for $y\ge 1$, and
+$\floor{3y/2}$ is \lean{3 * y / 2}. The sequence \lean{seq f g} is defined as in
+Definition~\ref{def:greedy}, by a function that returns the least number not
+excluded by a list, and the OEIS sequence with offset $1$ is
+\lean{seq f g (n - 1)}. The complement with offset $1$ is
+\lean{Nat.nth (IsCompl f g) (n - 1)}, where \lean{IsCompl f g x} means that $x>0$
+and $x$ is not a term. The difference sequence is defined as in the OEIS,
+for example
+\begin{center}
+\lean{def A325445 (n : ℕ) : ℕ := A325418 (n + 1) - A325418 n},
+\end{center}
+and the main theorem reads, for example,
+\begin{center}
+\lean{theorem main : ∀ n, 1 ≤ n → A325445 n ∈ (\{1, 2, 3, 4, 6\} : Set ℕ)}.
+\end{center}
+This is Theorem~\ref{thm:main} for one row. Since \lean{Nat.nth} of a finite set
+is $0$ past its last element, which would give a difference $0\notin D$, the
+Lean statement also implies that the set is infinite. Each file also checks,
+by evaluation in the kernel, the first $40$ terms of the base sequence against
+the OEIS data, and either the first $40$ terms of the difference sequence (the
+eleven statements about $S$) or its first $15$ to $20$ terms (the ten statements
+about $\nm$). On 2026-12-13 we compared all of these values with the data now
+shown on the OEIS pages; all agree.
+
+Table~\ref{tab:lean} maps the results of this paper to Lean names. The names
+\lean{Avoid.*} refer to the shared framework that each file contains.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{p{4.4cm}p{6.6cm}p{3.6cm}}
+\toprule
+Result in this paper & Lean name & File(s)\\
+\midrule
+Lemma~\ref{lem:rec} & \lean{Avoid.seq\_strictMono}, \lean{Avoid.mem\_range\_iff} & all $21$\\
+Corollary~\ref{cor:basic} (F1), (F2) & \lean{Avoid.mem\_of\_noPre}, \lean{Avoid.not\_mem\_of\_pre} & all $21$\\
+Lemma~\ref{lem:chain}, rows of Table~\ref{tab:chains} & \lean{chain2}; \lean{chain3}; \lean{row0}; \lean{row5}; \lean{row1} & in turn: the five files of Section~\ref{sec:five}; \texttt{A325529}; \texttt{A325494}, \texttt{A325495}, \texttt{A325532}, \texttt{A325533}; \texttt{A325495}; \texttt{A325532}, \texttt{A325533}\\
+Proposition~\ref{prop:ghost} & \lean{Ghost.not\_local\_of\_seed} & \texttt{GhostA077477}\\
+Theorem~\ref{thm:sep}(1), (2) & \lean{Ghost.gapS\_local}, \lean{Ghost.gapC\_not\_local} & \texttt{GhostA077477}\\
+Lemma~\ref{lem:chi8} & \lean{Ghost.chi8\_window}, \lean{Ghost.chi8\_bad}, \lean{Ghost.chi8\_rule} & \texttt{GhostA077477}\\
+Lemma~\ref{lem:chain}, row for \seqnum{A077477} & \lean{A325497.chain2}; also \lean{Ghost.chi\_val}, for the labelling $\chi$ defined by the rule, which that file does not identify with the greedy sequence & \texttt{A325497}, \texttt{GhostA077477}\\
+Theorems~\ref{thm:eleven-S}, \ref{thm:523}, \ref{thm:542} & \lean{A3254xx.main}, \lean{A3255xx.main} & the eleven files\\
+Theorem~\ref{thm:five} & \lean{A325445.main}, \dots, \lean{A325531.main} & five files\\
+Lemma~\ref{lem:A}(4)--(6); Cor.~\ref{cor:A}(1); Cor.~\ref{cor:A}(2) & \lean{rows13}; \lean{A325494.key}; \lean{A325495.no\_triple} & \texttt{A325494}, \texttt{A325495}\\
+Lemma~\ref{lem:B}(4)--(6); Cor.~\ref{cor:B}(1); Cor.~\ref{cor:B}(2) & \lean{rows35}; \lean{key}; \lean{A325533.no\_triple} & \texttt{A325532}, \texttt{A325533}\\
+Theorems~\ref{thm:A}, \ref{thm:B} & \lean{A325494.main}, \dots, \lean{A325533.main} & four files\\
+Lemma~\ref{lem:C} (C1)--(C8) & \lean{c1}, \lean{c2}, \lean{c3a}--\lean{c3c}, \lean{c4}, \dots, \lean{c8} & \texttt{A325519}\\
+Theorem~\ref{thm:C} & \lean{A325519.main} & \texttt{A325519}\\
+\bottomrule
+\end{tabular}
+\caption{Results of this paper and their Lean names. Lemma names without a
+prefix live in the namespace of their file, for example \lean{A325519.c7}.
+The files \texttt{A325494}, \texttt{A325495}, \texttt{A325531} and
+\texttt{A325533} name the two maps in the opposite order from
+Table~\ref{tab:main}; the set avoided is the same.}
+\label{tab:lean}
+\end{table}
+
+Some results are arranged differently in Lean. (C6) is stated for every even
+$M>0$ as \lean{Mem (1 + 3\textasciicircum c * M) ↔ (Mem (1 + 2\textasciicircum c * M) ↔ c \% 2 = 0)},
+which is the same equation. Lemma~\ref{lem:A}(4)--(6) is the single theorem
+\lean{A325494.rows13}, and Lemma~\ref{lem:B}(4)--(6) is \lean{A325532.rows35}.
+The Lean proofs of Section~\ref{sec:five} split cases as described at the end
+of that section. The remark after Theorem~\ref{thm:sep}, that the other eight
+gap statements for $S$ are local, is not formalized.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lllr}
+\toprule
+Statement & File in the repository & Lines & Check (s)\\
+\midrule
+\seqnum{A325444} & \texttt{conjectures/route2/A325444/A325444.lean} & 319 & 71\\
+\seqnum{A325496} & \texttt{conjectures/route2/A325496/A325496.lean} & 319 & 25\\
+\seqnum{A325518} & \texttt{conjectures/route2/A325518/A325518.lean} & 319 & 22\\
+\seqnum{A325520} & \texttt{conjectures/route2/A325520/A325520.lean} & 319 & 24\\
+\seqnum{A325522} & \texttt{conjectures/route2/A325522/A325522.lean} & 319 & 22\\
+\seqnum{A325523} & \texttt{conjectures/route2/A325523/A325523.lean} & 446 & 49\\
+\seqnum{A325526} & \texttt{conjectures/route2/A325526/A325526.lean} & 319 & 22\\
+\seqnum{A325528} & \texttt{conjectures/route2/A325528/A325528.lean} & 319 & 29\\
+\seqnum{A325530} & \texttt{conjectures/route2/A325530/A325530.lean} & 319 & 33\\
+\seqnum{A325541} & \texttt{conjectures/route2/A325541/A325541.lean} & 319 & 29\\
+\seqnum{A325542} & \texttt{conjectures/route2/A325542/A325542.lean} & 400 & 58\\
+\seqnum{A325445} & \texttt{frontier/lean/A325445.lean} & 780 & 69\\
+\seqnum{A325497} & \texttt{frontier/lean/A325497.lean} & 760 & 62\\
+\seqnum{A325527} & \texttt{frontier/lean/A325527.lean} & 760 & 79\\
+\seqnum{A325529} & \texttt{frontier/lean/A325529.lean} & 805 & 56\\
+\seqnum{A325531} & \texttt{frontier/lean/A325531.lean} & 780 & 74\\
+\seqnum{A325494} & \texttt{conjectures/kimberling/lean/A325494.lean} & 454 & 24\\
+\seqnum{A325495} & \texttt{conjectures/kimberling/lean/A325495.lean} & 567 & 61\\
+\seqnum{A325532} & \texttt{conjectures/kimberling/lean/A325532.lean} & 470 & 22\\
+\seqnum{A325533} & \texttt{conjectures/kimberling/lean/A325533.lean} & 571 & 62\\
+\seqnum{A325519} & \texttt{conjectures/kimberling/lean/A325519.lean} & 651 & 91\\
+Theorem~\ref{thm:sep} & \texttt{frontier/lean/GhostA077477.lean} & 290 & 13\\
+\bottomrule
+\end{tabular}
+\caption{Lean files, line counts, and wall-clock checking times on 2026-12-13
+(one run each, one machine, Mathlib already built). The main theorem of each
+statement file is \lean{<A-number>.main}.}
+\label{tab:files}
+\end{table}
+
+\section{Computations}\label{sec:comp}
+
+Three Python scripts in the repository rebuild the sets from Kimberling's
+definitions with a sieve and need no packages.
+\begin{itemize}
+\item \texttt{conjectures/kimberling/recheck.py} builds all eleven sets up to
+$2\cdot10^6$ and checks the $21$ statements, the free classes, the valuation
+lemmas of Table~\ref{tab:chains} for the five pairs of Section~\ref{sec:five},
+the corruption test of Section~\ref{sec:test}, and the labelling $\chi_8$. We
+reran it on 2026-12-13 (43 seconds); its output agrees byte for byte with the
+stored file \texttt{recheck.out}.
+\item \texttt{conjectures/kimberling/check-last-five.py} checks each lemma of
+Section~\ref{sec:last} for all $x\le 6\cdot10^6$; rerun on 2026-12-13, no
+exceptions, output identical to the stored file.
+\item \texttt{conjectures/kimberling/paper/check-paper-proofs.py}, written for
+this paper, checks every witness and every membership claim in the case
+analyses of Sections~\ref{sec:eleven} and~\ref{sec:five} for all $x\le10^6$. It
+finds one exception, $x=2$ for \seqnum{A325531}, which the text treats
+separately.
+\end{itemize}
+
+\emph{Sharpness.} Up to $2\cdot10^6$, every value in every set $D$ of
+Table~\ref{tab:main} occurs as a gap, so no $D$ can be replaced by a smaller
+set. Two values occur only twice in that range: the gap $4$ of
+\seqnum{A325464} (at $5,9$ and $29,33$) and the gap $5$ of its complement (at
+$13,18$ and $61,66$).
+
+\emph{Unfolding.} Before this work, an agent extended the residue case split
+to six levels of unfolding modulo $6^7$ and found unsettled classes for each
+of the ten statements of Sections~\ref{sec:five} and~\ref{sec:last} (for
+\seqnum{A325445}, $648$ of $279{,}936$ classes). This computation is recorded
+in the repository and was not rerun for this paper.
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}\label{q:a325521}
+For $(f,g)=(2y+1,\floor{3y/2})$, does every gap of the complement
+\seqnum{A325428} lie in $\{1,\dots,9\}$, as conjectured in \seqnum{A325521}? Up
+to $2\cdot10^6$ the gaps are exactly $1,\dots,9$.
+\end{question}
+
+\begin{question}
+Which of the gap statements \seqnum{A325445}, \seqnum{A325494},
+\seqnum{A325495}, \seqnum{A325519}, \seqnum{A325527}, \seqnum{A325529},
+\seqnum{A325531}, \seqnum{A325532}, \seqnum{A325533}, written as window statements
+in the sense of Definition~\ref{def:local}, are local at some scale $K$?
+Theorem~\ref{thm:sep} answers this only for \seqnum{A325497}.
+\end{question}
+
+\begin{question}
+Is there an algorithm that, given two affine maps $f,g$ with integer
+coefficients and leading coefficients at least $2$, and a finite set $D$,
+decides whether the gap statement ``$\mu(n)=1$ implies that for some $d\in D$,
+$\mu(n+d)=1$ and $\mu(n+e)=0$ for $1\le e<d$'' is local at some scale?
+\end{question}
+
+\begin{question}
+For $(f,g)=(2y,3y-2)$, do the gaps $4$ of $S$ and $5$ of $\nm$ occur only at the
+positions listed in Section~\ref{sec:comp}?
+\end{question}
+
+\section{Use of AI systems}\label{sec:ai}
+
+The proofs, the Lean files and the computations in this paper were produced
+by AI systems directed by the author: Claude Opus~5.5 and Claude Fable~5.2
+(Anthropic). The eleven residue proofs and their Lean files were written by
+Claude Opus~5.5 and checked by Claude Fable~5.2. The notion of a local
+statement, the corruption test and the five Lean proofs behind
+Section~\ref{sec:five} came from Claude Fable~5.2; prover and checker were
+separate sessions of the same model. The written case analyses of
+Section~\ref{sec:five} are new in this paper: Claude Opus~5.5 wrote them from
+the Lean proofs, and they were checked numerically for all $x\le 10^6$ by two
+independent programs. The paper proofs of Section~\ref{sec:last} were written by Claude
+Fable~5.2, refereed once by a model from a different developer, Gemini~4
+Hydrogen (Google), and formalized by Claude Opus~5.5. The text of this paper
+was drafted by Claude Opus~5.5 from these sources. The assembled draft was then
+refereed once by Gemini~4 Hydrogen, which found an incorrect sentence in the
+proof of Theorem~\ref{thm:B} and several errors of wording and bookkeeping;
+these are corrected here. The order of events was:
+the eleven proofs by residue case split; the definition of a local statement
+and the corruption test, which suggested why the other ten had resisted; the
+five proofs with a valuation lemma; the last five by hand.
+
+Every main theorem is checked in Lean~4 with Mathlib, and the Lean statements
+were compared with the OEIS entries. No mathematician has reviewed this paper
+or its proofs. Responsibility for its content lies with the author.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ashburn1}
+A. Ashburn, Kimberling's linear complementary equations: automatic structure
+and exact bounds, arXiv preprint arXiv:2611.36931, 2026. Available at
+\url{https://arxiv.org/abs/2611.36931}.
+
+\bibitem{Ashburn2}
+A. Ashburn, Discrepancy of the words $\lfloor(2n+k)r\rfloor-\lfloor(n+k)r\rfloor-\lfloor nr\rfloor$
+and twenty-two conjectures of Kimberling, arXiv preprint arXiv:2611.36940, 2026.
+Available at \url{https://arxiv.org/abs/2611.36940}.
+
+\bibitem{BLNOPW}
+Y. Bilu, F. Luca, J. Nieuwveld, J. Ouaknine, D. Purser, and J. Worrell, Skolem
+meets Schanuel, arXiv preprint arXiv:2204.13417, 2022. Available at
+\url{https://arxiv.org/abs/2204.13417}.
+
+\bibitem{DP}
+M. Dhiman and R. Pandey, $2$-adic obstructions to Presburger-definable
+characterizations of Collatz cycles, arXiv preprint arXiv:2601.12772v1, 2026.
+Available at \url{https://arxiv.org/abs/2601.12772v1}. (Version~2 of this
+preprint has a different title and abstract.)
+
+\bibitem{DPS}
+L. Dvo\v{r}\'akov\'a, E. Pelantov\'a, and J. Shallit, On a sequence of
+Kimberling and its relationship to the Tribonacci word, arXiv preprint
+arXiv:2510.11318, 2025. Available at \url{https://arxiv.org/abs/2510.11318}.
+
+\bibitem{FJ}
+R. Fokkink and G. Joshi, Anti-recurrence sequences, arXiv preprint
+arXiv:2506.13337, 2025. Available at \url{https://arxiv.org/abs/2506.13337}.
+
+\bibitem{GMSCN}
+M. R. Gadelha, F. R. Monteiro, E. Steffinlongo, L. C. Cordeiro, and D. A.
+Nicole, Beyond $k$-induction: learning from counterexamples to bidirectionally
+explore the state space, arXiv preprint arXiv:1904.02501, 2019. Available at
+\url{https://arxiv.org/abs/1904.02501}.
+
+\bibitem{mathlib}
+The mathlib Community, The Lean mathematical library, in \emph{Proceedings of
+the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+(CPP 2020)}, ACM, 2020, pp.\ 367--381.
+\url{https://doi.org/10.1145/3372885.3373824}.
+
+\bibitem{Lean4}
+L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming
+language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer
+Science, Springer, 2021, pp.\ 625--635.
+\url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{OEIS}
+OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, 2026.
+Available at \url{https://oeis.org}.
+
+\bibitem{Repo}
+Aaditya Sharma, open-math-problem, GitHub repository, commit
+\texttt{f0c8505810e106b7df39830c7d466a9073f88ef0}, 2026. Available at
+\url{https://github.com/AAdityaisme/open-math-problem}.
+
+\bibitem{ZGL}
+D. Zinn, T. J. Green, and B. Lud\"ascher, Win-move is coordination-free
+(sometimes), in \emph{Proceedings of the 15th International Conference on
+Database Theory (ICDT 2012)}, ACM, 2012, pp.\ 99--113.
+\url{https://doi.org/10.1145/2274576.2274588}.
+
+\end{thebibliography}
+
+\bigskip
+\hrule
+\bigskip
+
+\noindent 2020 {\it Mathematics Subject Classification}: Primary 11B83;
+Secondary 11B75, 68V20.
+
+\noindent \emph{Keywords:} greedy sequence, avoidance rule, difference
+sequence, $p$-adic valuation, formal verification, Lean proof assistant.
+
+\bigskip
+\hrule
+\bigskip
+
+\noindent\raggedright (Concerned with sequences
+\seqnum{A036668}, \seqnum{A077477}, \seqnum{A325417}, \seqnum{A325418},
+\seqnum{A325419}, \seqnum{A325420}, \seqnum{A325422}, \seqnum{A325424},
+\seqnum{A325425}, \seqnum{A325426}, \seqnum{A325427}, \seqnum{A325428},
+\seqnum{A325429}, \seqnum{A325430}, \seqnum{A325431}, \seqnum{A325432},
+\seqnum{A325440}, \seqnum{A325441}, \seqnum{A325442}, \seqnum{A325443},
+\seqnum{A325444}, \seqnum{A325445}, \seqnum{A325462}, \seqnum{A325463},
+\seqnum{A325464}, \seqnum{A325465}, \seqnum{A325494}, \seqnum{A325495},
+\seqnum{A325496}, \seqnum{A325497}, \seqnum{A325498}, \seqnum{A325499},
+\seqnum{A325518}, \seqnum{A325519}, \seqnum{A325520}, \seqnum{A325521},
+\seqnum{A325522}, \seqnum{A325523}, \seqnum{A325524}, \seqnum{A325525},
+\seqnum{A325526}, \seqnum{A325527}, \seqnum{A325528}, \seqnum{A325529},
+\seqnum{A325530}, \seqnum{A325531}, \seqnum{A325532}, \seqnum{A325533},
+\seqnum{A325539}, \seqnum{A325540}, \seqnum{A325541}, and \seqnum{A325542}.)
+
+
+\end{document}
