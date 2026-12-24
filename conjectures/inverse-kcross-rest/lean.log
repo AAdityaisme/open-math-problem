@@ -1,0 +1,10 @@
+Wed Dec 23 03:11:05 PM PST 2026
+'InverseKcrossRest.conj_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseKcrossRest.conj_cover_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseKcrossRest.splitting_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseKcrossRest.absorb_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseKcrossRest.absorb_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseKcrossRest.ten_five_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseKcrossRest.preperiod_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+seconds 62

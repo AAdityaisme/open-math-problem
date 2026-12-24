@@ -1,0 +1,29 @@
+1
+https://github.com/the-omega-institute/trureturing/issues/12527 Preregistration: Cigler Conjecture 2 (arXiv:2608.03363v2, eq. (79)) — finite-height product factorization for heights 4m and 4m+1
+---
+2
+https://github.com/blakestone-x/math/pull/1 Publish 56 proof manuscripts and continue the conjecture scoreboard
+https://github.com/the-omega-institute/trureturing/issues/6160 [常设 LANE] GPT PRO arXiv 开放问题搜寻(5040 / 量子 RH)—— 选题函数、已证伪形态、已验上游、轮次日志
+---code
+zimpha/competitive-programming aizu-competitive-programming-camp/2017-day1/F.cc
+africamonkey/OEIS-Spider prepare/data/data/A178381.txt
+africamonkey/OEIS-Spider prepare/data/data/A182522.txt
+africamonkey/OEIS-Spider prepare/data/data/A030436.txt
+africamonkey/OEIS-Spider prepare/data/data/A099163.txt
+africamonkey/OEIS-Spider prepare/data/data/A247643.txt
+africamonkey/OEIS-Spider prepare/data/data/A061551.txt
+africamonkey/OEIS-Spider prepare/data/data/A028495.txt
+africamonkey/OEIS-Spider prepare/data/data/A005578.txt
+africamonkey/OEIS-Spider prepare/data/data/A016116.txt
+africamonkey/OEIS-Spider prepare/data/data/A011782.txt
+africamonkey/OEIS-Spider prepare/data/data/A001045.txt
+i-mprc/decompile_tests problems/train_11556_atcoder_p01936_steps/solution.cc
+emilyju0314/gpt_code_plagiarism dataset/code_content_classifier/allpro_train/1_9615_0.cpp
+hunterhogan/mapFolding mapFolding/oeis/oeisdata/seq/A001/A001263.seq
+mathesis-papers/10.5281-zenodo.23885968-oeis-a391810-formula-5-comments-c-1-c-10-and-prime-index-vanishing manuscript/sources/A001045.seq
+JuliaRobotics/AprilTags.jl examples/AprilTagsGridCalibration.jl
+mathesis-papers/10.5281-zenodo.23885968-oeis-a391810-formula-5-comments-c-1-c-10-and-prime-index-vanishing versions/v4/manuscript/sources/A001045.seq
+lukassaul/oeis-analytic-continuation supplements/2026-11-19/batch02-A005557-A005606/sources/A005578.seq
+SkyFire/aion_ext gameserver/data/static_data/spawns/Monsters/210020000.xml
+---lts
+---fc

@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 import Mathlib
 
 set_option linter.dupNamespace false

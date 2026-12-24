@@ -1,0 +1,4 @@
+'SumTwoNthPowers.conjectureB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumTwoNthPowers.cnt_eq_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumTwoNthPowers.conjectureA_fails_at_11_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumTwoNthPowers.not_conjectureA' depends on axioms: [propext, Classical.choice, Quot.sound]

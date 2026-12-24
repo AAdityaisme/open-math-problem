@@ -1,0 +1,3 @@
+$ lake env lean Conj/NathansonOrder3Master.lean
+'NathansonOrder3.contains_of_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

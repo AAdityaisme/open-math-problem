@@ -1,0 +1,2 @@
+'TolunskyFirstOccurrence.tolunsky_A361172' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TolunskyFirstOccurrence.first_occurrence_value' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'DyadicEulerSums.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicEulerSums.existsUnique_isEgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicEulerSums.s_eq_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicEulerSums.b_rec' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,5 @@
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 someone else has it: order 4 (and order 3) of Erdős #881 was settled, answer no, by Xiao-Hui Yan, "Infinite deletions from asymptotic bases", arXiv:2612.11282v1, submitted 2026-12-07 15:18 UTC. I read the whole proof as a hostile referee, twice on the hardest lemma, and found no error. It is a 2-day-old preprint, not peer reviewed and not machine-checked. None of the brief's three outcomes (proof, partial, blocked) is mine to claim: the brief's pre-check ("if someone has settled k = 4, stop and report that") fired, so no original proof was attempted beyond the first analysis in NOTES.md.
 
 Updated: 2026-12-09

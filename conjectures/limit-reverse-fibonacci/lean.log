@@ -1,0 +1,12 @@
+Wed Dec 23 03:56:13 PM PST 2026
+'LimitReverseFibonacci.existsUnique_indexSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitReverseFibonacci.existsUnique_limitReverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitReverseFibonacci.gaps_are_fibonacci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitReverseFibonacci.limitReverse_sturmian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitReverseFibonacci.A245922_fibonacci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitReverseFibonacci.A245979_fibonacci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitReverseFibonacci.A245920_sturmian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitReverseFibonacci.limitReverse_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+Wed Dec 23 03:56:49 PM PST 2026
+e701f2720b78f571d53c1ebff45b4e8bbfcacc186e2d8a0b7ef0bfaf57af09f8  Conj/LimitReverseFibonacci.lean

@@ -1,0 +1,5 @@
+Wed Dec 23 12:26:48 PM PST 2026
+a96990a294c2bc388ea313b1eecb6e96e0ef811024720af865a428f763e56680  Conj/ConcatPentagonal.lean
+'ConcatPentagonal.schoenfield_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConcatPentagonal.a15' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

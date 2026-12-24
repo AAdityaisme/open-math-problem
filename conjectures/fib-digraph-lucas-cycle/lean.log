@@ -1,0 +1,3 @@
+'FibDigraphLucasCycle.longest_cycle_eq_A080023' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibDigraphLucasCycle.longest_cycle_lucas' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

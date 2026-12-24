@@ -1,0 +1,4 @@
+$ lake env lean Conj/NathansonOrder3.lean
+'NathansonOrder3.not_minimal_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NathansonOrder3.example_period_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

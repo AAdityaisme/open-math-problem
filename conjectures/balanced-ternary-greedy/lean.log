@@ -1,0 +1,1959 @@
+Conj/BalancedTernaryGreedy.lean:722:21: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [word, value_one, value_A, value_B, val_append, val, hrep, Trit.val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:722:33: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [word, value_zero, value_A, value_B, val_append, val, hrep, Trit.val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:722:53: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [word, value_zero, value_one, value_A, val_append, val, hrep, Trit.val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:726:21: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [word, value_one, value_A, value_B, val_append, val, hrep, Trit.val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:726:33: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [word, value_zero, value_A, value_B, val_append, val, hrep, Trit.val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:726:44: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [word, value_zero, value_one, value_B, val_append, val, hrep, Trit.val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:738:46: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, idx_zero, idx_one, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:738:69: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B, idx_zero, idx_one, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:738:78: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, idx_zero, idx_one, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:738:87: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_one, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:738:106: warning: This simp argument is unused:
+  idx_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:738:113: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_A, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:738:129: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_A, idx_B, top_one, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:738:136: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_A, idx_B, top_one, top_A]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:742:15: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, idx_zero, idx_one, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:742:27: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, idx_zero, idx_one, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:742:47: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, idx_zero, idx_one, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:742:56: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_one, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:742:66: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:742:82: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_A, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:742:89: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_A, idx_B, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:742:105: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_A, idx_B, top_one, top_A]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:746:15: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, idx_zero, idx_one, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:746:27: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, idx_zero, idx_one, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:746:38: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B, idx_zero, idx_one, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:746:56: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_one, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:746:66: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_A, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:746:75: warning: This simp argument is unused:
+  idx_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_B, top_one, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:746:89: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_A, idx_B, top_A, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:746:98: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_A, idx_B, top_one, top_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:750:29: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_zero, next_A, next_B, idx_zero, idx_one, idx_A, idx_B, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:750:39: warning: This simp argument is unused:
+  next_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_zero, next_one, next_B, idx_zero, idx_one, idx_A, idx_B, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:750:47: warning: This simp argument is unused:
+  next_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_zero, next_one, next_A, idx_zero, idx_one, idx_A, idx_B, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:750:74: warning: This simp argument is unused:
+  idx_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_zero, next_one, next_A, next_B, idx_zero, idx_one, idx_B, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:750:81: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_zero, next_one, next_A, next_B, idx_zero, idx_one, idx_A, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:751:24: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_one, next_A, next_B, idx_zero, idx_one, idx_A, idx_B, (ns K).2, List.length_replicate,
+    Nat.zero_add, Nat.add_comm 1, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:751:45: warning: This simp argument is unused:
+  next_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_B, idx_zero, idx_one, idx_A, idx_B, (ns K).2, List.length_replicate,
+    Nat.zero_add, Nat.add_comm 1, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:751:53: warning: This simp argument is unused:
+  next_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, idx_zero, idx_one, idx_A, idx_B, (ns K).2, List.length_replicate,
+    Nat.zero_add, Nat.add_comm 1, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:751:61: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, idx_one, idx_A, idx_B, (ns K).2, List.length_replicate,
+    Nat.zero_add, Nat.add_comm 1, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:751:87: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, idx_zero, idx_one, idx_A, (ns K).2, List.length_replicate,
+    Nat.zero_add, Nat.add_comm 1, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:752:24: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_one, next_A, next_B, idx_zero, idx_one, idx_A, idx_B, iV_toV, toV_length]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:752:35: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_A, next_B, idx_zero, idx_one, idx_A, idx_B, iV_toV, toV_length]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:752:53: warning: This simp argument is unused:
+  next_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, idx_zero, idx_one, idx_A, idx_B, iV_toV, toV_length]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:752:61: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, idx_one, idx_A, idx_B, iV_toV, toV_length]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:752:71: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, idx_zero, idx_A, idx_B, iV_toV, toV_length]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:756:17: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_one, idx_A, idx_B, iU_toU v h, toU_length]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:756:27: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B, iU_toU v h, toU_length]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:761:30: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_one, idx_A, idx_B, h2, h3, tri, Nat.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:761:49: warning: This simp argument is unused:
+  idx_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_B, h2, h3, tri, Nat.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:763:19: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_one, idx_A, idx_B, h2, h3, (ns m).2, List.length_replicate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:763:29: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B, h2, h3, (ns m).2, List.length_replicate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:773:40: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_one, next_A, next_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:773:51: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_zero, next_A, next_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:773:61: warning: This simp argument is unused:
+  next_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_zero, next_one, next_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:777:29: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_one, next_A, next_B, h2, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:777:40: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_zero, next_A, next_B, h2, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:777:50: warning: This simp argument is unused:
+  next_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_zero, next_one, next_B, h2, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:780:51: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_one, next_A, next_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:780:72: warning: This simp argument is unused:
+  next_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:780:80: warning: This simp argument is unused:
+  next_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:788:27: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_one, next_A, next_B, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:788:38: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_zero, next_A, next_B, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:788:56: warning: This simp argument is unused:
+  next_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [next_zero, next_one, next_A, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:810:62: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:810:71: warning: This simp argument is unused:
+  idx_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:810:78: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_A] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:822:31: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [value_one, value_A, value_B, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:822:54: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [value_zero, value_one, value_B, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:822:63: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [value_zero, value_one, value_A, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:832:39: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:832:50: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:832:59: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:835:48: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, val, List.length_nil, Nat.add_zero, tri, Trit.val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:835:80: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, val, List.length_nil, Nat.add_zero, tri, Trit.val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:836:53: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, tri, Trit.val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:836:76: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B, tri, Trit.val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:836:85: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, tri, Trit.val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:837:48: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, val, List.length_nil, Nat.add_zero, tri, Trit.val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:837:71: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B, val, List.length_nil, Nat.add_zero, tri, Trit.val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:839:52: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, val, List.length_cons, ← Nat.add_assoc, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:839:64: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, val, List.length_cons, ← Nat.add_assoc, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:839:84: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, val, List.length_cons, ← Nat.add_assoc, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:841:52: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, val, List.length_cons, ← Nat.add_assoc, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:841:64: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, val, List.length_cons, ← Nat.add_assoc, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:841:75: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B, val, List.length_cons, ← Nat.add_assoc, tri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:919:42: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [word, next_one, next_A, next_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:919:53: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [word, next_zero, next_A, next_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:919:71: warning: This simp argument is unused:
+  next_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [word, next_zero, next_one, next_A]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:920:21: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [word, next_one, next_A, next_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:920:32: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [word, next_zero, next_A, next_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:920:50: warning: This simp argument is unused:
+  next_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [word, next_zero, next_one, next_A]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:925:17: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_one, next_A, next_B, ite_eq_left h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:925:28: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_A, next_B, ite_eq_left h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:925:38: warning: This simp argument is unused:
+  next_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_B, ite_eq_left h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:953:49: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:953:58: warning: This simp argument is unused:
+  idx_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:953:65: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_A]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:957:26: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_A, next_B, value_zero, value_one, value_A, value_B, tri] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:957:36: warning: This simp argument is unused:
+  next_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_B, value_zero, value_one, value_A, value_B, tri] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:957:44: warning: This simp argument is unused:
+  next_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, value_zero, value_one, value_A, value_B, tri] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:957:52: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, value_one, value_A, value_B, tri] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:957:75: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, value_zero, value_one, value_B, tri] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:957:84: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, value_zero, value_one, value_A, tri] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:965:15: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_one, next_A, next_B, value_zero, value_one, value_A, value_B, (ns K).1, List.length_replicate,
+    Nat.zero_add, Nat.add_comm 1, tri] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:965:36: warning: This simp argument is unused:
+  next_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_B, value_zero, value_one, value_A, value_B, (ns K).1,
+    List.length_replicate, Nat.zero_add, Nat.add_comm 1, tri] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:965:44: warning: This simp argument is unused:
+  next_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, value_zero, value_one, value_A, value_B, (ns K).1,
+    List.length_replicate, Nat.zero_add, Nat.add_comm 1, tri] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:965:52: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, value_one, value_A, value_B, (ns K).1, List.length_replicate,
+    Nat.zero_add, Nat.add_comm 1, tri] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:965:64: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, value_zero, value_A, value_B, (ns K).1, List.length_replicate,
+    Nat.zero_add, Nat.add_comm 1, tri] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:965:84: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, value_zero, value_one, value_A, (ns K).1,
+    List.length_replicate, Nat.zero_add, Nat.add_comm 1, tri] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:966:24: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_B, idx_zero, idx_one, idx_A, idx_B] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:966:31: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A, idx_zero, idx_one, idx_A, idx_B] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:966:38: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A, top_B, idx_one, idx_A, idx_B] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:966:57: warning: This simp argument is unused:
+  idx_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A, top_B, idx_zero, idx_one, idx_B] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:966:64: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A, top_B, idx_zero, idx_one, idx_A] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:979:66: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_A, top_B] at hge
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:979:82: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A] at hge
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:980:17: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_one, next_A, next_B, value_zero, value_one, value_A, value_B, toV_length] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:980:28: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_A, next_B, value_zero, value_one, value_A, value_B, toV_length] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:980:46: warning: This simp argument is unused:
+  next_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, value_zero, value_one, value_A, value_B, toV_length] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:980:54: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, value_one, value_A, value_B, toV_length] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:980:66: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, value_zero, value_A, value_B, toV_length] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:980:77: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, value_zero, value_one, value_B, toV_length] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:985:26: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:985:33: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:990:17: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_A, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:990:33: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:999:19: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_one, idx_A, idx_B, htop]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:999:29: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B, htop]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:999:45: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_A, htop]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1001:17: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_A, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1001:26: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1012:51: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_one, next_A, next_B, value_zero, value_one, value_A, value_B, toV_length, h] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1012:62: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_A, next_B, value_zero, value_one, value_A, value_B, toV_length, h] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1012:80: warning: This simp argument is unused:
+  next_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, value_zero, value_one, value_A, value_B, toV_length, h] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1012:88: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, value_one, value_A, value_B, toV_length, h] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1012:100: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, value_zero, value_A, value_B, toV_length, h] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1012:111: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, value_zero, value_one, value_B, toV_length, h] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1013:19: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_one, idx_A, idx_B, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1013:29: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1015:19: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_one, idx_A, idx_B, htop]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1015:29: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B, htop]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1021:17: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_one, next_A, next_B, ite_eq_left h0, value_zero, value_one, value_A, value_B,
+    toU_length] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1021:28: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_A, next_B, ite_eq_left h0, value_zero, value_one, value_A, value_B,
+    toU_length] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1021:38: warning: This simp argument is unused:
+  next_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_B, ite_eq_left h0, value_zero, value_one, value_A, value_B,
+    toU_length] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1021:70: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, ite_eq_left h0, value_one, value_A, value_B, toU_length] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1021:82: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, ite_eq_left h0, value_zero, value_A, value_B,
+    toU_length] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1021:102: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_A, next_B, ite_eq_left h0, value_zero, value_one, value_A,
+    toU_length] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1026:68: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_A, top_B] at hge
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1026:77: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_B] at hge
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1030:37: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1030:44: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1030:83: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1030:106: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1030:115: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1032:19: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_A, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1032:35: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1035:39: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, htop] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1035:51: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, htop] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1035:71: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, htop] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1041:56: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, h] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1041:68: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, h] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1041:88: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, h] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1042:21: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_one, idx_A, idx_B, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1042:31: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1044:21: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_one, idx_A, idx_B, htop]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1044:31: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B, htop]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1046:19: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_A, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1046:28: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1049:19: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, htop] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1049:31: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, htop] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1049:42: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B, htop] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1054:19: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_one, next_A, next_B, ite_eq_right h0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1054:30: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_A, next_B, ite_eq_right h0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1054:40: warning: This simp argument is unused:
+  next_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_B, ite_eq_right h0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1056:27: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [value_one, value_A, value_B, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1056:50: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [value_zero, value_one, value_B, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1056:59: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [value_zero, value_one, value_A, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1059:21: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, (ns m).1, List.length_replicate, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1059:33: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, (ns m).1, List.length_replicate, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1059:53: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, (ns m).1, List.length_replicate, h3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1063:68: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_A, top_B] at hge
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1063:77: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_B] at hge
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1068:28: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1068:35: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1070:19: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1070:42: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1070:51: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1072:19: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_A, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1072:35: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1077:21: warning: This simp argument is unused:
+  next_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_one, next_A, next_B, ite_eq_right h0] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1077:32: warning: This simp argument is unused:
+  next_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_A, next_B, ite_eq_right h0] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1077:42: warning: This simp argument is unused:
+  next_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [next_zero, next_one, next_B, ite_eq_right h0] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1083:23: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, (ns m).1, List.length_replicate, htop, h3] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1083:35: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, (ns m).1, List.length_replicate, htop, h3] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1083:55: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, (ns m).1, List.length_replicate, htop, h3] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1086:21: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_one, idx_A, idx_B, htop, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1086:31: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B, htop, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1088:19: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_A, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1088:28: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1091:19: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, htop] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1091:31: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, htop] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1091:42: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B, htop] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1111:27: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1111:38: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1111:47: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1115:27: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1115:38: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1115:47: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1128:36: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1128:43: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1131:33: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1131:60: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1131:92: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1134:26: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1134:60: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1134:83: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1139:43: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1139:70: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1139:102: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1142:17: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_A, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1142:33: warning: This simp argument is unused:
+  top_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_A] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1142:60: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1142:72: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1142:92: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1152:17: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_A, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1152:60: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1152:72: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1157:36: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1157:70: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1157:93: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1160:17: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_A, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1160:26: warning: This simp argument is unused:
+  top_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_one, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1160:60: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1160:72: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1160:83: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1170:17: warning: This simp argument is unused:
+  top_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [top_A, top_B] at htop
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1170:60: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1170:72: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, htop] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1262:54: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Conj/BalancedTernaryGreedy.lean:1267:8: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Conj/BalancedTernaryGreedy.lean:1274:25: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B, value_zero, value_one, value_A, value_B] at hi hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1274:34: warning: This simp argument is unused:
+  idx_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_B, value_zero, value_one, value_A, value_B] at hi hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1274:41: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_A, value_zero, value_one, value_A, value_B] at hi hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1274:60: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_A, idx_B, value_zero, value_A, value_B] at hi hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1274:71: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_A, idx_B, value_zero, value_one, value_B] at hi hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1274:80: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_A, idx_B, value_zero, value_one, value_A] at hi hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1294:15: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, idx_zero, idx_one, idx_A, idx_B, tri] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1294:38: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B, idx_zero, idx_one, idx_A, idx_B, tri] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1294:47: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, idx_zero, idx_one, idx_A, idx_B, tri] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1294:56: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_one, idx_A, idx_B, tri] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1294:75: warning: This simp argument is unused:
+  idx_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_B, tri] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1294:82: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_A, tri] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1298:15: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, idx_zero, idx_one, idx_A, idx_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1298:27: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, idx_zero, idx_one, idx_A, idx_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1298:47: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, idx_zero, idx_one, idx_A, idx_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1298:56: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_one, idx_A, idx_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1298:66: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_A, idx_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1298:82: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_A] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1310:15: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_one, idx_A, idx_B, h5]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1310:25: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B, h5]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1310:41: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_A, h5]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1316:15: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, idx_zero, idx_one, idx_A, idx_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1316:27: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, idx_zero, idx_one, idx_A, idx_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1316:38: warning: This simp argument is unused:
+  value_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_B, idx_zero, idx_one, idx_A, idx_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1316:56: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_one, idx_A, idx_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1316:66: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_A, idx_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1316:75: warning: This simp argument is unused:
+  idx_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, value_B, idx_zero, idx_one, idx_B] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1330:48: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B] at hi
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1330:57: warning: This simp argument is unused:
+  idx_A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_B] at hi
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1330:64: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_A] at hi
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1342:21: warning: This simp argument is unused:
+  idx_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_one, idx_A, idx_B, (ns m).2, List.length_replicate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1342:31: warning: This simp argument is unused:
+  idx_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_A, idx_B, (ns m).2, List.length_replicate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1342:47: warning: This simp argument is unused:
+  idx_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [idx_zero, idx_one, idx_A, (ns m).2, List.length_replicate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1345:21: warning: This simp argument is unused:
+  value_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_one, value_A, value_B, (ns m).1, List.length_replicate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1345:33: warning: This simp argument is unused:
+  value_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_A, value_B, (ns m).1, List.length_replicate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1345:53: warning: This simp argument is unused:
+  value_B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [value_zero, value_one, value_A, (ns m).1, List.length_replicate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/BalancedTernaryGreedy.lean:1373:48: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Conj/BalancedTernaryGreedy.lean:1382:61: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'BalancedTernaryGreedy.existsUnique_A343312' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedTernaryGreedy.A343312_preserves_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedTernaryGreedy.A343312_fixed_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedTernaryGreedy.A343312_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedTernaryGreedy.digit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m19.542s
+user	0m27.875s
+sys	0m6.107s

@@ -1,0 +1,4 @@
+$ lake env lean Conj/NathansonOrder3Sparse.lean
+'NathansonOrder3.forced_D2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NathansonOrder3.forced_D4' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

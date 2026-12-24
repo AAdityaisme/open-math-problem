@@ -1,0 +1,11 @@
+Wed Dec 23 03:16:48 PM PST 2026
+32e0214e321bd0dad858c6832184afb8a310976637d34b2ecfd6f9c3d9d475d2  Conj/DyckMidpoint.lean
+'DyckMidpoint.A112412_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyckMidpoint.equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyckMidpoint.A132889_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyckMidpoint.A132889_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m24.071s
+user	0m51.343s
+sys	0m8.060s
+exit 0

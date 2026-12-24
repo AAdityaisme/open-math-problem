@@ -1,0 +1,26 @@
+==
+%I A001045 M2482 N0983 #1358 Nov 10 2026 17:13:50
+%N A001045 Jacobsthal sequence (or Jacobsthal numbers): a(n) = a(n-1) + 2*a(n-2), with a(0) = 0, a(1) = 1; also a(n) = nearest integer to 2^n/3.
+%I A001850 M2942 N1184 #543 Dec 22 2026 20:06:57
+%N A001850 Central Delannoy numbers: a(n) = Sum_{k=0..n} C(n,k)*C(n+k,k).
+%I A061554 #93 Nov 19 2025 09:01:19
+%N A061554 Square table read by antidiagonals: a(n,k) = binomial(n+k, floor(k/2)).
+%I A023431 #92 Nov 05 2025 15:21:49
+%N A023431 Generalized Catalan Numbers x^3*A(x)^2 + (x-1)*A(x) + 1 =0.
+==
+q=%221501.04750%22
+# Greetings from The On-Line Encyclopedia of Integer Sequences! http://oeis.org/
+Search: seq:1,5,0,1,0,4,7,5,0
+# Content is available under The OEIS End-User License Agreement: http://oeis.org/LICENSE
+q=1,1,1,1,1,2,1,4,1,1,6,3,1,9,9,1
+# Greetings from The On-Line Encyclopedia of Integer Sequences! http://oeis.org/
+Search: seq:1,1,1,1,1,2,1,4,1,1,6,3,1,9,9,1
+%I A124428 #41 Sep 22 2025 16:00:51
+%N A124428 Triangle, read by rows: T(n,k) = binomial(floor(n/2),k)*binomial(floor((n+1)/2),k).
+# Content is available under The OEIS End-User License Agreement: http://oeis.org/LICENSE
+q=1,1,1,1,2,1,4,1,1,6,3,1,9,9,1,1,12,18,4
+# Greetings from The On-Line Encyclopedia of Integer Sequences! http://oeis.org/
+Search: seq:1,1,1,1,2,1,4,1,1,6,3,1,9,9,1,1,12,18,4
+%I A124428 #41 Sep 22 2025 16:00:51
+%N A124428 Triangle, read by rows: T(n,k) = binomial(floor(n/2),k)*binomial(floor((n+1)/2),k).
+# Content is available under The OEIS End-User License Agreement: http://oeis.org/LICENSE

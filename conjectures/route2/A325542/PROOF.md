@@ -1,5 +1,7 @@
 # Paper proof: A325542
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Let S = A325539 and C = A325540.
 
 1. Every n ≡ 0, 4 (mod 6) is in S: n is even (so not 2y+1) and n ≢ 2 (mod 3) (so not 3y+2).

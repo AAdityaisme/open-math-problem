@@ -1,3 +1,5 @@
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 partial: c(2, 7, -14) = 5 exactly (a new exact value; with my own 54-number DRAT certificate this gives max c >= 5 independently of earlier work); the sharp constant is still only known to lie in [5, 12], and both ends of that bracket are earlier work by others (Lean-checked, Palomar registry, 2026-12-07); I found no triple that needs 6 colours
 
 # Green's Problem 21, sharp constant: `Green21.green_21.variants.fox_kleitman_sharp`

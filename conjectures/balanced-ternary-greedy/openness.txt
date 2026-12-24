@@ -1,0 +1,78 @@
+Wed Dec 23 03:49:02 PM PST 2026
+OEIS live:
+%I A343312 #16 Apr 15 2021 15:24:19
+%C A343312 This sequence is a permutation of the nonnegative integers (with inverse A343313):
+%C A343312 - we can always extend the sequence with a member of A003462 sufficiently large,
+%C A343312 - so the sequence is infinite and unbounded,
+%C A343312 - once we have a k-digit number and before introducing a number with more than k digits, we must use A003462(k),
+%C A343312 - so we have infinitely many terms of A003462 in this sequence,
+%C A343312 - for any m with k digits, we have infinitely many terms of A003462 > m in the sequence, each of these terms can be followed by m, so m must eventually appear.
+%C A343312 Apparently:
+%C A343312 - the sequence preserves the number of digits in balanced ternary representation (A134021),
+%C A343312 - fixed points correspond to 0 and A007051.
+History:
+ Revision History for A343312
+ A343312
+ #16 by Alois P. Heinz at Thu Apr 15 15:24:19 EDT 2021
+ proposed
+ approved
+ #15 by Antti Karttunen at Thu Apr 15 14:32:03 EDT 2021
+ proposed
+ #14 by Antti Karttunen at Thu Apr 15 14:31:53 EDT 2021
+ proposed
+ #13 by Rémy Sigrist at Thu Apr 15 12:20:25 EDT 2021
+ proposed
+ #12 by Rémy Sigrist at Thu Apr 15 01:25:27 EDT 2021
+ Cf. A003462, A007051, A134021, A343228, A343229, A343312 A343313 (inverse).
+ approved
+ #11 by Joerg Arndt at Thu Apr 15 01:08:35 EDT 2021
+ proposed
+ approved
+ #10 by Rémy Sigrist at Thu Apr 15 00:18:41 EDT 2021
+ proposed
+ #9 by Rémy Sigrist at Thu Apr 15 00:16:11 EDT 2021
+GH issues/PRs A343312:
+0
+GH code A343312:
+inexorabletash/travellermap res/Sectors/Zhodani Core Route/nchadla.sec
+cthulhustig/autojimmy data/map/milieu/M1105/Nchadla.sec
+opentofu/registry modules/g/geekcell/backup/aws.json
+OpenLiberty/open-liberty dev/com.ibm.ws.org.apache.directory.server/apacheds-2.0.0-M15/instances/AD/partitions/schema/ou=schema/cn=apachemeta/ou=ditstructurerules.ldif
+cthulhustig/autojimmy-data map/milieu/M1105/Nchadla.sec
+liferay/liferay-portal modules/.releng/apps/export-import/export-import-report-api/liferay-releng.changelog
+king-kakatsi/Trelltech README.md
+textext/textext snippets/inkscape-1.0.0/textext-1.0.0/inkscape/07/modified.svg
+DOCGroup/ACE_TAO TAO/ChangeLogs/TAO-4_0_8
+nasaharvest/glam-api CHANGELOG.md
+deepsense-ai/eda-benchmark tasks/identify-unusual-values/environment/dataset/synthetic_stroke_data.csv
+reginadokponou27/trell_tech README.md
+ISEE-Technology/CamVox inertial-sense-ros/lib/inertial-sense-sdk/docs/html/search/variables_13.js
+snedelkoski/multi-source-observability-dataset workloads/create_delete_image_config/traceids_j_image.txt
+lefterisloukas/seq2seq-chatbot data/dialogues/EVENT_RESERVE.txt
+baryon-asymm/APThermo AUDIT-CLOSURE.md
+cancer-estimator/model analysis/breast-cancer-analysis.ipynb
+gangiswag/dialog-flows conversations/Metalwoz/metalwoz_train_event_reserve.txt
+izavits/transformer-chatbot data/EVENT_RESERVE.txt
+vsfteam/vsfteam.github.io zh/unionusb__cdcncm__ndp__t.html
+RoryStolzenberg/sausage-conjecture-certs lean/cert-gen-p55/rows/P55Rows/Cert/U31612.lean
+keshu12345/crypto-market target/debug/.fingerprint/indexmap-33562b967b326bd2/lib-indexmap
+ISEE-Technology/CamVox inertial-sense-ros/lib/inertial-sense-sdk/docs/html/functions_u.html
+xpack/web-llvm website/docs/api/structs/llvm-valuemapconfig.md
+ISEE-Technology/CamVox inertial-sense-ros/lib/inertial-sense-sdk/docs/html/functions_vars_u.html
+PPavlidis7/Aida-Machine-Learning hw_7/dialogues/EVENT_RESERVE.txt
+ISEE-Technology/CamVox inertial-sense-ros/lib/inertial-sense-sdk/docs/html/struction__model__utc__alm__t.html
+PPavlidis7/Aida-Machine-Learning hw_10/dialogues/EVENT_RESERVE.txt
+HexabitzPlatform/H26R0x-Firmware Compiled/Uvision/H26R0x_2020-04-01_0.2.1.hex
+myudelson/hmm-scalable HMM.xcodeproj/project.pbxproj
+GH code a343312 lean:
+RoryStolzenberg/sausage-conjecture-certs lean/cert-gen-p55/rows/P55Rows/Cert/U31612.lean
+LeanPool/lean-pool LeanPool/ForbiddenDifferences/Table2HalfCerts42.lean
+LeanPool/lean-pool LeanPool/Freely290/Candidate21FastShiftMask436.lean
+google-deepmind/formal-papers-2025 arxiv/2508.03650/Papers/arxiv_2508_03650/Table2HalfCerts42.lean
+scottnarmstrong/KAM-dev KAM/SpinOrbit/Data/LockN65/Seg/Prod/M1118RIShOpsD00.lean
+IgorBlink/kz-law-lean KzLaw/Enumerations/E32.lean
+Rul1an/efl13 EFL13/M33Three/PairReversedLageSterS01001/Part0087.lean
+GH PRs:
+GH repos:
+formal-conjectures:
+cdev9:

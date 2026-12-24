@@ -1,5 +1,7 @@
 # Proof of Mathar's conjecture for A192752
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Let q = x² − x − 1. Write the reduction of p(n,x) as u(n)x + v(n), so a(n) = v(n).
 
 **Recursion.** p(0) = 1 gives (u,v)(0) = (0,1). If p(n) ≡ ux + v (mod q), then

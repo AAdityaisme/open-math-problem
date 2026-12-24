@@ -1,3 +1,5 @@
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 settled (order k = 5 only, on paper): Erdős #881 has a negative answer at k = 5. Every step is written out in `order5-proof.tex`; one new lemma (the defect filter) is Lean-checked, the rest is not machine-checked, and no second model has refereed it. Orders 4 and 3: no progress, only obstructions.
 
 Updated: 2026-12-09

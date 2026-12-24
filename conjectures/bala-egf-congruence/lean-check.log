@@ -1,0 +1,12 @@
+2026-12-22T01:44:04-08:00
+67d227a6b633d06f8ca10d4f2153af3c7285baa80084dabe6ce380c29d9e07a6  Conj/BalaEgfCongruence.lean
+'BalaEgfCongruence.A193281' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaEgfCongruence.A193281_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaEgfCongruence.A246689' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaEgfCongruence.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalaEgfCongruence.exists_egf' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m44.375s
+user	0m10.387s
+sys	0m12.844s
+exit 0

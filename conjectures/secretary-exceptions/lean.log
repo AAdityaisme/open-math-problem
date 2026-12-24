@@ -1,0 +1,14 @@
+Wed Dec 23 12:51:07 PM PST 2026
+80ae4c3575d6f37af3635e5a4100fc98a4468957b1549b5638cd31560874ae90  Conj/SecretaryExceptions.lean
+'SecretaryExceptions.k₀_isTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecretaryExceptions.d_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecretaryExceptions.printed_not_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecretaryExceptions.formula_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecretaryExceptions.sequence_formula_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecretaryExceptions.corbelli_repaired_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m52.852s
+user	0m14.068s
+sys	0m7.024s
+exit=0
+Wed Dec 23 12:51:59 PM PST 2026

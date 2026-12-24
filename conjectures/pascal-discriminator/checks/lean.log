@@ -1,0 +1,4 @@
+'PascalDiscriminator.a273098_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalDiscriminator.separates_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalDiscriminator.not_separates_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

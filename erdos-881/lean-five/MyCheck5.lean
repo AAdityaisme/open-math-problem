@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 import Erdos881Five.Statement
 open Filter
 theorem my_check5 (k : ℕ) (hk : 5 ≤ k) : ∃ A : Set ℕ, 0 ∈ A ∧

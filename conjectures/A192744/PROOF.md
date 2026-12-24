@@ -1,5 +1,7 @@
 # Proof of Mathar's recurrences for A192744
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Reduce p(n,x) mod x² − x − 1 to u(n)x + v(n); a(n) = v(n), (u,v)(0) = (0,1). Since
 x·p(n) + (n+1)! ≡ u x² + v x + (n+1)! ≡ (u+v)x + u + (n+1)!,
 u(n+1) = u(n) + a(n) and a(n+1) = u(n) + (n+1)!.

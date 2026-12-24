@@ -1,5 +1,7 @@
 # Proof of Arndt's continued fraction for A129509
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Work in ℚ[[q]]. Let φ(G) = 1 + q/(1 + q²/G), defined for G with nonzero constant term; φ(G) has constant term 1.
 
 **Contraction.** For such G, G': φ(G) − φ(G') = q(1+q²/G)⁻¹(1+q²/G')⁻¹ · q²(G − G')/(GG'). So if q^N | G − G' then q^(N+3) | φ(G) − φ(G'); in particular q^(N+1) divides it. Hence the iterates φ^N(T) from any admissible tail T form a Cauchy sequence that converges to the unique fixed point G* of φ, and q^N | φ^N(T) − G*.

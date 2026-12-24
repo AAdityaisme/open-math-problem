@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 import OMAReductions.R_oeis_a350520_R1
 
 /-!

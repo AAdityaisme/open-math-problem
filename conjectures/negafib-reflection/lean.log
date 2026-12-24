@@ -1,0 +1,11 @@
+Wed Dec 23 11:45:52 AM PST 2026
+$ lake env lean Conj/NegafibReflection.lean
+b9bf1990d2bd53e52914e3a39ed9c0401636bcf19a244e8f735f9cfa147bf8b7  Conj/NegafibReflection.lean
+'NegafibReflection.existsUnique_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegafibReflection.rep_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NegafibReflection.sigrist_A356326' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	2m13.466s
+user	0m11.145s
+sys	0m12.144s
+exit 0

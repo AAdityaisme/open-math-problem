@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 import FormalConjectures.ErdosProblems.«881»
 import Mathlib
 

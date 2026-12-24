@@ -1,0 +1,3 @@
+'ZeckendorfBothPalindromic.A331192_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeckendorfBothPalindromic.existsUnique_zeckendorf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeckendorfBothPalindromic.existsUnique_dualZeckendorf' depends on axioms: [propext, Classical.choice, Quot.sound]

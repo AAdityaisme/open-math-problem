@@ -1,5 +1,7 @@
 # Paper proof: A325523
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Let S = A325429 and C = A325430 (positive integers not in S).
 
 1. Every n ≡ 2 (mod 3) is in S: 3y ≡ 0 and ⌊3y/2⌋ ∈ {3j, 3j+1} (y = 2j, 2j+1), so n has no preimage.
