@@ -1,0 +1,28 @@
+# 2026-12-24T00:32:23-08:00 lake env lean Conj/AllButNimPeriod.lean (leanprover/lean4:v4.35.0-rc2) sha256 88b35f2b434b82cdaf2e07693649f2096ff53ef9f2f14f5cdb79ed0108cf5ff2
+Conj/AllButNimPeriod.lean:162:13: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Conj/AllButNimPeriod.lean:240:72: warning: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Conj/AllButNimPeriod.lean:665:14: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Conj/AllButNimPeriod.lean:667:14: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'AllButNimPeriod.conjecture_A10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllButNimPeriod.printed_m_zero_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc 0
