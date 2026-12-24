@@ -1,5 +1,7 @@
 # Proof: Bala's congruences for A193281 and A246689
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Fix an exponent m ≥ 2 and put r = m − 1. Let a(n) = n!·[xⁿ] F(x), where
 
   F(x) = 1/(1 − x^m)^(1 + 1/x + … + 1/x^r).

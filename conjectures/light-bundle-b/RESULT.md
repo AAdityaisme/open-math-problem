@@ -1,5 +1,7 @@
 # light-bundle-b: A394343, A391137, A374318, A272934, A225294, A140488
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-22. Lane light-bundle-b, round 4. Nothing pushed or posted.
 
 | Entry | Status | Counts |

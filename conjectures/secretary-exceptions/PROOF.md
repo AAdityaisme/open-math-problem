@@ -1,5 +1,7 @@
 # A306480: the convergent formula is false
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Notation: `S(r,k) = sum_{j=r}^{k-1} 1/j`; `P(k,r) = (r/k) S(r,k)` for r >= 1, `P(k,0) = 1/k`;
 `A054404(k)` = the r < k maximizing P(k,r) (largest r on a tie; the only tie is k = 2);
 `F(k) = floor(k/e - 1/(2e) + 1/2) = floor((2k-1)/(2e) + 1/2)`.

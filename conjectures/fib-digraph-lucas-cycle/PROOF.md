@@ -1,5 +1,7 @@
 # Proof: the longest cycle of the 2-Fibonacci digraph has Lucas length
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23.
 
 **Setup.** `F(n)` has as vertices the binary words of length `n` with no factor 11, and arcs `x₁…xₙ → x₂…xₙb`, where `b` is any letter if `xₙ = 0` and `b = 0` if `xₙ = 1`. A cycle is a closed walk through distinct vertices; a loop counts, with length 1. `L(n)` is the Lucas number (`L(0) = 2, L(1) = 1`). Let `C(n)` be the set of words with no 11 even when read cyclically (`xₙ` followed by `x₁`).

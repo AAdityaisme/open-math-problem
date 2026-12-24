@@ -1,5 +1,7 @@
 # secretary-exceptions (OEIS A306480): DISPROVED, light, with a counting caveat
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Date: 2026-12-23. The task was to prove the repaired formula. It is false, so this is a counterexample.
 
 **Result.** k0 = 69225339976850 is a term of A306480 that the entry omits. 2 k0 - 1 is not the denominator of any

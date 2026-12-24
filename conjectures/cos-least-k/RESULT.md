@@ -1,5 +1,7 @@
 # cos-least-k: A248359
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-22. Solver: Claude Opus 5.6, research sub-agent of thread dfa5d50a. Nothing posted, pushed or filed.
 
 **Status: settled. The conjecture is true for all n ≥ 1.**

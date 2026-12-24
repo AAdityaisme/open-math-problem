@@ -1,5 +1,7 @@
 # Kimberling reductions of three polynomial families: proof of four Barker g.f. conjectures
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Lean: `KimbReductionsIndirect.lean` (copy of `/Users/aadi/code/conjectures-lean/Conj/KimbReductionsIndirect.lean`).
 
 ## Setting

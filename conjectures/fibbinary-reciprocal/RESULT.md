@@ -1,5 +1,7 @@
 # fibbinary-reciprocal: SETTLED (proved), full Lean proof, very light
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Target: scout-round4g #10, OEIS A300630 (Rémy Sigrist, 2018). Nothing committed, pushed or posted.
 
 **Result.** A Fibbinary number `k` (no `11` in binary) has no `11` in the binary expansion of `1/k` exactly when `k` is a power of 2.

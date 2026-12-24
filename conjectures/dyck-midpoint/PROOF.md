@@ -1,5 +1,7 @@
 # Proof: two Dyck-path midpoint conjectures (A112412, A132889)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 U and D are up and down steps. A path of semilength n has 2n steps; step i (from 0) goes from x = i to x = i+1.
 
 ## 1. A112412

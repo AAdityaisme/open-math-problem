@@ -1,5 +1,7 @@
 # Paper proof: 13 of Kimberling's reductions by x² → x + c (2026-12-22)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 One argument covers all 13 entries. Lean version: `KimbReductionsExplicit.lean` in this folder.
 
 ## Setup

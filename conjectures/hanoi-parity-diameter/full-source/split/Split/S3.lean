@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 import Split.S3p0
 import Split.S3p1
 import Split.S3p2

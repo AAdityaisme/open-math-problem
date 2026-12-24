@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A331192 (Amiram Eldar, 2020): numbers whose Zeckendorf representation (A014417) and dual
 Zeckendorf representation (A104326) are both palindromic.  The entry says: "Apparently union of

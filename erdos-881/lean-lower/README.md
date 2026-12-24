@@ -1,5 +1,7 @@
 # Erdős Problem #881 is false at every order k ≥ 6 (Lean 4)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Status, 7 December 2026: machine-checked here; not yet reviewed by a mathematician.
 
 ```lean

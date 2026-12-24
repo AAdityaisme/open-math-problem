@@ -1,5 +1,7 @@
 # A361172: first occurrences sit at A060432
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Theorem.** In A361172, the value n first occurs at index A060432(n) = L(1) + … + L(n), where L = A002024
 (k appears k times). So the increasing list of first-occurrence indices is exactly A060432.
 

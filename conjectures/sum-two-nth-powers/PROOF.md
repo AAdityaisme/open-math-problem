@@ -1,5 +1,7 @@
 # Proofs for the two A366419 / A366420 comments
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Notation: `cnt(n,m)` = number of distinct values of `(x^n + y^n) mod n^m`; A121278(n) = `cnt(n,2)`.
 Call `z` *representable mod M* if `x^n + y^n ≡ z (mod M)` for some integers `x, y`.
 

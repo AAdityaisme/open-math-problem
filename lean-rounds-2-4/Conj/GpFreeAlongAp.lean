@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 A268811: the greedy sequence of positive integers with no three terms a(j), a(j+k), a(j+2k)
 in geometric progression. Settles Rémy Sigrist's 2021 comment on its first occurrences.

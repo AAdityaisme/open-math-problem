@@ -1,4 +1,6 @@
 # Proof of Hasler's conjecture on A355506
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-23
 
 **Notation.** a = A355506: a(n) is the least positive integer not used before such that a(m) = a(n)+1 implies

@@ -1,5 +1,7 @@
 # fracroot-floor: RESULT
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-22 (UTC). Solver: Claude Opus 5.5, research sub-agent of thread dfa5d50a. Nothing posted,
 pushed or filed anywhere.
 

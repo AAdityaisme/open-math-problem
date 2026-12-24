@@ -1,5 +1,7 @@
 # Proofs: ten floor / ceiling / strict Pisot recurrences
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Lean: `PisotTL.lean` (all steps below are checked there). Write a for the Pisot sequence, D_n = w_n w_{n+2} − w_{n+1}².
 
 **Rounding windows.** Let c be the linear candidate with the right initial terms, c > 0, and R_n = c_{n+1}² − c_n c_{n+2}.

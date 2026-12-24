@@ -1,5 +1,7 @@
 # fib-digraph-lucas-cycle: SETTLED (proved), full Lean proof
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Target: scout-round4g #1, OEIS A359997 (Pontus von Brömssen, 2023). Nothing committed, pushed or posted.
 
 **Result.** For every `n ≥ 1`, the longest directed cycle in the 2-Fibonacci digraph of order `n` has length A080023(n). That is 2 for `n = 1` and the Lucas number `L(n)` for `n ≥ 2`.

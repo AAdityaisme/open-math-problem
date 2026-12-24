@@ -1,5 +1,7 @@
 # Proof: the Fibbinary numbers in A300630 are the powers of 2
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Claim (Sigrist, A300630).** Let `k ≥ 1` have no two consecutive ones in binary. Then the binary expansion of `1/k` has no two consecutive ones if and only if `k` is a power of 2.
 
 **Step 1. Size of a Fibbinary number.** Let `2^m` be the top power of 2 in `k`. No two ones are adjacent, so

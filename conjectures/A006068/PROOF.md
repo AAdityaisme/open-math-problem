@@ -1,5 +1,7 @@
 # Proof of Kurkov's recurrence for A006068
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Let G(x) = x XOR ⌊x/2⌋ (Gray code) and g its inverse (A006068). Recursively g(0) = 0, g(n) = n XOR g(⌊n/2⌋); then g(n)/2 = g(n/2) by induction, so G(g(n)) = g(n) XOR g(⌊n/2⌋) = n. G is injective (g(G(m)) = m by the same induction), so g is the unique inverse.
 
 **g is XOR-linear.** g(a XOR b) = g(a) XOR g(b), by strong induction on a, since ⌊(a XOR b)/2⌋ = ⌊a/2⌋ XOR ⌊b/2⌋. Also x < 2^k implies g(x) < 2^k.

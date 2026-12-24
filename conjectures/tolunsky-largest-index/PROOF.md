@@ -1,5 +1,7 @@
 # A367039: the distinct values are A085262
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 a(1) = 0, a(2) = 1, and for n ≥ 3, a(n) is the largest index j < n with j ≠ i ± a(i) for all i < n.
 Call j *hit* if j = i ± a(i) for some earlier i. Let V be the set of nonzero values of a.
 

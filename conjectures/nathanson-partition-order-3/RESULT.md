@@ -1,8 +1,10 @@
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 settled: order 3 only. Full paper proof below. **Both directions are now checked in Lean** (2026-12-10 late evening: `lean/NathansonOrder3Main.lean`, theorem `nathanson_order_three`, 1,644 lines over five files, standard axioms only, re-run by the orchestrator; see section 10). An earlier version of this line said the minimal direction was on paper only. Refereed once by a different model (Gemini 4 Hydrogen, `REFEREE.md`, 2026-12-10: no error found, two wording fixes applied). Part of the result was already published (section 9); one related paper is still unread.
 
 # Nathanson's partition problem for minimal asymptotic bases, order 3
 
-Updated: 2026-12-10 21:45 PST (an earlier version of this line said "2026-12-11 01:30 PST"; that time was not read from the clock and was wrong). Author: research sub-agent (Claude Fable 5.2), directed by Aadi. Scripts: `checks/` in this folder (copies; they were run in `/Users/aadi/code/conjectures-scratch/round2-edge/nath/`, where the scan outputs also are). Lean: `lean/NathansonOrder3.lean`.
+Updated: 2026-12-10 21:45 PST (an earlier version of this line said "2026-12-11 01:30 PST"; that time was not read from the clock and was wrong). Drafted by a research sub-agent (Claude Fable 5.2), directed by Aadi. Scripts: `checks/` in this folder (copies; they were run in `/Users/aadi/code/conjectures-scratch/round2-edge/nath/`, where the scan outputs also are). Lean: `lean/NathansonOrder3.lean`.
 
 Claim labels: **proved here** (full argument below), **computed** (command given), **cited** (source and theorem).
 

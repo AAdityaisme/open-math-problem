@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A368427 (Sigrist, 2023): the fixed points of the Christmas-tree-pattern
 permutation are exactly the nonzero terms of A088163.

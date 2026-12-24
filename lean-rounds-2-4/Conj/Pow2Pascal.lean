@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A307433 (Rémy Sigrist, 2019): Pascal's triangle in which a sum that is not a power of 2 is
 replaced by 1. The entry says: "Apparently, for any k > 0, the value 2^k first occurs on row

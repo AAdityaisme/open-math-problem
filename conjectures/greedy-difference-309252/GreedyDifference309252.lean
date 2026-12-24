@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A309252: "a(n) is the least number not in the sequence so far and whose absolute difference
 from a(n-1) is not in the sequence so far, with a(1) = 1 and a(2) = 2."

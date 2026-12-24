@@ -1,5 +1,7 @@
 # within-two-permutations: A000898 (Myerson 2003)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. **Status: settled (true), full statement in Lean. The proof is light: about half a page.**
 Not claimed as a first: the argument is elementary and may be known informally.
 

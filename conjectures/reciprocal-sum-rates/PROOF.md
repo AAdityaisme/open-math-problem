@@ -1,5 +1,7 @@
 # A248148: a(n+1) − a(n) ∈ {0, 1}
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 c(h) = 1/C(2h,h), r = 1/3 + 2π/√243, w(k) = r − Σ_{h=1..k} c(h), a(n) = least k with w(k) < 3^(−n).
 
 **r is the sum from h = 1.** With J(h) = ∫₀¹ (x(1−x))^h dx, integrating the derivative of (2x−1)(x(1−x))^(h+1) gives

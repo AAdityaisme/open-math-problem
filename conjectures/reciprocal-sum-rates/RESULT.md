@@ -1,5 +1,7 @@
 # reciprocal-sum-rates: A248148, A248178
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-22. Solver: Claude Opus 5.6, research sub-agent of thread dfa5d50a. Nothing posted, pushed or filed.
 
 **Status: A248148 settled (true for all n ≥ 1, with a disclosed misprint in the entry). A248178 already settled: it follows from Ohtsuka–Nakamura 2008/09, so do not count it.**

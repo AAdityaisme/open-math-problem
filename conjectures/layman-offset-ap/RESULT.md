@@ -1,4 +1,6 @@
 # A105266 (John W. Layman, 2005): SETTLED, true for all terms
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-23
 
 **Result.** The greedy sequence with no x < y < z, z − y = y − x + 1, is exactly the set of positive integers whose

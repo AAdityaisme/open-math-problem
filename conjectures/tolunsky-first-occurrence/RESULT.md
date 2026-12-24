@@ -1,5 +1,7 @@
 # tolunsky-first-occurrence: A361172
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Status: settled. The conjecture is true for all n ≥ 1.** (2026-12-23)
 
 **The proof is light:** about a page, one induction once you see the row shape. Expect a referee to call it routine.

@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 diam(H̃_4^n) = A_n = a_n for every n ≥ 1 (arXiv:2510.22361v2, conj:diameter_equals_a_n), with no hypothesis.
 Upper bound: Conj/HanoiParityDiameter.lean. Lower bound A_n ≥ a_n: `Mehiri.conjecture2`, by F. Norris

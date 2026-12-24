@@ -1,5 +1,7 @@
 # A273098 (Robert Israel, 2016): a(2^k − 1) = 2^k for k ≥ 3
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Status: settled, true for every k ≥ 3.** Paper proof in [PROOF.md](PROOF.md). Full Lean 4 proof in
 [PascalDiscriminator.lean](PascalDiscriminator.lean). No outside referee has read either. 2026-12-22.
 

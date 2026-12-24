@@ -1,5 +1,7 @@
 # A273098: a(2^k − 1) = 2^k for every k ≥ 3
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Notation: k ≥ 3, M = 2^k, N = M − 1, B(j) = C(N, j) for 0 ≤ j ≤ N. So 8 | M, and B(j) = B(N − j).
 "m separates" means B(0), …, B(⌊N/2⌋) are pairwise incongruent mod m. We show that M separates and that no
 m with 1 ≤ m < M does.

@@ -1,4 +1,6 @@
 # comp-eq-sum-5n (OEIS A305847, A305848): settled, with one correction at n = 1
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-23
 
 **Verdict.** Kimberling's bounds are proved for all n ≥ 1, except that the second chain's strict lower bound is false at n = 1

@@ -1,5 +1,7 @@
 # Proof: the A247971 and A247973 steps are 0 or 1
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Definitions (OEIS).** v(1) = 0, v(2) = 1, v(n) = v(n−1)/(n−2) + v(n−2). For k ≥ 1 put
 
 - U_k = 4k / v(2k)², error a_k = U_k − π. A247971(n) = least k with a_k < 1/n.

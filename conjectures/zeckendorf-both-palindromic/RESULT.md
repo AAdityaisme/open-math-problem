@@ -1,5 +1,7 @@
 # A331192: numbers palindromic in both Zeckendorf and dual Zeckendorf form
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. **Status: settled (proved for all n, checked in Lean 4).** Nothing committed, pushed or posted.
 
 ## The five checks

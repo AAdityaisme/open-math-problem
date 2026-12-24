@@ -1,5 +1,7 @@
 # A268696 (Seelmann, Sloane) and A329981 (Sigrist): settled, proved
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-22. Lean-checked. Nothing pushed or posted. No human referee yet.
 
 **Bottom line.** All of it is true.

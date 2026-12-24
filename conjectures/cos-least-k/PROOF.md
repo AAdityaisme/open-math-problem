@@ -1,5 +1,7 @@
 # A248359: a(n+1) − a(n) ∈ {4, 5}
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 a(n) = least k ≥ 1 with cos(π/k) + 1/(kn) > 1. Put h(k) = 1/(k(1 − cos(π/k))) and A = 2/π² (0.2026 < A < 0.2027).
 Then the condition is exactly n < h(k).
 

@@ -1,4 +1,6 @@
 # A355506 (M. F. Hasler, 2022): SETTLED, true for all n
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-23
 
 **Result.** Apart from the initial 1 and 2, the even numbers occur in order at the indices A136119 and the odd numbers

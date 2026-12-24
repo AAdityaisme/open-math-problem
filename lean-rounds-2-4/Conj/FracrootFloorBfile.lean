@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 import Conj.FracrootFloor
 
 /-! Data match: every row of each OEIS b-file (fetched 2026-12-21) is a theorem about the

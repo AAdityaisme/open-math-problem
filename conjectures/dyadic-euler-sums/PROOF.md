@@ -1,5 +1,7 @@
 # Proof: dyadic block sums equal e.g.f. coefficients (MO 448144)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Fix integers m, k. Let A = exp(x + m∬A^k), with zero integration constants. A exists, is unique, and A(0) = 1.
 Let b be the recursion of the question with b(0) = 1, and s(n) = Σ_{j<2^n} b(j).
 **Claim:** s(n) = (n+1)! [x^(n+1)] A for every n ≥ 0.

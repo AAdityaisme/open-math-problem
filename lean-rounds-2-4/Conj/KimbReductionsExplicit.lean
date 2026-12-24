@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 Kimberling's reductions by x^2 -> x + c: thirteen OEIS g.f. conjectures (Colin Barker, 2012).
 

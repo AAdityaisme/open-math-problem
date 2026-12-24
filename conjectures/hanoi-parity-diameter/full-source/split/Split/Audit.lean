@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 import Split.Full
 open HanoiParityDiameter
 example : ∀ n : ℕ, 1 ≤ n → (graph n).diam = (graph n).dist (tower1 n) (tower2 n) ∧

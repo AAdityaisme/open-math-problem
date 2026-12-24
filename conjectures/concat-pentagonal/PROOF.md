@@ -1,5 +1,7 @@
 # Schoenfield's formula for A264776 fails at n = 15
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Setup.** a(n) is the least positive integer such that P_n = a(1)|a(2)|...|a(n) (decimal concatenation) is
 pentagonal. The conjecture: a(n) = ceil((a(n-1) + 5/12)·10^(7·2^(n-6))) for all n ≥ 7.
 

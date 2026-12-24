@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A247971 and A247973 (Clark Kimberling, 2014): both sequences "appear" to have
 a(n+1) - a(n) in {0,1} for n >= 2. This file proves both statements (in fact for n >= 1).

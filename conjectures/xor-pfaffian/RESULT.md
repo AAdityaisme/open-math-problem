@@ -1,5 +1,7 @@
 # xor-pfaffian: A359335 (Andrei Zabolotskii, 2022)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23
 **Status: settled (proved for every n > 1, Lean-checked).** Not yet read by a second referee.
 

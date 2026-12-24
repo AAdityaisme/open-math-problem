@@ -1,5 +1,7 @@
 # OEIS A350520: the power-of-2 step of Pfoertner's conjecture, checked in Lean
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 ## The conjecture
 
 Let a(n) be the number of distinct polynomials f(f(x)), where f runs over the monic polynomials of degree n with coefficients in the two-element field F_2. Hugo Pfoertner conjectured ([OEIS A350520](https://oeis.org/A350520), 2022) that for n ≥ 2

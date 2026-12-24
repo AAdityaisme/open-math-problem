@@ -1,5 +1,7 @@
 # mod3-triangle-symmetry: A361818, A361833, A371636 (Sigrist)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23
 
 **Verdict: two of three were already settled by others; the third (A361833) is proved here and Lean-checked.**

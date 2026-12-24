@@ -1,5 +1,7 @@
 # A268696 and A329981: proof
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Both are x(1) = init, x(n+1) = ⌊m/d⌋, m = number of occurrences of x(n) in x(1..n), with (init, d) = (1, 2) and (0, 3).
 The state after n terms is the current term plus the occurrence count of every value. If the current term is A with count m, the next is ⌊m/d⌋.
 Index zeros by N = number of earlier zeros. The proof gives the exact counts at the N-th zero and shows one sweep carries them to N+1.

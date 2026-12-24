@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 Records of the nested-quotient sequences OEIS A130147 and A132424 (J. W. Layman's 2007 conjectures).
 

@@ -1,5 +1,7 @@
 # A309252: proof of Robert Israel's conjecture
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 a(1) = 1, a(2) = 2, and for n ≥ 2, a(n+1) is the least k with neither k nor |k − a(n)| in S_n = {a(1), …, a(n)}.
 
 **Theorem.** For n ≥ 1, a(n+1) = a(n) + 3 if and only if n ≠ 1 and n is not of the form 7·2^k − 3 (k ≥ 0).

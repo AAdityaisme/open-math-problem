@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-! ### Level-1 toolkit: valuation parities
 
 The chain lemmas say that membership on one residue class is the parity of a `p`-adic valuation.

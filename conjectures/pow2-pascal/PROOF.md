@@ -1,4 +1,6 @@
 # Proof: 2^k first occurs on row A206332(k) of A307433
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-23
 
 T(n,j), 0 ≤ j ≤ n, is the triangle: edges are 1; an inner entry is the sum s of the two entries above it if s is a power of 2, else 1.

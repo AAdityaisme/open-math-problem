@@ -1,5 +1,7 @@
 # Paper proof: A325444
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Let S = A325417, the greedy sequence avoiding 2y or 3y+1 of earlier terms.
 
 **Lemma (membership).** S is increasing, and x ∈ S if and only if x ≥ 1 and no y ∈ S with y < x has f(y) = x or g(y) = x. (Greedy: the next term is the least positive integer not yet excluded; Lean `Avoid.mem_range_iff`.)

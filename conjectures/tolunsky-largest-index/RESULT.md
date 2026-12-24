@@ -1,5 +1,7 @@
 # tolunsky-largest-index: A367039
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Status: settled. The conjecture is true for every term.** (2026-12-23)
 
 **The proof is light:** under a page, elementary, and a referee would likely call it routine. The one idea is that

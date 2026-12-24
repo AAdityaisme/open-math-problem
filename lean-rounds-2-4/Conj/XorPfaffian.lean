@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A359335 (A. Zabolotskii, 2022).  a(n) is the square root of the determinant of the
 skew-symmetric 2n × 2n matrix with entries i XOR j for i < j, 1 ≤ i, j ≤ 2n.

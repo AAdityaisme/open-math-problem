@@ -1,5 +1,7 @@
 # fracroot-floor: paper proof
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-21. Lean: `Conj/FracrootFloor.lean` (copy in this folder).
 
 Every entry is `a(n) = ⌊1/{(c + n^k)^(1/k)}⌋` with `k = 4` (or `k = 3` for A184534) and

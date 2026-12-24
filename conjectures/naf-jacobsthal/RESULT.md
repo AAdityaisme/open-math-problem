@@ -1,3 +1,5 @@
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Status: SETTLED (proved, Lean-checked), 2026-12-23. The proof is light.** For the greedy sequence A377980, |a(n) − n| is a Jacobsthal number for every n ≥ 0. Nothing has been committed, posted or published.
 
 # naf-jacobsthal: OEIS A377980 (Rémy Sigrist, 28 Dec 2024)

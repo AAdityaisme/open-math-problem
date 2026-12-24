@@ -1,5 +1,7 @@
 # kaprekar-base-7: Myers's 2009 conjecture in A008722 is true
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Status: **settled (proved)**, 2026-12-23, Lean-checked. **The proof is light**: known method, finite case check.
 Existence was already known (Kay and Downes-Ward 2022). The new part is completeness.
 

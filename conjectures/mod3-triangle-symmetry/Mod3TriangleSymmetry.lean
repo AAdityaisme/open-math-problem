@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A361833 (Rémy Sigrist, 2023): "Empirically, for any w > 0, there are A117855(w) positive terms
 with w ternary digits."  A361833 = fixed points of A361832, the left border of the mod-3 triangle

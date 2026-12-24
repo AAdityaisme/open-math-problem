@@ -1,5 +1,7 @@
 # Proof: the horizontal period of L(b; x1, 0; x2, y2)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Every step below is checked in `LengyelTransferPeriod.lean`; lemma names are in brackets.
 
 **Setting.** `b, x1, x2 ≥ 1`, `0 < c < 2b` (`c` is the paper's `y2`), `gcd(x1,x2) = gcd(b,c) = 1`.

@@ -1,5 +1,7 @@
 # Proof: single-piece boards and gap laws of Inverse Treblecross
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Source: Liang and Li, arXiv:2604.16759v2, Section 5. Lean: [InverseKcrossRest.lean](InverseKcrossRest.lean).
 
 Two players alternately put an X in an empty cell of a strip; three X in a row are forbidden; the player who

@@ -1,4 +1,6 @@
 # Proof of Layman's conjecture for A105266
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-23
 
 **Theorem.** Let a(1) = 1 and let a(n) be the least integer above a(n−1) such that no three terms x < y < z satisfy

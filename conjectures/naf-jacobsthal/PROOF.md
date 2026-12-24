@@ -1,5 +1,7 @@
 # |a(n) − n| is always a Jacobsthal number (A377980)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Notation.** neg(n) = A184616(n). J₀, J₁, … = 0, 1, 1, 3, 5, 11, … (A001045). M_k = ⌊(2^k − 1)/3⌋, so
 3M_k is 2^k − 1 or 2^k − 2, and J_{k+1} = 2M_k + 1. M_k is the largest integer whose NAF uses only bits
 below k − 1. "n has digit k" means that bit k of neg(n) is 1, i.e. the NAF of n has −1 at place k.

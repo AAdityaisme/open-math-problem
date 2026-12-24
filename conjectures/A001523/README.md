@@ -1,5 +1,7 @@
 # OEIS A001523 / A342528: Chaz Reid's 2026 stacks conjecture
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Status: proved (Lean-checked, 2026-12-09).** Not announced anywhere.
 
 ## Statement

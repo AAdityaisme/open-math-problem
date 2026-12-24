@@ -1,5 +1,7 @@
 # Limit-reversing the Fibonacci word: proofs
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Everything here is checked in `LimitReverseFibonacci.lean`; Lean names are in brackets.
 
 **Setup.** `φ = (1+√5)/2`, `w = φ − 1 = 1/φ`, so `w² = 1 − w`. `F_1 = F_2 = 1`. `A(n) = ⌊nφ⌋`, `f(n) = nφ − A(n)`.

@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A361172 (Neal Gersh Tolunsky, 2023): "a(n) is the smallest positive number not among the terms
 between a(n-1) and the previous most recent occurrence of a(n-1) inclusive; if a(n-1) is a first

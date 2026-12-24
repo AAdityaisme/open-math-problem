@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A306480: numbers k such that A054404(k) is not floor(k/e - 1/(2e) + 1/2).
 Corbelli's 2021 formula line says that every term comes from the denominator d of a convergent

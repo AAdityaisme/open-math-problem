@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 import Split.Basic
 import Mehiri2.SymInst
 import Mehiri2.IntInst

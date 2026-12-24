@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 Cigler, arXiv:1501.04750v6, Conjectures 3.1 and 3.2 (Hankel determinants of strip polynomials),
 with the exponent ⌊(n+1)²/2⌋ corrected to ⌊(n+1)²/4⌋.

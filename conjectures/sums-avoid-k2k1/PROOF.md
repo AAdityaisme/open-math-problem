@@ -1,5 +1,7 @@
 # A202024: proof of Layman's description of the tail
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Notation: `a(1), a(2), …` is the sequence, `P(n) = a(1)+…+a(n)`, `P(0) = 0`. Call `s` *forbidden* if `s = k²+k+1`, `k ≥ 1` (3, 7, 13, 21, …).
 
 ## Theorem

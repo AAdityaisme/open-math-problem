@@ -1,5 +1,7 @@
 # A073720 (Cloitre): proof
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 b(1) = 1, b(k+1) = b(k) − k·trunc(k/b(k) + 1); a(n) = successive absolute values taken by b.
 
 **Start.** By direct computation b(1..4) = 1, −1, 1, −11.

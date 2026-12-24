@@ -1,5 +1,7 @@
 # Fixed points of A368427 (Christmas tree pattern permutation)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Theorem.** For n ≥ 1, A368427(n) = n if and only if n is a term of A088163. The fixed points are the numbers
 2^k − 1 (k ≥ 1) and 2(4^m − 1)/3 (m ≥ 1), in binary 11…1 and 1010…10.
 

@@ -1,5 +1,7 @@
 # Proof: reflection symmetry of A356326
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Write F for the Fibonacci numbers, and w(i) = F(−i), so w(i) = F(i) for odd i and w(i) = −F(i) for even i.
 A *representation* of an integer v is a finite set S of indices i ≥ 1, no two consecutive, with v = Σ_{i∈S} w(i).
 Every integer has exactly one (Bunder, Fib. Quart. 30.2 (1992), 111–115; reproved below). Call it rep(v).

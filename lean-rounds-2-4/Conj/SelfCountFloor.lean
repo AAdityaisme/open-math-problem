@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A268696 (David Seelmann, 2016) and A329981 (Remy Sigrist, 2019).
 

@@ -1,5 +1,7 @@
 # Proof: the least period of all-but nim with excluded moves {a, b, a+b, 2a+b}
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-24. The Lean file `AllButNimPeriod.lean` follows this text step by step; lemma names are in brackets.
 
 ## Statement

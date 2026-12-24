@@ -1,5 +1,7 @@
 # A056744 (least number containing 1..n in binary): 3 of 4 conjectures proved
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23 (solver lane, Claude Opus 5.6). Nothing committed, pushed or posted.
 
 **Verdict:** the three conjectures about n near powers of two are proved for all parameters, with a full Lean 4 proof. The fourth (prefix of a(n) for every n > 1) is **not** proved, except at n = 2^k + 1.

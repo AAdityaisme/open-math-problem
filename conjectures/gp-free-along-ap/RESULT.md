@@ -1,4 +1,6 @@
 # gp-free-along-ap (OEIS A268811): SETTLED, with an off-by-one in the printed index
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-23. Solver: Claude Opus 5.6. Nothing committed, pushed or posted. Proof: `PROOF.md`. Lean: `GpFreeAlongAp.lean`.
 
 **Read this before counting it.** Taken literally, the second half of the comment is false: it says A265316(k+1), and the true

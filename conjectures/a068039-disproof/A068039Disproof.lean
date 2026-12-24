@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A068039: "Number of subsets of {1,2,3,...,n} that sum to 0 mod 18."
 The entry's formula line reads "Empirical G.f.: -(12*x^35 + ... - x + 1) /

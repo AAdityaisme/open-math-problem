@@ -1,5 +1,7 @@
 # Ten conjectures
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-09
 
 Goal, set 2026-12-08: ten published conjectures or open problems settled here.

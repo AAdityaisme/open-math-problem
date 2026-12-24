@@ -1,4 +1,6 @@
 # Greedy XOR walks are Gray codes over a greedy basis
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-23
 
 ⊕ is bitwise XOR. Let S be any set of nonnegative integers. The greedy walk has a(0) = 0, and a(n+1) = a(n) ⊕ s, where

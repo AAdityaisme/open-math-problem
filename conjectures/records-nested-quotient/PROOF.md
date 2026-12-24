@@ -1,5 +1,7 @@
 # Records of a(n+1) = a(floor(n/a(n))) + c
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Fix c ≥ 1, a(0) = 1. Put u_k = 1 + ck, R_0 = 0, R_{k+1} = u_k R_k + 1.
 (c = 1: R = A002627. c = 2: R = A286286.)
 

@@ -1,5 +1,7 @@
 # Proof: M_k(4N) ≡ M_k(N) (mod 32 / 128), arXiv 2612.30858, Conjecture in §6
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Claim** (Kalita–Saikia, arXiv:2612.30858 v1, final section). Let k, N ≥ 1.
 (i) If k ≡ 1 (mod 4) and N ≡ 3, 5 (mod 8), then M_k(4N) ≡ M_k(N) (mod 32).
 (ii) If k ≡ 4 (mod 8) and N ≡ 5 (mod 8), then M_k(4N) ≡ M_k(N) (mod 128).

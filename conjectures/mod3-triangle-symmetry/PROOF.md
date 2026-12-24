@@ -1,5 +1,7 @@
 # Proofs
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Notation: base word a_0 … a_{w-1} over F_3, a_0 the most significant digit.
 T(0,j) = a_j and T(i+1,j) = −(T(i,j) + T(i,j+1)). The left border is b_i = T(i,0); write b = L(a).
 

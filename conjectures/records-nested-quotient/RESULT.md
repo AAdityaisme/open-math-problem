@@ -1,3 +1,5 @@
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 > **Priority note (orchestrator, 2026-12-22):** N. G. Ritiv, *Windows in the family*, Zenodo [10.5281/zenodo.24254659](https://doi.org/10.5281/zenodo.24254659) (2026-11-15, §2) already states the first-occurrence recurrence and block property that imply both claims, without proof. This work is the first proof we found of a previously stated result, not a new statement. Any claim of novelty below is withdrawn in that sense.
 
 # records-nested-quotient: SETTLED (proved), both entries

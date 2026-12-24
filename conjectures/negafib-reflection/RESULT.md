@@ -1,3 +1,5 @@
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Status: SETTLED (proved, Lean-checked), 2026-12-23. The proof is light.** Sigrist's reflection symmetry for A356326 holds for every k and m. Nothing has been committed, posted or published.
 
 # negafib-reflection: OEIS A356326 (Rémy Sigrist, Aug 03 2022)

@@ -1,5 +1,7 @@
 # Inverse k-cross on an empty strip, k odd
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Let k = 2m+1, m ≥ 1, and P = 3m+2. Players alternately put an X in an empty cell of a strip of `a` cells, never
 creating k consecutive X's; a player who cannot move loses. Let G(a) be the Sprague–Grundy value of the empty strip.
 

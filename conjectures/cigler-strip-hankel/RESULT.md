@@ -1,5 +1,7 @@
 # cigler-strip-hankel: Cigler, arXiv:1501.04750v6, Conjectures 3.1 and 3.2
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23 (Part 3 in Lean). **Status: settled, Lean-checked.** There is a complete paper proof of the
 corrected statement for all k and all r ([PROOF.md](PROOF.md)), and Lean now proves the whole `Statement`
 (`CiglerStripHankel.statement : Statement`: Parts 1, 2 and 3, both parities, every k and every 1 ≤ r ≤ k−1), with

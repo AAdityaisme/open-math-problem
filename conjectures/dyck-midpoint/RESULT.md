@@ -1,5 +1,7 @@
 # dyck-midpoint: A112412 and A132889 (Scambler 2012)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. **Status: settled. Both statements are true for every n, with full Lean proofs.**
 
 ## The five checks

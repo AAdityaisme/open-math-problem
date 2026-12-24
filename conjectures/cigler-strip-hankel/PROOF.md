@@ -1,5 +1,7 @@
 # Proof of Cigler's Conjectures 3.1 and 3.2 (arXiv:1501.04750v6), corrected exponent
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Paper proof, all parameters. Lean now proves the whole statement (`CiglerStripHankel.statement`);
 its Part 3 route differs in detail from Steps 3–4 here (no Jacobi theorem, no σ_0); see RESULT.md item 4.
 

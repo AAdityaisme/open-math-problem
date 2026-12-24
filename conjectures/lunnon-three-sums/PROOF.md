@@ -1,5 +1,7 @@
 # Lunnon's description of A140401: proof
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Notation: φ = (1+√5)/2, F_k Fibonacci numbers, f(a) = ⌊3φa⌋. Lemma names are those in `LunnonThreeSums.lean`.
 
 **Theorem.** Let S be the set of sums of three distinct elements taken inside one of the classes

@@ -1,5 +1,7 @@
 # sums-avoid-k2k1: A202024 (Layman)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23
 
 **Verdict: settled. Layman's description is true for all n; full statement Lean-checked. The proof is light (about one page).**

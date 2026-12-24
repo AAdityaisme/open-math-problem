@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A355506 (Ali Sada, 2022), conjecture of M. F. Hasler (comment of Jul 04 2022):
 "It seems that all the odd numbers occur in order at indices A184119 and the even numbers

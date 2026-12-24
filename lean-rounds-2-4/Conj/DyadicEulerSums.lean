@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 MathOverflow 448144 (user231922, 2023): "Sequences that sum up to possible generalization of
 Euler or up/down numbers (A000111)".

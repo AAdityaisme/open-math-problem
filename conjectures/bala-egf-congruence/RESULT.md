@@ -1,5 +1,7 @@
 # bala-egf-congruence: A193281 and A246689 (Peter Bala, 2014)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-22
 **Status: settled (both statements proved for every n, Lean-checked).** Difficulty: easy. The proof is half a page;
 do not present it as a hard result. Not refereed by a second reader. Nothing pushed or posted.

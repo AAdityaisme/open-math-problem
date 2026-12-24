@@ -1,5 +1,7 @@
 # Proof of the ratio formula in A359335
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Notation: e(n) is the highest power of 2 dividing n; [x odd] is 1 or 0; sgn is the sign. a(n)² = det J_n, where J_n has
 entries sgn(j−i)·(i XOR j) for 1 ≤ i, j ≤ 2n. **Claim:** a(n)/a(n−1) = 2(4e(n)−1)/(2e(n)−1) for n > 1.
 

@@ -1,5 +1,7 @@
 # RESULT: overpartition-missing-integers (scout-round4i #1)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Status: settled (proof), Lean-checked, full statement.** 2026-12-23.
 
 Kalita–Saikia, *On the Parity Bias of Missing Integers in Overpartition k-Tuples*, arXiv:2612.30858 v1

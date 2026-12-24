@@ -1,5 +1,7 @@
 # OEIS A192752: Mathar's 2014 generating function
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Status: proved (Lean-checked, 2026-12-09).** Not announced anywhere. Honest weight: this is a routine linear-recurrence fact (the kind Ekhad–Yang–Zeilberger call a "provable conjecture"), but nobody had written the proof down and the entry still calls it a conjecture.
 
 ## Statement

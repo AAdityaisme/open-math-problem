@@ -1,5 +1,7 @@
 # A331192: proof
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 F(1) = F(2) = 1. Digits have weights F(2), F(3), … = 1, 2, 3, 5, … from the right.
 
 **Theorem.** The Zeckendorf word (no 11) and the dual Zeckendorf word (no 00) of n are both palindromes

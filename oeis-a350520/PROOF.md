@@ -1,5 +1,7 @@
 # OEIS A350520 (Pfoertner's conjecture): a proof on paper
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-02 (third version). Written and checked by one agent in one session. **Not
 reviewed by anyone else and not formalised in Lean.** Lemmas marked (num) were also tested
 numerically (scripts in this folder).

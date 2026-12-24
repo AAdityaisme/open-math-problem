@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 Peter Bala's 2014 congruences for OEIS A193281 and A246689.
 

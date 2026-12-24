@@ -1,3 +1,5 @@
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Status: SOLVED: a(24) = 376, and the bonus a(26) = 442.** For each, we found an explicit solution that matches Winkler's lower bound, and an independent checker verified it. With Strehler's values, A013927 is now known for every n ≤ 27. Nothing has been posted or published yet; no Lean check was done in this run.
 
 # A013927 at n = 24

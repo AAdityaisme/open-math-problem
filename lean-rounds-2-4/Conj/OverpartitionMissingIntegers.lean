@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 Kalita–Saikia, arXiv:2612.30858, final-section conjecture: for k ≡ 1 (mod 4), N ≡ 3, 5 (mod 8),
 M_k(4N) ≡ M_k(N) (mod 32); for k ≡ 4 (mod 8), N ≡ 5 (mod 8), M_k(4N) ≡ M_k(N) (mod 128).

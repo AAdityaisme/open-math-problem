@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A273098, conjecture of Robert Israel (15 May 2016): "It appears that a(2^k-1) = 2^k for k >= 3",
 where a(n) is the discriminator of binomial(n,0), ..., binomial(n, floor(n/2)).

@@ -1,5 +1,7 @@
 # truncated-support-atomic: SETTLED (false as printed; exact correction proved)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Source: Ankita Dargad, Urban Larsson, *Partizan Subtraction with Full and Truncated Support*,
 [arXiv:2607.27989v1](https://arxiv.org/abs/2607.27989) (only version), Open Problems, `con: AW of TS for all k<b-a`.
 

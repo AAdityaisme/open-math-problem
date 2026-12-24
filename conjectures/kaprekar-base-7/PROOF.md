@@ -1,5 +1,7 @@
 # The base-7 Kaprekar fixed points are counted by A008722
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Theorem.** For every n ≥ 0, the number of (n+11)-digit fixed points of the base-7 Kaprekar map A165071 is the
 coefficient of x^n in 1/((1−x²)²(1−x⁹)).
 

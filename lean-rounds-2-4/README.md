@@ -1,5 +1,7 @@
 # Lean sources for rounds 2 to 4
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 59 files, copied byte for byte from the working Lean project. Which file proves what: `../conjectures/CLAIMS-2026-12-24.md`.
 
 Toolchain: `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`.

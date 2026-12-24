@@ -1,5 +1,7 @@
 # inverse-kcross-odd: SETTLED (proved, all odd k ≥ 3)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Source: Kai Liang, Muxi Li, *A Weak Solution of Inverse Treblecross*,
 [arXiv:2604.16759v2](https://arxiv.org/abs/2604.16759) (v2 is the latest version), Section 5.3, `conj:k_odd`.
 

@@ -1,5 +1,7 @@
 # hanoi-parity-diameter: diam(H̃_4^n) = A_n = a_n
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Target: scout-round4g #8. Nothing here has been committed, pushed or posted.
 
 **Status: settled. `diameter_conjecture` is Lean-checked end to end with no hypothesis, using F. Norris's Conjecture 2 theorem for the lower bound.**

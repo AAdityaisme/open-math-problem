@@ -1,5 +1,7 @@
 # schroeder-morphism-records: settled (true, for all terms)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Date: 2026-12-23. Target: scout-round4f #3. Proof: [PROOF.md](PROOF.md). Lean: [SchroederMorphismRecords.lean](SchroederMorphismRecords.lean), log [lean.log](lean.log).
 
 ## Statement vs source

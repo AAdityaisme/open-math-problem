@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A140401 (Fred Lunnon, Jun 20 2008).
 S is the set of sums of three distinct elements of A140398, or of A140399, or of A140400, the classes of

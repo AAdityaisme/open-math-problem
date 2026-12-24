@@ -1,5 +1,7 @@
 # A343312 (Sigrist, balanced ternary greedy): both conjectures proved
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Status: **settled (proof), Lean checked.** Not published, not posted, not committed.
 
 ## Statement against source

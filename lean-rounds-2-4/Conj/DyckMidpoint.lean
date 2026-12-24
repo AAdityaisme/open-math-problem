@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 Two Dyck-path midpoint conjectures of David Scambler (OEIS, Aug 08 2012).
 

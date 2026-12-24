@@ -1,5 +1,7 @@
 # Proof: atomic weights in Truncated Support
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Every step below is in `TruncatedSupportAtomic.lean`; lemma names are in brackets.
 
 **Setup.** 1 ≤ a, 1 ≤ τ < b−a. Left removes 1..a tokens, Right removes τ+1..b. G(n) is the heap of n.

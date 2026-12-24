@@ -1,5 +1,7 @@
 # kimb-reductions-explicit: RESULT (2026-12-22)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Status: settled.** All 13 of Colin Barker's 2012 "Empirical G.f." conjectures below are proved, on paper
 (`PROOF.md`) and in Lean 4 (`KimbReductionsExplicit.lean`: no `sorry`, no `native_decide`, axioms only
 propext, Classical.choice, Quot.sound).

@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
   Assembly: the integer chain (levels 0..13), the symbolic chain (all levels ≥ 13), and Conjecture 2.
 -/

@@ -1,5 +1,7 @@
 # A073720 (Cloitre, 2002): settled, proved
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-22. Lean-checked. Nothing pushed or posted. No human referee yet.
 
 **Bottom line.** The whole "It appears" statement is true: the closed form and the description of every b(k). Barker's empirical

@@ -1,5 +1,7 @@
 # A343312: the greedy sequence written out, and both conjectures
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 2026-12-23. The Lean file `BalancedTernaryGreedy.lean` follows this proof; lemma names are in brackets.
 
 ## Setup

@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 An exact splitting of `Mehiri.checkStep` (github.com/12fn/mehiri-parity-hanoi) into small independent
 checks, so that each kernel evaluation needs little memory.

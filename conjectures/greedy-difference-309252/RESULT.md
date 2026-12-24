@@ -1,4 +1,6 @@
 # A309252 (Robert Israel, 2025): SETTLED, true for all n
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-22
 
 **Result.** a(n+1) = a(n) + 3 unless n = 1 or n = 7·2^k − 3 for some k ≥ 0. Proved, with the exceptions exact ("iff").

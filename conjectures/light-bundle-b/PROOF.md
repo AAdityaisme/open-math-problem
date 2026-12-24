@@ -1,5 +1,7 @@
 # Proofs: light-bundle-b
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Lean versions of all four: `LightBundleB.lean`. Only sections 1 and 2 are new as far as we could find.
 
 ## 1. A391137: k²+1 has only divisors of the form m²+1 iff k ∈ {0, 3} or k²+1 is prime

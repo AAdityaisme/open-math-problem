@@ -1,5 +1,7 @@
 # Proofs: A056744 near powers of two
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 `a(n)` is the least N whose binary expansion contains those of 1..n. "Word" means a binary expansion.
 
 ## 0. Setup

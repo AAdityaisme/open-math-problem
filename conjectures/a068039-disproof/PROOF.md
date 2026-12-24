@@ -1,5 +1,7 @@
 # A068039: Barker's empirical g.f. is false (first failure n = 36)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Let a(n) = #{S ⊆ {1..n} : ΣS ≡ 0 mod 18} and c(n,r) the count for residue r.
 Splitting on whether n+1 ∈ S: c(n+1,r) = c(n,r) + c(n,(r-(n+1)) mod 18), c(0,r) = [r=0].
 Running this 36 steps gives a(36) = 3,817,749,168.

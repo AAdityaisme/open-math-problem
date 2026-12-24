@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 import Mehiri2.FormsA
 open Mehiri
 #eval IO.println s!"TAB0 {twTabRec NN 8 0}"

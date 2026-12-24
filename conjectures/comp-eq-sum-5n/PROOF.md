@@ -1,5 +1,7 @@
 # Proof: Kimberling's a(n) + b(n) = 5n (A305847, A305848)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Write φ = r = (1+√5)/2, x = (5−√5)/2 = 3 − φ, y = 2 + φ, and note 2 − r = φ⁻². Let a, b be increasing, complementary
 on the positive integers, a(1) = 1, a(n) + b(n) = 5n. Put d(n) = nx − a(n). Since x + y = 5, also b(n) − ny = d(n), so
 both chains are about d. Set a(0) = b(0) = d(0) = 0.

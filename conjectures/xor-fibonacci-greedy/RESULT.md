@@ -1,4 +1,6 @@
 # xor-fibonacci-greedy (OEIS A340447): SETTLED, true, but the proof is light
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-23
 
 A340447 is a permutation of the nonnegative integers. The same theorem settles its two siblings, A340406 (primes) and A340446 (cubes),

@@ -1,5 +1,7 @@
 # pisot-TL: ten Pisot recurrences proved in Lean (2026-12-21 PT)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Verdict.** Eight entries look like clean wins. The two #15 entries are proved too, but follow almost at once from
 theorems Ekhad–Sloane–Zeilberger already printed; I recommend **not** counting those two.
 

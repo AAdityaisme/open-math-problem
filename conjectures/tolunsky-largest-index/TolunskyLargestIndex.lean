@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A367039 (Neal Gersh Tolunsky, 2023): "a(1) = 0, a(2) = 1; thereafter a(n) is the largest index < n
 not equal to i +- a(i) for any i = 1..n-1."

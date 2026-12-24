@@ -1,5 +1,7 @@
 # The records of A229830 are the partial sums of the little Schröder numbers
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Setup.** σ(k) = 1 2 … k+1 k … 2 for k ≥ 1, extended to words. A229830 is the limit of σⁿ(1): since σ(1) = 1 2, σⁿ(1) is a prefix of σⁿ⁺¹(1).
 S = S(x) is the g.f. of the large Schröder numbers 1, 2, 6, 22, …, so S = 1 + xS + xS².
 s = s(x) is the g.f. of the little ones 1, 1, 3, 11, 45, …, so 2s = 1 + S.

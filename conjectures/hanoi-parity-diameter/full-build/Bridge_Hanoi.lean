@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 Bridge between Conj/HanoiParityDiameter.lean (the paper's state graph as a `SimpleGraph`) and the list model
 of github.com/12fn/mehiri-parity-hanoi (F. Norris, Apache-2.0, commit 7dbba48d), whose `Mehiri.Conjecture2`

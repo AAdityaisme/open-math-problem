@@ -1,4 +1,6 @@
 # and-greedy-involution (OEIS A238757, A238758): SETTLED, but the proof is light
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-23
 
 Both sequences are self-inverse permutations of the positive integers. Proof in [PROOF.md](PROOF.md), Lean in

@@ -1,4 +1,6 @@
 # A307433 (Rémy Sigrist, 2019): SETTLED, true for all k > 0
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-23
 
 **Result.** For every k > 0, the first row of the triangle containing 2^k is row A206332(k). Proved on paper and in Lean.

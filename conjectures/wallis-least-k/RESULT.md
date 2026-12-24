@@ -1,5 +1,7 @@
 # wallis-least-k: OEIS A247971 and A247973
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-22
 
 **Status: settled (both conjectures proved, for all n ≥ 1). Lean 4 proof complete. Nothing pushed or posted.**

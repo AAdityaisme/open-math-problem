@@ -1,5 +1,7 @@
 # Lengyel transfer games: the main conjecture of arXiv:2602.14325 is true
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Status: **settled (proved), full Lean 4 proof.** Nothing posted, pushed or filed. No outside referee yet.
 
 **Result.** For every ruleset the conjecture covers, the least eventual horizontal period of the nim-values of

@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 The diameter of the parity-constrained four-peg Hanoi graph.
 

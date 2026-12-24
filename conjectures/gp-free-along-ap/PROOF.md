@@ -1,4 +1,6 @@
 # Proof: A268811 is A000452 read along A006997
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-23. Every step is in `GpFreeAlongAp.lean`; names in `code` are Lean names.
 
 **Theorem** (`A268811_eq`). For all n ≥ 0, A268811(n+1) = A000452(A006997(n) + 1).

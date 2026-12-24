@@ -1,5 +1,7 @@
 # All-but nim, excluded moves {a, b, a+b, 2a+b}: Conjecture A.10 holds for every m ≥ 1, and fails at m = 0
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-24. Status: **settled, full Lean 4 proof.** Nothing posted, pushed or filed. No outside referee yet.
 
 **In words:** one heap, any removal allowed except `a`, `b`, `a+b`, `2a+b`. When `b` lies strictly between an odd multiple of `a` (at least `3a`) and

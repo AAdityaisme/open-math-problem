@@ -1,5 +1,7 @@
 # Proof: diam(H̃_4^n) = A_n = a_n
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Setting (arXiv 2510.22361v2): discs 1..n, pegs N₁, N₂ (any disc), E (even discs), O (odd discs), classical Hanoi moves.
 a_n = 2b_{n-1} + 1 with b, c, d the paper's recurrence system. A_n is the distance from the all-N₁ state to the all-N₂ state.
 

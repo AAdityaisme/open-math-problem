@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 OEIS A356326 (Rémy Sigrist, Aug 03 2022): a(n) is the value of the terms common to the
 negaFibonacci representations of n and -n. Conjecture proved here: a(F(k)+m) = a(F(k+1)-m)

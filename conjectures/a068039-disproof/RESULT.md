@@ -1,5 +1,7 @@
 # a068039-disproof — RESULT (2026-12-21)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 > **Correction, 2026-12-24:** the disproof is right but not a new fact. Kuszmaul, arXiv:1402.3839 (2014), Theorem 4.5 (linked from A068009), gives the exact count for every m and n ≥ m, so it already implied that this g.f. is false. The openness check below missed it.
 
 **Status: settled (disproved).** OEIS A068039's "Empirical G.f." (Colin Barker, Dec 23 2012) is false:

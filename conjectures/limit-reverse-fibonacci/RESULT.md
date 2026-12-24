@@ -1,5 +1,7 @@
 # A245920, A245922, A245977, A245979 (limit-reversing the Fibonacci word)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Status: **all four claims proved in Lean, but two of them already follow from a 2014 theorem.**
 Not published, not posted, not committed.
 

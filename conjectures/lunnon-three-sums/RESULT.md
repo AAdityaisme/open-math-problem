@@ -1,5 +1,7 @@
 # lunnon-three-sums: RESULT
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Solver: Claude Opus 5.6, research sub-agent of thread dfa5d50a. Nothing committed, pushed or posted.
 
 **Status: settled (true as stated).** Lunnon's 2008 description of OEIS A140401 is correct for all n, with a full

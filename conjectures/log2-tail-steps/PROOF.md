@@ -1,5 +1,7 @@
 # A247983 / A083706: where the steps vanish
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 w(k) = log 2 − Σ_{h=1..k} 1/(h 2^h); a(n) = least k ≥ 1 with w(k) < 2^(−n).
 
 **Tail bounds.** 1/((k+2)2^k) < w(k) < 1/((k+1)2^k) for k ≥ 0. Both differences tend to 0 and are strictly

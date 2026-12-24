@@ -1,5 +1,7 @@
 # Proof: permutations with each term within 2 of an earlier one
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Fix a window `k ≥ 1` (Myerson's comment is `k = 2`). Use the values `0, ..., n` instead of
 `1, ..., n+1`; shifting changes nothing. Let `N(n)` be the number of orders of `0, ..., n` in which each
 term after the first is within `k` of some earlier term.

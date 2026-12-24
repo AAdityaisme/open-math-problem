@@ -1,4 +1,6 @@
 # A238757 and A238758 are self-inverse permutations
+
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
 Updated: 2026-12-23
 
 Let R be a relation on the positive integers. Assume:

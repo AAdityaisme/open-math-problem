@@ -1,3 +1,4 @@
+-- Author: Aaditya Sharma (2026). github.com/AAdityaisme/open-math-problem
 /-
 Limit-reversing the infinite Fibonacci word (OEIS A245920, A245921, A245922, A245977, A245978, A245979).
 For every initial block: the index sequence has only Fibonacci gaps, and the limit-reverse is

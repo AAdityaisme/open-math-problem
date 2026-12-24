@@ -1,5 +1,7 @@
 # Inverse Treblecross: the paper's other open statements
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Not committed, pushed or posted. No outside referee has read this yet.
 
 **Verdict.** `conj:cover` is proved in full. The splitting rule, which the paper leaves open, is proved for every i and

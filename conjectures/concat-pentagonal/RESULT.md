@@ -1,5 +1,7 @@
 # concat-pentagonal — RESULT (2026-12-23)
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 **Status: settled (disproved).** Schoenfield's 2015 formula for OEIS A264776 holds for 7 ≤ n ≤ 14 and first fails at n = 15:
 the true a(15) has 7165 digits, while the formula gives a 7168-digit number. Lean-checked.
 

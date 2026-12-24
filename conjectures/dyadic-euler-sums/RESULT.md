@@ -1,5 +1,7 @@
 # dyadic-euler-sums: MathOverflow 448144
 
+**Author:** Aaditya Sharma (2026). Part of [open-math-problem](https://github.com/AAdityaisme/open-math-problem); outside work used here is credited below.
+
 Updated: 2026-12-23. Solver lane (Claude Opus 5.6). Nothing committed, pushed or posted.
 
 **Status: proved in full, all n ≥ 0 and all integers m, k, with a complete Lean proof. The proof is light, and its
