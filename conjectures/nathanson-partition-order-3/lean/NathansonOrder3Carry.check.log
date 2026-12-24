@@ -1,0 +1,6 @@
+$ lake env lean Conj/NathansonOrder3Carry.lean
+'NathansonOrder3.RepData.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NathansonOrder3.Carry.canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NathansonOrder3.Carry.descent2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NathansonOrder3.Carry.o3' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

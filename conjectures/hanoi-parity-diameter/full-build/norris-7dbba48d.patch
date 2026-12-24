@@ -1,0 +1,837 @@
+diff -ruN -x olean -x 'Run*' peer-orig/lean/Mehiri/Main.lean peer-files/lean/Mehiri/Main.lean
+--- peer-orig/lean/Mehiri/Main.lean	2026-12-23 16:12:13.392015222 -0800
++++ peer-files/lean/Mehiri/Main.lean	2026-12-23 16:12:13.508016010 -0800
+@@ -196,7 +196,7 @@
+   · have hb := reach_B m
+     have := (hb.lift .N1).trans (Reach.step (Step.head (headLegal_sep m))
+       ((reach_sep_tgtA hb).lift .N2))
+-    exact dist_le (by rw [start_succ, tgtA_succ]; convert this using 1; omega)
++    exact dist_le (by rw [start_succ, tgtA_succ]; convert this using 1 <;> omega)
+   · apply le_dist (reach_A (m + 1))
+     intro K hK
+     rw [start_succ, tgtA_succ] at hK
+diff -ruN -x olean -x 'Run*' peer-orig/lean/Mehiri/Upper.lean peer-files/lean/Mehiri/Upper.lean
+--- peer-orig/lean/Mehiri/Upper.lean	2026-12-23 16:12:13.392015222 -0800
++++ peer-files/lean/Mehiri/Upper.lean	2026-12-23 16:12:13.508016010 -0800
+@@ -182,13 +182,13 @@
+       rw [b.eq_3, if_pos hm2]
+       have e : sep (m + 2) = .E :: sep (m + 1) := by
+         rw [sep_succ]; congr 1; unfold parPeg; rw [if_neg (by omega)]
+-      rw [e, start_succ]; convert this using 1; omega
++      rw [e, start_succ]; convert this using 1 <;> omega
+     · -- c: B(m+1), disc m+2 to N2, evens E → N2
+       have := (b1.lift .N1).trans (Reach.step (Step.head (headLegal_sep _))
+         ((move_even_E_N2 (m + 1)).lift .N2))
+       rw [c.eq_3, if_pos hm2]
+       have e : tgtC (m + 2) = .N2 :: tgtC (m + 1) := by rw [tgtC_succ, if_neg (by omega)]
+-      rw [e, start_succ]; convert this using 1; omega
++      rw [e, start_succ]; convert this using 1 <;> omega
+     · -- d: B(m), disc m+1 to N2, evens E → N2, disc m+2 to E, evens back, odds O → N2
+       have s1 := (b0.lift .N1).lift .N1
+       have s2 : Reach allowed (.N1 :: .N1 :: sep m) (.N1 :: .N2 :: sep m) 1 :=
+@@ -209,7 +209,7 @@
+       rw [e, start_succ, start_succ]
+       have e2 : (m + 1) / 2 = m / 2 := by omega
+       rw [e2] at this
+-      convert this using 1; omega
++      convert this using 1 <;> omega
+   · -- m odd, m + 2 odd
+     have hm2 : (m + 2) % 2 = 1 := by omega
+     have hm1 : (m + 1) % 2 = 0 := by omega
+@@ -223,7 +223,7 @@
+       rw [b.eq_3, if_neg (by omega)]
+       have e : sep (m + 2) = .O :: sep (m + 1) := by
+         rw [sep_succ]; congr 1; unfold parPeg; rw [if_pos hm2]
+-      rw [e, start_succ, ← e2]; convert this using 1; omega
++      rw [e, start_succ, ← e2]; convert this using 1 <;> omega
+     · -- c: B(m), disc m+1 to N2, odds O → N2, disc m+2 to O, odds back, evens E → N2
+       have s1 := (b0.lift .N1).lift .N1
+       have s2 : Reach allowed (.N1 :: .N1 :: sep m) (.N1 :: .N2 :: sep m) 1 :=
+@@ -242,13 +242,13 @@
+       have e : tgtC (m + 2) = .O :: .N2 :: tgtC m := by
+         rw [tgtC_succ, tgtC_succ, if_pos hm2, if_neg (by omega)]
+       rw [e, start_succ, start_succ]
+-      convert this using 1; omega
++      convert this using 1 <;> omega
+     · -- d: B(m+1), disc m+2 to N2, odds O → N2
+       have := (b1.lift .N1).trans (Reach.step (Step.head (headLegal_sep _))
+         ((move_odd_O_N2 (m + 1)).lift .N2))
+       rw [d.eq_3, if_neg (by omega)]
+       have e : tgtD (m + 2) = .N2 :: tgtD (m + 1) := by rw [tgtD_succ, if_pos hm2]
+-      rw [e, start_succ, ← e2]; convert this using 1; omega
++      rw [e, start_succ, ← e2]; convert this using 1 <;> omega
+ 
+ theorem upper_bcd : ∀ n, UB n := by
+   have : ∀ n, UB n ∧ UB (n + 1) := by
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/FormsA.lean peer-files/lean2/Mehiri2/FormsA.lean
+--- peer-orig/lean2/Mehiri2/FormsA.lean	1969-12-31 16:00:00.000000000 -0800
++++ peer-files/lean2/Mehiri2/FormsA.lean	2026-12-23 16:38:06.498318725 -0800
+@@ -0,0 +1,226 @@
++/-
++  Symbolic values ("forms" α·2^k + β·k + γ) and Lemma E2 (tower costs) of extraction.md.
++
++  * `NN`, `NN_ok`: natural-number values.
++  * `Form`, `evF`, `NF`, `NF_ok`: forms with a scale `5376 = 2^8·21`, certified comparison (Lemma E5).
++  * `pow2F`, `twVal`, `twEnt`, `twForm`: the tower table of height `k + s` as forms.
++  * `E2`: for `n ≥ 4`, every walk between towers of height `n` with the alternating events `altList a r`
++    (`r ≤ 8`, `twKey a b r`) has length at least `twVal n a b r` (base `n = 4` and the induction step are
++    both single kernel evaluations, `decide +kernel`).
++  * `twForm_ok`: the form table is a sound tower table at every height `k + s ≥ 4`.
++
++  Note on `NF.meet`: a pure componentwise minimum is sound but too weak for the step of E2 (it mixes the
++  constant terms of incomparable-looking candidates and the step check fails).  `NF.meet f g` is `f` if
++  `f ≤ g` is certified, else `g` if `g ≤ f` is certified, else the componentwise minimum.
++-/
++import Mehiri2.LbSound
++
++namespace Mehiri
++
++/-! ## Natural-number values -/
++
++def NN : Num ℕ := ⟨0, id, (· + ·), Nat.ble, min⟩
++
++theorem NN_ok : NumOK NN (fun v : ℕ => (v : ℚ)) where
++  zero := by simp [NN]
++  nat n := by simp [NN]
++  add a b := by simp [NN]
++  le a b h := by
++    have : a ≤ b := Nat.le_of_ble_eq_true h
++    exact_mod_cast this
++  meet_left a b := by simp [NN]
++  meet_right a b := by simp [NN]
++
++/-! ## Forms -/
++
++/-- `(α, β, γ)` stands for `(α·2^k + β·k + γ) / 5376`. -/
++abbrev Form := ℤ × ℤ × ℤ
++
++/-- the common denominator `2^8·21` -/
++def Dsc : ℤ := 5376
++
++def evF (k : ℕ) (f : Form) : ℚ := ((f.1 : ℚ) * 2 ^ k + (f.2.1 : ℚ) * k + f.2.2) / 5376
++
++def fadd (f g : Form) : Form := (f.1 + g.1, f.2.1 + g.2.1, f.2.2 + g.2.2)
++def fsub (f g : Form) : Form := (f.1 - g.1, f.2.1 - g.2.1, f.2.2 - g.2.2)
++def fmin (f g : Form) : Form := (min f.1 g.1, min f.2.1 g.2.1, min f.2.2 g.2.2)
++
++/-- the hypothesis of Lemma E5 for `d` and `K = K0` (with `f(K0) ≥ 0` instead of `> 0`) -/
++def fcert (K0 : ℕ) (d : Form) : Bool :=
++  decide (0 ≤ d.1 ∧ 0 ≤ d.1 * ((2 ^ K0 : ℕ) : ℤ) + d.2.1 ∧
++    0 ≤ d.1 * ((2 ^ K0 : ℕ) : ℤ) + d.2.1 * (K0 : ℤ) + d.2.2)
++
++/-- certified `f ≤ g` for all `k ≥ K0` -/
++def fle (K0 : ℕ) (f g : Form) : Bool := fcert K0 (fsub g f)
++
++def fmeet (K0 : ℕ) (f g : Form) : Form :=
++  if fle K0 f g then f else if fle K0 g f then g else fmin f g
++
++def NF (K0 : ℕ) : Num Form :=
++  ⟨(0, 0, 0), fun n => (0, 0, 5376 * (n : ℤ)), fadd, fle K0, fmeet K0⟩
++
++/-- Lemma E5 over `ℤ`. -/
++theorem certInt (α β γ : ℤ) (K k : ℕ) (h1 : 0 ≤ α) (h2 : 0 ≤ α * 2 ^ K + β)
++    (h3 : 0 ≤ α * 2 ^ K + β * K + γ) (hk : K ≤ k) : 0 ≤ α * 2 ^ k + β * k + γ := by
++  induction k, hk using Nat.le_induction with
++  | base => exact h3
++  | succ m hm ih =>
++    have e1 : (2 : ℤ) ^ K ≤ 2 ^ m := pow_le_pow_right₀ (by norm_num) hm
++    have e2 : α * 2 ^ K ≤ α * 2 ^ m := mul_le_mul_of_nonneg_left e1 h1
++    push_cast
++    rw [pow_succ]
++    nlinarith
++
++theorem fcert_sound {K0 k : ℕ} (hk : K0 ≤ k) {d : Form} (h : fcert K0 d = true) :
++    0 ≤ evF k d := by
++  simp only [fcert, decide_eq_true_eq] at h
++  obtain ⟨h1, h2, h3⟩ := h
++  push_cast at h2 h3
++  have := certInt d.1 d.2.1 d.2.2 K0 k h1 h2 h3 hk
++  unfold evF
++  apply div_nonneg _ (by norm_num)
++  exact_mod_cast this
++
++theorem evF_fsub (k : ℕ) (f g : Form) : evF k (fsub g f) = evF k g - evF k f := by
++  simp only [evF, fsub]; push_cast; ring
++
++theorem fle_sound {K0 k : ℕ} (hk : K0 ≤ k) {f g : Form} (h : fle K0 f g = true) :
++    evF k f ≤ evF k g := by
++  have := fcert_sound hk h
++  rw [evF_fsub] at this
++  linarith
++
++theorem evF_fmin_left (k : ℕ) (f g : Form) : evF k (fmin f g) ≤ evF k f := by
++  unfold evF fmin
++  apply div_le_div_of_nonneg_right _ (by norm_num)
++  have h1 : ((min f.1 g.1 : ℤ) : ℚ) ≤ f.1 := by exact_mod_cast min_le_left _ _
++  have h2 : ((min f.2.1 g.2.1 : ℤ) : ℚ) ≤ f.2.1 := by exact_mod_cast min_le_left _ _
++  have h3 : ((min f.2.2 g.2.2 : ℤ) : ℚ) ≤ f.2.2 := by exact_mod_cast min_le_left _ _
++  have p : (0 : ℚ) ≤ 2 ^ k := by positivity
++  have q : (0 : ℚ) ≤ k := Nat.cast_nonneg k
++  dsimp only
++  nlinarith [mul_le_mul_of_nonneg_right h1 p, mul_le_mul_of_nonneg_right h2 q]
++
++theorem fmin_comm (f g : Form) : fmin f g = fmin g f := by
++  simp [fmin, min_comm]
++
++theorem NF_ok (K0 k : ℕ) (hk : K0 ≤ k) : NumOK (NF K0) (evF k) where
++  zero := by simp [NF, evF]
++  nat n := by simp [NF, evF]
++  add a b := by simp only [NF, evF, fadd]; push_cast; ring
++  le a b h := fle_sound hk h
++  meet_left a b := by
++    simp only [NF, fmeet]
++    split_ifs with h1 h2
++    · exact le_refl _
++    · exact fle_sound hk h2
++    · exact evF_fmin_left k a b
++  meet_right a b := by
++    simp only [NF, fmeet]
++    split_ifs with h1 h2
++    · exact fle_sound hk h1
++    · exact le_refl _
++    · rw [fmin_comm]; exact evF_fmin_left k b a
++
++/-! ## Powers of two and tower tables as forms -/
++
++/-- the form of `2^(k+s)` (exact for `-8 ≤ s`) -/
++def pow2F (s : ℤ) : Form := (if 0 ≤ s then 5376 * 2 ^ s.toNat else 5376 / 2 ^ (-s).toNat, 0, 0)
++
++/-- the tower costs of Lemma E2 at height `n` -/
++def twVal (n : ℕ) (a b : Fin 3) (r : ℕ) : ℕ :=
++  if r = 0 then (if a = b then 0 else 2 ^ n - 1) else 2 ^ n + r - 1
++
++/-- the form of `twVal (k + s)` -/
++def twEnt (s : ℤ) (a b : Fin 3) (r : ℕ) : Form :=
++  if r = 0 then (if a = b then (0, 0, 0) else ((pow2F s).1, 0, -5376))
++  else ((pow2F s).1, 0, 5376 * ((r : ℤ) - 1))
++
++def twForm (s : ℤ) : TwTab Form := mkTw (NF 0) 8 (twEnt s)
++
++theorem pow2F_coef (k : ℕ) (s : ℤ) (h8 : -8 ≤ s) (hks : 0 ≤ (k : ℤ) + s) :
++    ((pow2F s).1 : ℚ) * 2 ^ k = 5376 * 2 ^ ((k : ℤ) + s).toNat := by
++  unfold pow2F
++  dsimp only
++  split_ifs with hs
++  · obtain ⟨t, rfl⟩ := Int.eq_ofNat_of_zero_le hs
++    have e : ((k : ℤ) + (t : ℤ)).toNat = k + t := by omega
++    rw [e, Int.toNat_natCast]
++    push_cast
++    rw [pow_add]; ring
++  · obtain ⟨t, ht⟩ : ∃ t : ℕ, s = -(t : ℤ) := ⟨(-s).toNat, by omega⟩
++    subst ht
++    have t8 : t ≤ 8 := by omega
++    have tk : t ≤ k := by omega
++    have e1 : (-(-(t : ℤ))).toNat = t := by omega
++    have e2 : ((k : ℤ) + -(t : ℤ)).toNat = k - t := by omega
++    rw [e1, e2]
++    have hc : (((5376 : ℤ) / 2 ^ t : ℤ) : ℚ) = 5376 / 2 ^ t := by
++      interval_cases t <;> norm_num
++    rw [hc]
++    obtain ⟨m, rfl⟩ : ∃ m, k = m + t := ⟨k - t, by omega⟩
++    rw [Nat.add_sub_cancel, pow_add]
++    field_simp
++
++/-- the value of `pow2F` -/
++theorem evF_pow2F (k : ℕ) (s : ℤ) (h8 : -8 ≤ s) (hks : 0 ≤ (k : ℤ) + s) :
++    evF k (pow2F s) = 2 ^ ((k : ℤ) + s).toNat := by
++  have h := pow2F_coef k s h8 hks
++  unfold evF
++  rw [show (pow2F s).2.1 = 0 from rfl, show (pow2F s).2.2 = 0 from rfl, h]
++  push_cast; ring
++
++/-- `pow2F s - 1` as an upper-bound expression: its value is `2^(k+s) - 1` -/
++theorem evF_pow2F_sub_one (k : ℕ) (s : ℤ) (h8 : -8 ≤ s) (hks : 0 ≤ (k : ℤ) + s) :
++    evF k (pow2F s) - 1 = ((2 ^ ((k : ℤ) + s).toNat - 1 : ℕ) : ℚ) := by
++  rw [evF_pow2F k s h8 hks, Nat.cast_sub Nat.one_le_two_pow]
++  push_cast; ring
++
++theorem evF_twEnt (k : ℕ) (s : ℤ) (h8 : -8 ≤ s) (h1 : 1 ≤ (k : ℤ) + s) (a b : Fin 3) (r : ℕ) :
++    evF k (twEnt s a b r) = (twVal ((k : ℤ) + s).toNat a b r : ℚ) := by
++  have hX := pow2F_coef k s h8 (by omega)
++  set n := ((k : ℤ) + s).toNat
++  have hn : 1 ≤ 2 ^ n := Nat.one_le_two_pow
++  unfold twEnt twVal evF
++  split_ifs with hr hab
++  · simp
++  · rw [Nat.cast_sub hn, div_eq_iff (by norm_num)]
++    dsimp only
++    push_cast
++    linear_combination hX
++  · rw [Nat.cast_sub (by omega), div_eq_iff (by norm_num)]
++    dsimp only
++    push_cast
++    linear_combination hX
++
++/-! ## Tables -/
++
++theorem twGet_mkTw_eq {V : Type} (N : Num V) (R : ℕ) (f : Fin 3 → Fin 3 → ℕ → V) (a b : Fin 3)
++    (r : ℕ) : twGet N (mkTw N R f) a b r = if twKey a b r = true ∧ r ≤ R then f a b r else N.zero := by
++  unfold twGet mkTw
++  rw [getD_allD_map, getD_allD_map]
++  by_cases hr : r < R + 1
++  · rw [getD_range_map _ _ hr]
++    by_cases hk : twKey a b r = true
++    · simp [hk, show r ≤ R by omega]
++    · simp [hk]
++  · rw [List.getD_eq_default _ _ (by simp; omega)]
++    simp [show ¬ r ≤ R by omega]
++
++theorem twGet_NF (K0 : ℕ) (t : TwTab Form) (a b : Fin 3) (r : ℕ) :
++    twGet (NF K0) t a b r = twGet (NF 0) t a b r := rfl
++
++/-- the form table at height `k + s` is sound as soon as the tower bound holds at that height -/
++theorem twForm_ok_of (K0 k : ℕ) (s : ℤ) (h1 : 1 ≤ (k : ℤ) + s) (h8 : -8 ≤ s)
++    (hE : ∀ a b r L, twKey a b r = true → r ≤ 8 →
++      EW (rep ((k : ℤ) + s).toNat a) (altList a r) (rep ((k : ℤ) + s).toNat b) L →
++      (twVal ((k : ℤ) + s).toNat a b r : ℚ) ≤ L) :
++    TwOK (evF k) (NF K0) (twForm s) ((k : ℤ) + s).toNat := by
++  intro a b r L hw
++  rw [twGet_NF, twForm, twGet_mkTw_eq]
++  split_ifs with h
++  · rw [evF_twEnt k s h8 h1]
++    exact hE a b r L h.1 h.2 hw
++  · simp [NF, evF]
++
++end Mehiri
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/FormsB.lean peer-files/lean2/Mehiri2/FormsB.lean
+--- peer-orig/lean2/Mehiri2/FormsB.lean	1969-12-31 16:00:00.000000000 -0800
++++ peer-files/lean2/Mehiri2/FormsB.lean	2026-12-23 16:41:02.571429635 -0800
+@@ -0,0 +1,10 @@
++import Mehiri2.FormsA
++namespace Mehiri
++def twLit0 : TwTab ℕ := [[[0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0]], [[0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0]], [[0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0]]]
++def twLit1 : TwTab ℕ := [[[0, 2, 0, 2, 0, 2, 0, 2, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 2, 0, 2, 0, 2, 0, 2]], [[1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0]], [[1, 0, 2, 0, 2, 0, 2, 0, 2], [1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 2, 0, 2, 0, 2, 0, 2, 0]]]
++def twLit2 : TwTab ℕ := [[[0, 4, 0, 6, 0, 6, 0, 6, 0], [3, 0, 0, 0, 0, 0, 0, 0, 0], [3, 0, 5, 0, 6, 0, 6, 0, 6]], [[3, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [3, 0, 0, 0, 0, 0, 0, 0, 0]], [[3, 0, 5, 0, 6, 0, 6, 0, 6], [3, 0, 0, 0, 0, 0, 0, 0, 0], [0, 4, 0, 6, 0, 6, 0, 6, 0]]]
++def twLit3 : TwTab ℕ := [[[0, 8, 0, 10, 0, 12, 0, 14, 0], [7, 0, 0, 0, 0, 0, 0, 0, 0], [7, 0, 9, 0, 11, 0, 13, 0, 14]], [[7, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [7, 0, 0, 0, 0, 0, 0, 0, 0]], [[7, 0, 9, 0, 11, 0, 13, 0, 14], [7, 0, 0, 0, 0, 0, 0, 0, 0], [0, 8, 0, 10, 0, 12, 0, 14, 0]]]
++def twLit4 : TwTab ℕ := [[[0, 16, 0, 18, 0, 20, 0, 22, 0], [15, 0, 0, 0, 0, 0, 0, 0, 0], [15, 0, 17, 0, 19, 0, 21, 0, 23]], [[15, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0], [15, 0, 0, 0, 0, 0, 0, 0, 0]], [[15, 0, 17, 0, 19, 0, 21, 0, 23], [15, 0, 0, 0, 0, 0, 0, 0, 0], [0, 16, 0, 18, 0, 20, 0, 22, 0]]]
++set_option maxHeartbeats 0 in
++theorem twLit0_eq : twTabRec NN 8 0 = twLit0 := by decide +kernel
++end Mehiri
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/FormsK0.lean peer-files/lean2/Mehiri2/FormsK0.lean
+--- peer-orig/lean2/Mehiri2/FormsK0.lean	1969-12-31 16:00:00.000000000 -0800
++++ peer-files/lean2/Mehiri2/FormsK0.lean	2026-12-23 16:41:02.571429635 -0800
+@@ -0,0 +1,13 @@
++import Mehiri2.FormsS
++namespace Mehiri
++set_option maxHeartbeats 0 in
++theorem stepK_0_0_0 : (NF 5).le (twEnt 0 0 0 0) (stepLb 0 0 0) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_0_1_0 : (NF 5).le (twEnt 0 0 1 0) (stepLb 0 1 0) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_0_2_8 : (NF 5).le (twEnt 0 0 2 8) (stepLb 0 2 8) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_2_0_2 : (NF 5).le (twEnt 0 2 0 2) (stepLb 2 0 2) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_2_2_0 : (NF 5).le (twEnt 0 2 2 0) (stepLb 2 2 0) = true := by decide +kernel
++end Mehiri
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/FormsK1.lean peer-files/lean2/Mehiri2/FormsK1.lean
+--- peer-orig/lean2/Mehiri2/FormsK1.lean	1969-12-31 16:00:00.000000000 -0800
++++ peer-files/lean2/Mehiri2/FormsK1.lean	2026-12-23 16:41:02.571429635 -0800
+@@ -0,0 +1,13 @@
++import Mehiri2.FormsS
++namespace Mehiri
++set_option maxHeartbeats 0 in
++theorem stepK_0_0_1 : (NF 5).le (twEnt 0 0 0 1) (stepLb 0 0 1) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_0_2_0 : (NF 5).le (twEnt 0 0 2 0) (stepLb 0 2 0) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_1_0_0 : (NF 5).le (twEnt 0 1 0 0) (stepLb 1 0 0) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_2_0_4 : (NF 5).le (twEnt 0 2 0 4) (stepLb 2 0 4) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_2_2_1 : (NF 5).le (twEnt 0 2 2 1) (stepLb 2 2 1) = true := by decide +kernel
++end Mehiri
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/FormsK2.lean peer-files/lean2/Mehiri2/FormsK2.lean
+--- peer-orig/lean2/Mehiri2/FormsK2.lean	1969-12-31 16:00:00.000000000 -0800
++++ peer-files/lean2/Mehiri2/FormsK2.lean	2026-12-23 16:41:02.571429635 -0800
+@@ -0,0 +1,13 @@
++import Mehiri2.FormsS
++namespace Mehiri
++set_option maxHeartbeats 0 in
++theorem stepK_0_0_3 : (NF 5).le (twEnt 0 0 0 3) (stepLb 0 0 3) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_0_2_2 : (NF 5).le (twEnt 0 0 2 2) (stepLb 0 2 2) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_1_1_0 : (NF 5).le (twEnt 0 1 1 0) (stepLb 1 1 0) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_2_0_6 : (NF 5).le (twEnt 0 2 0 6) (stepLb 2 0 6) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_2_2_3 : (NF 5).le (twEnt 0 2 2 3) (stepLb 2 2 3) = true := by decide +kernel
++end Mehiri
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/FormsK3.lean peer-files/lean2/Mehiri2/FormsK3.lean
+--- peer-orig/lean2/Mehiri2/FormsK3.lean	1969-12-31 16:00:00.000000000 -0800
++++ peer-files/lean2/Mehiri2/FormsK3.lean	2026-12-23 16:41:02.571429635 -0800
+@@ -0,0 +1,13 @@
++import Mehiri2.FormsS
++namespace Mehiri
++set_option maxHeartbeats 0 in
++theorem stepK_0_0_5 : (NF 5).le (twEnt 0 0 0 5) (stepLb 0 0 5) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_0_2_4 : (NF 5).le (twEnt 0 0 2 4) (stepLb 0 2 4) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_1_2_0 : (NF 5).le (twEnt 0 1 2 0) (stepLb 1 2 0) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_2_0_8 : (NF 5).le (twEnt 0 2 0 8) (stepLb 2 0 8) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_2_2_5 : (NF 5).le (twEnt 0 2 2 5) (stepLb 2 2 5) = true := by decide +kernel
++end Mehiri
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/FormsK4.lean peer-files/lean2/Mehiri2/FormsK4.lean
+--- peer-orig/lean2/Mehiri2/FormsK4.lean	1969-12-31 16:00:00.000000000 -0800
++++ peer-files/lean2/Mehiri2/FormsK4.lean	2026-12-23 16:41:02.571429635 -0800
+@@ -0,0 +1,13 @@
++import Mehiri2.FormsS
++namespace Mehiri
++set_option maxHeartbeats 0 in
++theorem stepK_0_0_7 : (NF 5).le (twEnt 0 0 0 7) (stepLb 0 0 7) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_0_2_6 : (NF 5).le (twEnt 0 0 2 6) (stepLb 0 2 6) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_2_0_0 : (NF 5).le (twEnt 0 2 0 0) (stepLb 2 0 0) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_2_1_0 : (NF 5).le (twEnt 0 2 1 0) (stepLb 2 1 0) = true := by decide +kernel
++set_option maxHeartbeats 0 in
++theorem stepK_2_2_7 : (NF 5).le (twEnt 0 2 2 7) (stepLb 2 2 7) = true := by decide +kernel
++end Mehiri
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/Forms.lean peer-files/lean2/Mehiri2/Forms.lean
+--- peer-orig/lean2/Mehiri2/Forms.lean	2026-12-23 16:12:13.400015277 -0800
++++ peer-files/lean2/Mehiri2/Forms.lean	2026-12-23 16:55:51.461185590 -0800
+@@ -1,251 +1,60 @@
+-/-
+-  Symbolic values ("forms" α·2^k + β·k + γ) and Lemma E2 (tower costs) of extraction.md.
+-
+-  * `NN`, `NN_ok`: natural-number values.
+-  * `Form`, `evF`, `NF`, `NF_ok`: forms with a scale `5376 = 2^8·21`, certified comparison (Lemma E5).
+-  * `pow2F`, `twVal`, `twEnt`, `twForm`: the tower table of height `k + s` as forms.
+-  * `E2`: for `n ≥ 4`, every walk between towers of height `n` with the alternating events `altList a r`
+-    (`r ≤ 8`, `twKey a b r`) has length at least `twVal n a b r` (base `n = 4` and the induction step are
+-    both single kernel evaluations, `decide +kernel`).
+-  * `twForm_ok`: the form table is a sound tower table at every height `k + s ≥ 4`.
+-
+-  Note on `NF.meet`: a pure componentwise minimum is sound but too weak for the step of E2 (it mixes the
+-  constant terms of incomparable-looking candidates and the step check fails).  `NF.meet f g` is `f` if
+-  `f ≤ g` is certified, else `g` if `g ≤ f` is certified, else the componentwise minimum.
+--/
+-import Mehiri2.LbSound
+-
++import Mehiri2.FormsT0
++import Mehiri2.FormsT1
++import Mehiri2.FormsT2
++import Mehiri2.FormsT3
++import Mehiri2.FormsK0
++import Mehiri2.FormsK1
++import Mehiri2.FormsK2
++import Mehiri2.FormsK3
++import Mehiri2.FormsK4
++import Mathlib.Tactic.IntervalCases
+ namespace Mehiri
+-
+-/-! ## Natural-number values -/
+-
+-def NN : Num ℕ := ⟨0, id, (· + ·), Nat.ble, min⟩
+-
+-theorem NN_ok : NumOK NN (fun v : ℕ => (v : ℚ)) where
+-  zero := by simp [NN]
+-  nat n := by simp [NN]
+-  add a b := by simp [NN]
+-  le a b h := by
+-    have : a ≤ b := Nat.le_of_ble_eq_true h
+-    exact_mod_cast this
+-  meet_left a b := by simp [NN]
+-  meet_right a b := by simp [NN]
+-
+-/-! ## Forms -/
+-
+-/-- `(α, β, γ)` stands for `(α·2^k + β·k + γ) / 5376`. -/
+-abbrev Form := ℤ × ℤ × ℤ
+-
+-/-- the common denominator `2^8·21` -/
+-def Dsc : ℤ := 5376
+-
+-def evF (k : ℕ) (f : Form) : ℚ := ((f.1 : ℚ) * 2 ^ k + (f.2.1 : ℚ) * k + f.2.2) / 5376
+-
+-def fadd (f g : Form) : Form := (f.1 + g.1, f.2.1 + g.2.1, f.2.2 + g.2.2)
+-def fsub (f g : Form) : Form := (f.1 - g.1, f.2.1 - g.2.1, f.2.2 - g.2.2)
+-def fmin (f g : Form) : Form := (min f.1 g.1, min f.2.1 g.2.1, min f.2.2 g.2.2)
+-
+-/-- the hypothesis of Lemma E5 for `d` and `K = K0` (with `f(K0) ≥ 0` instead of `> 0`) -/
+-def fcert (K0 : ℕ) (d : Form) : Bool :=
+-  decide (0 ≤ d.1 ∧ 0 ≤ d.1 * ((2 ^ K0 : ℕ) : ℤ) + d.2.1 ∧
+-    0 ≤ d.1 * ((2 ^ K0 : ℕ) : ℤ) + d.2.1 * (K0 : ℤ) + d.2.2)
+-
+-/-- certified `f ≤ g` for all `k ≥ K0` -/
+-def fle (K0 : ℕ) (f g : Form) : Bool := fcert K0 (fsub g f)
+-
+-def fmeet (K0 : ℕ) (f g : Form) : Form :=
+-  if fle K0 f g then f else if fle K0 g f then g else fmin f g
+-
+-def NF (K0 : ℕ) : Num Form :=
+-  ⟨(0, 0, 0), fun n => (0, 0, 5376 * (n : ℤ)), fadd, fle K0, fmeet K0⟩
+-
+-/-- Lemma E5 over `ℤ`. -/
+-theorem certInt (α β γ : ℤ) (K k : ℕ) (h1 : 0 ≤ α) (h2 : 0 ≤ α * 2 ^ K + β)
+-    (h3 : 0 ≤ α * 2 ^ K + β * K + γ) (hk : K ≤ k) : 0 ≤ α * 2 ^ k + β * k + γ := by
+-  induction k, hk using Nat.le_induction with
+-  | base => exact h3
+-  | succ m hm ih =>
+-    have e1 : (2 : ℤ) ^ K ≤ 2 ^ m := pow_le_pow_right₀ (by norm_num) hm
+-    have e2 : α * 2 ^ K ≤ α * 2 ^ m := mul_le_mul_of_nonneg_left e1 h1
+-    push_cast
+-    rw [pow_succ]
+-    nlinarith
+-
+-theorem fcert_sound {K0 k : ℕ} (hk : K0 ≤ k) {d : Form} (h : fcert K0 d = true) :
+-    0 ≤ evF k d := by
+-  simp only [fcert, decide_eq_true_eq] at h
+-  obtain ⟨h1, h2, h3⟩ := h
+-  push_cast at h2 h3
+-  have := certInt d.1 d.2.1 d.2.2 K0 k h1 h2 h3 hk
+-  unfold evF
+-  apply div_nonneg _ (by norm_num)
+-  exact_mod_cast this
+-
+-theorem evF_fsub (k : ℕ) (f g : Form) : evF k (fsub g f) = evF k g - evF k f := by
+-  simp only [evF, fsub]; push_cast; ring
+-
+-theorem fle_sound {K0 k : ℕ} (hk : K0 ≤ k) {f g : Form} (h : fle K0 f g = true) :
+-    evF k f ≤ evF k g := by
+-  have := fcert_sound hk h
+-  rw [evF_fsub] at this
+-  linarith
+-
+-theorem evF_fmin_left (k : ℕ) (f g : Form) : evF k (fmin f g) ≤ evF k f := by
+-  unfold evF fmin
+-  apply div_le_div_of_nonneg_right _ (by norm_num)
+-  have h1 : ((min f.1 g.1 : ℤ) : ℚ) ≤ f.1 := by exact_mod_cast min_le_left _ _
+-  have h2 : ((min f.2.1 g.2.1 : ℤ) : ℚ) ≤ f.2.1 := by exact_mod_cast min_le_left _ _
+-  have h3 : ((min f.2.2 g.2.2 : ℤ) : ℚ) ≤ f.2.2 := by exact_mod_cast min_le_left _ _
+-  have p : (0 : ℚ) ≤ 2 ^ k := by positivity
+-  have q : (0 : ℚ) ≤ k := Nat.cast_nonneg k
+-  dsimp only
+-  nlinarith [mul_le_mul_of_nonneg_right h1 p, mul_le_mul_of_nonneg_right h2 q]
+-
+-theorem fmin_comm (f g : Form) : fmin f g = fmin g f := by
+-  simp [fmin, min_comm]
+-
+-theorem NF_ok (K0 k : ℕ) (hk : K0 ≤ k) : NumOK (NF K0) (evF k) where
+-  zero := by simp [NF, evF]
+-  nat n := by simp [NF, evF]
+-  add a b := by simp only [NF, evF, fadd]; push_cast; ring
+-  le a b h := fle_sound hk h
+-  meet_left a b := by
+-    simp only [NF, fmeet]
+-    split_ifs with h1 h2
+-    · exact le_refl _
+-    · exact fle_sound hk h2
+-    · exact evF_fmin_left k a b
+-  meet_right a b := by
+-    simp only [NF, fmeet]
+-    split_ifs with h1 h2
+-    · exact fle_sound hk h1
+-    · exact le_refl _
+-    · rw [fmin_comm]; exact evF_fmin_left k b a
+-
+-/-! ## Powers of two and tower tables as forms -/
+-
+-/-- the form of `2^(k+s)` (exact for `-8 ≤ s`) -/
+-def pow2F (s : ℤ) : Form := (if 0 ≤ s then 5376 * 2 ^ s.toNat else 5376 / 2 ^ (-s).toNat, 0, 0)
+-
+-/-- the tower costs of Lemma E2 at height `n` -/
+-def twVal (n : ℕ) (a b : Fin 3) (r : ℕ) : ℕ :=
+-  if r = 0 then (if a = b then 0 else 2 ^ n - 1) else 2 ^ n + r - 1
+-
+-/-- the form of `twVal (k + s)` -/
+-def twEnt (s : ℤ) (a b : Fin 3) (r : ℕ) : Form :=
+-  if r = 0 then (if a = b then (0, 0, 0) else ((pow2F s).1, 0, -5376))
+-  else ((pow2F s).1, 0, 5376 * ((r : ℤ) - 1))
+-
+-def twForm (s : ℤ) : TwTab Form := mkTw (NF 0) 8 (twEnt s)
+-
+-theorem pow2F_coef (k : ℕ) (s : ℤ) (h8 : -8 ≤ s) (hks : 0 ≤ (k : ℤ) + s) :
+-    ((pow2F s).1 : ℚ) * 2 ^ k = 5376 * 2 ^ ((k : ℤ) + s).toNat := by
+-  unfold pow2F
+-  dsimp only
+-  split_ifs with hs
+-  · obtain ⟨t, rfl⟩ := Int.eq_ofNat_of_zero_le hs
+-    have e : ((k : ℤ) + (t : ℤ)).toNat = k + t := by omega
+-    rw [e, Int.toNat_natCast]
+-    push_cast
+-    rw [pow_add]; ring
+-  · obtain ⟨t, ht⟩ : ∃ t : ℕ, s = -(t : ℤ) := ⟨(-s).toNat, by omega⟩
+-    subst ht
+-    have t8 : t ≤ 8 := by omega
+-    have tk : t ≤ k := by omega
+-    have e1 : (-(-(t : ℤ))).toNat = t := by omega
+-    have e2 : ((k : ℤ) + -(t : ℤ)).toNat = k - t := by omega
+-    rw [e1, e2]
+-    have hc : (((5376 : ℤ) / 2 ^ t : ℤ) : ℚ) = 5376 / 2 ^ t := by
+-      interval_cases t <;> norm_num
+-    rw [hc]
+-    obtain ⟨m, rfl⟩ : ∃ m, k = m + t := ⟨k - t, by omega⟩
+-    rw [Nat.add_sub_cancel, pow_add]
+-    field_simp
+-
+-/-- the value of `pow2F` -/
+-theorem evF_pow2F (k : ℕ) (s : ℤ) (h8 : -8 ≤ s) (hks : 0 ≤ (k : ℤ) + s) :
+-    evF k (pow2F s) = 2 ^ ((k : ℤ) + s).toNat := by
+-  have h := pow2F_coef k s h8 hks
+-  unfold evF
+-  rw [show (pow2F s).2.1 = 0 from rfl, show (pow2F s).2.2 = 0 from rfl, h]
+-  push_cast; ring
+-
+-/-- `pow2F s - 1` as an upper-bound expression: its value is `2^(k+s) - 1` -/
+-theorem evF_pow2F_sub_one (k : ℕ) (s : ℤ) (h8 : -8 ≤ s) (hks : 0 ≤ (k : ℤ) + s) :
+-    evF k (pow2F s) - 1 = ((2 ^ ((k : ℤ) + s).toNat - 1 : ℕ) : ℚ) := by
+-  rw [evF_pow2F k s h8 hks, Nat.cast_sub Nat.one_le_two_pow]
+-  push_cast; ring
+-
+-theorem evF_twEnt (k : ℕ) (s : ℤ) (h8 : -8 ≤ s) (h1 : 1 ≤ (k : ℤ) + s) (a b : Fin 3) (r : ℕ) :
+-    evF k (twEnt s a b r) = (twVal ((k : ℤ) + s).toNat a b r : ℚ) := by
+-  have hX := pow2F_coef k s h8 (by omega)
+-  set n := ((k : ℤ) + s).toNat
+-  have hn : 1 ≤ 2 ^ n := Nat.one_le_two_pow
+-  unfold twEnt twVal evF
+-  split_ifs with hr hab
+-  · simp
+-  · rw [Nat.cast_sub hn, div_eq_iff (by norm_num)]
+-    dsimp only
+-    push_cast
+-    linear_combination hX
+-  · rw [Nat.cast_sub (by omega), div_eq_iff (by norm_num)]
+-    dsimp only
+-    push_cast
+-    linear_combination hX
+-
+-/-! ## Tables -/
+-
+-theorem twGet_mkTw_eq {V : Type} (N : Num V) (R : ℕ) (f : Fin 3 → Fin 3 → ℕ → V) (a b : Fin 3)
+-    (r : ℕ) : twGet N (mkTw N R f) a b r = if twKey a b r = true ∧ r ≤ R then f a b r else N.zero := by
+-  unfold twGet mkTw
+-  rw [getD_allD_map, getD_allD_map]
+-  by_cases hr : r < R + 1
+-  · rw [getD_range_map _ _ hr]
+-    by_cases hk : twKey a b r = true
+-    · simp [hk, show r ≤ R by omega]
+-    · simp [hk]
+-  · rw [List.getD_eq_default _ _ (by simp; omega)]
+-    simp [show ¬ r ≤ R by omega]
+-
+-theorem twGet_NF (K0 : ℕ) (t : TwTab Form) (a b : Fin 3) (r : ℕ) :
+-    twGet (NF K0) t a b r = twGet (NF 0) t a b r := rfl
+-
+-/-- the form table at height `k + s` is sound as soon as the tower bound holds at that height -/
+-theorem twForm_ok_of (K0 k : ℕ) (s : ℤ) (h1 : 1 ≤ (k : ℤ) + s) (h8 : -8 ≤ s)
+-    (hE : ∀ a b r L, twKey a b r = true → r ≤ 8 →
+-      EW (rep ((k : ℤ) + s).toNat a) (altList a r) (rep ((k : ℤ) + s).toNat b) L →
+-      (twVal ((k : ℤ) + s).toNat a b r : ℚ) ≤ L) :
+-    TwOK (evF k) (NF K0) (twForm s) ((k : ℤ) + s).toNat := by
+-  intro a b r L hw
+-  rw [twGet_NF, twForm, twGet_mkTw_eq]
+-  split_ifs with h
+-  · rw [evF_twEnt k s h8 h1]
+-    exact hE a b r L h.1 h.2 hw
+-  · simp [NF, evF]
+-
+-/-! ## Lemma E2: kernel checks -/
+-
+-/-- base case: the exact table of height 4 -/
+-theorem twTabRec4 : twTabRec NN 8 4 = mkTw NN 8 (twVal 4) := by decide +kernel
+-
+-/-- the oracle of the induction step: towers one disc lower are evaluated by `twForm (-1)` -/
+-def stepOrc : Orc Form := fun d => if d = 1 then twLook (NF 5) (twForm (-1)) else fun _ _ _ => (NF 5).zero
+-
+-def stepLb (a b : Fin 3) (r : ℕ) : Form := lbW (NF 5) stepOrc 1 0 ⟨[a], a⟩ (altList a r) ⟨[b], b⟩
+-
+-def stepChk : Bool := allD.all (fun a => allD.all (fun b => (List.range 9).all (fun r =>
+-  !twKey a b r || (NF 5).le (twEnt 0 a b r) (stepLb a b r))))
+-
+-/-- induction step: one kernel evaluation for all 25 keys -/
+-theorem stepChk_true : stepChk = true := by decide +kernel
+-
++theorem twLit1_eq : twTabRec NN 8 1 = twLit1 := by
++  rw [twTabRec, twLit0_eq, twLit1_step]
++theorem twLit2_eq : twTabRec NN 8 2 = twLit2 := by
++  rw [twTabRec, twLit1_eq, twLit2_step]
++theorem twLit3_eq : twTabRec NN 8 3 = twLit3 := by
++  rw [twTabRec, twLit2_eq, twLit3_step]
++theorem twLit4_eq : twTabRec NN 8 4 = twLit4 := by
++  rw [twTabRec, twLit3_eq, twLit4_step]
++theorem twTabRec4 : twTabRec NN 8 4 = mkTw NN 8 (twVal 4) := by
++  rw [twLit4_eq]; decide +kernel
++def stepKeys : List (Fin 3 × Fin 3 × ℕ) := [(0, 0, 0), (0, 0, 1), (0, 0, 3), (0, 0, 5), (0, 0, 7), (0, 1, 0), (0, 2, 0), (0, 2, 2), (0, 2, 4), (0, 2, 6), (0, 2, 8), (1, 0, 0), (1, 1, 0), (1, 2, 0), (2, 0, 0), (2, 0, 2), (2, 0, 4), (2, 0, 6), (2, 0, 8), (2, 1, 0), (2, 2, 0), (2, 2, 1), (2, 2, 3), (2, 2, 5), (2, 2, 7)]
++theorem stepKeys_mem : ∀ (a b : Fin 3) (r : Fin 9), (!twKey a b r.val || stepKeys.any (fun k => decide (k = (a, b, r.val)))) = true := by
++  decide
+ theorem stepChk_spec (a b : Fin 3) (r : ℕ) (hk : twKey a b r = true) (hr : r ≤ 8) :
+     (NF 5).le (twEnt 0 a b r) (stepLb a b r) = true := by
+-  have h := stepChk_true
+-  unfold stepChk at h
+-  simp only [List.all_eq_true] at h
+-  have := h a (mem_allD a) b (mem_allD b) r (List.mem_range.2 (by omega))
+-  simpa [hk] using this
++  have h : (a, b, r) ∈ stepKeys := by
++    have h := stepKeys_mem a b ⟨r, by omega⟩
++    simpa [hk] using h
++  simp only [stepKeys, List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq] at h
++  rcases h with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
++  · exact stepK_0_0_0
++  · exact stepK_0_0_1
++  · exact stepK_0_0_3
++  · exact stepK_0_0_5
++  · exact stepK_0_0_7
++  · exact stepK_0_1_0
++  · exact stepK_0_2_0
++  · exact stepK_0_2_2
++  · exact stepK_0_2_4
++  · exact stepK_0_2_6
++  · exact stepK_0_2_8
++  · exact stepK_1_0_0
++  · exact stepK_1_1_0
++  · exact stepK_1_2_0
++  · exact stepK_2_0_0
++  · exact stepK_2_0_2
++  · exact stepK_2_0_4
++  · exact stepK_2_0_6
++  · exact stepK_2_0_8
++  · exact stepK_2_1_0
++  · exact stepK_2_2_0
++  · exact stepK_2_2_1
++  · exact stepK_2_2_3
++  · exact stepK_2_2_5
++  · exact stepK_2_2_7
++
+ 
+ /-! ## Lemma E2 -/
+ 
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/FormsS.lean peer-files/lean2/Mehiri2/FormsS.lean
+--- peer-orig/lean2/Mehiri2/FormsS.lean	1969-12-31 16:00:00.000000000 -0800
++++ peer-files/lean2/Mehiri2/FormsS.lean	2026-12-23 16:41:02.571429635 -0800
+@@ -0,0 +1,8 @@
++import Mehiri2.FormsA
++namespace Mehiri
++/-- the oracle of the induction step: towers one disc lower are evaluated by `twForm (-1)` -/
++def stepOrc : Orc Form := fun d => if d = 1 then twLook (NF 5) (twForm (-1)) else fun _ _ _ => (NF 5).zero
++
++def stepLb (a b : Fin 3) (r : ℕ) : Form := lbW (NF 5) stepOrc 1 0 ⟨[a], a⟩ (altList a r) ⟨[b], b⟩
++
++end Mehiri
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/FormsT0.lean peer-files/lean2/Mehiri2/FormsT0.lean
+--- peer-orig/lean2/Mehiri2/FormsT0.lean	1969-12-31 16:00:00.000000000 -0800
++++ peer-files/lean2/Mehiri2/FormsT0.lean	2026-12-23 16:41:02.571429635 -0800
+@@ -0,0 +1,5 @@
++import Mehiri2.FormsB
++namespace Mehiri
++set_option maxHeartbeats 0 in
++theorem twLit1_step : twNext NN 8 twLit0 = twLit1 := by decide +kernel
++end Mehiri
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/FormsT1.lean peer-files/lean2/Mehiri2/FormsT1.lean
+--- peer-orig/lean2/Mehiri2/FormsT1.lean	1969-12-31 16:00:00.000000000 -0800
++++ peer-files/lean2/Mehiri2/FormsT1.lean	2026-12-23 16:41:02.571429635 -0800
+@@ -0,0 +1,5 @@
++import Mehiri2.FormsB
++namespace Mehiri
++set_option maxHeartbeats 0 in
++theorem twLit2_step : twNext NN 8 twLit1 = twLit2 := by decide +kernel
++end Mehiri
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/FormsT2.lean peer-files/lean2/Mehiri2/FormsT2.lean
+--- peer-orig/lean2/Mehiri2/FormsT2.lean	1969-12-31 16:00:00.000000000 -0800
++++ peer-files/lean2/Mehiri2/FormsT2.lean	2026-12-23 16:41:02.571429635 -0800
+@@ -0,0 +1,5 @@
++import Mehiri2.FormsB
++namespace Mehiri
++set_option maxHeartbeats 0 in
++theorem twLit3_step : twNext NN 8 twLit2 = twLit3 := by decide +kernel
++end Mehiri
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/FormsT3.lean peer-files/lean2/Mehiri2/FormsT3.lean
+--- peer-orig/lean2/Mehiri2/FormsT3.lean	1969-12-31 16:00:00.000000000 -0800
++++ peer-files/lean2/Mehiri2/FormsT3.lean	2026-12-23 16:41:02.571429635 -0800
+@@ -0,0 +1,5 @@
++import Mehiri2.FormsB
++namespace Mehiri
++set_option maxHeartbeats 0 in
++theorem twLit4_step : twNext NN 8 twLit3 = twLit4 := by decide +kernel
++end Mehiri
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/IntInst.lean peer-files/lean2/Mehiri2/IntInst.lean
+--- peer-orig/lean2/Mehiri2/IntInst.lean	2026-12-23 16:12:13.400015277 -0800
++++ peer-files/lean2/Mehiri2/IntInst.lean	2026-12-23 16:47:39.497979631 -0800
+@@ -13,7 +13,12 @@
+ def ndcF (X l : ℕ) : ℕ := if X = 1 then (l + 1) / 2 else l / 2
+ 
+ /-- tower tables: exact recursion below height 4, the closed form `twVal` of Lemma E2 from height 4 on -/
+-def twAllF (h : ℕ) : TwTab ℕ := if h < 4 then twTabRec NN 8 h else mkTw NN 8 (twVal h)
++def twAllF (h : ℕ) : TwTab ℕ := match h with
++  | 0 => twLit0
++  | 1 => twLit1
++  | 2 => twLit2
++  | 3 => twLit3
++  | h + 4 => mkTw NN 8 (twVal (h + 4))
+ 
+ /-- the integer instance of level `m` -/
+ def instN (m : ℕ) : Inst ℕ :=
+@@ -30,12 +35,16 @@
+ 
+ theorem twAllF_ok (h : ℕ) : TwOK (fun v : ℕ => (v : ℚ)) NN (twAllF h) h := by
+   unfold twAllF
+-  split_ifs with hh
+-  · exact twTabRec_sound NN _ NN_ok 8 h
+-  · intro a b r L hw
++  split
++  · rw [← twLit0_eq]; exact twTabRec_sound NN _ NN_ok 8 0
++  · rw [← twLit1_eq]; exact twTabRec_sound NN _ NN_ok 8 1
++  · rw [← twLit2_eq]; exact twTabRec_sound NN _ NN_ok 8 2
++  · rw [← twLit3_eq]; exact twTabRec_sound NN _ NN_ok 8 3
++  · rename_i h
++    intro a b r L hw
+     rw [twGet_mkTw_eq]
+     split_ifs with hk
+-    · exact E2 h (by omega) a b r L hk.1 hk.2 hw
++    · exact E2 (h + 4) (by omega) a b r L hk.1 hk.2 hw
+     · simp [NN]
+ 
+ theorem instN_ok (m : ℕ) : InstOK (instN m) (fun v : ℕ => (v : ℚ)) m where
+diff -ruN -x olean -x 'Run*' peer-orig/lean2/Mehiri2/Main2.lean peer-files/lean2/Mehiri2/Main2.lean
+--- peer-orig/lean2/Mehiri2/Main2.lean	2026-12-23 16:12:13.400015277 -0800
++++ peer-files/lean2/Mehiri2/Main2.lean	2026-12-23 16:58:47.198336763 -0800
+@@ -6,25 +6,25 @@
+ import Mehiri2.SymOK
+ import Mehiri2.CompInv
+ import Mehiri2.Final
+-import Mehiri2.Run.I1
+-import Mehiri2.Run.I2
+-import Mehiri2.Run.I3
+-import Mehiri2.Run.I4
+-import Mehiri2.Run.I5
+-import Mehiri2.Run.I6
+-import Mehiri2.Run.I7
+-import Mehiri2.Run.I8
+-import Mehiri2.Run.I9
+-import Mehiri2.Run.I10
+-import Mehiri2.Run.I11
+-import Mehiri2.Run.I12
+-import Mehiri2.Run.I13
+-import Mehiri2.Run.S0
+-import Mehiri2.Run.S1
+-import Mehiri2.Run.S2
+-import Mehiri2.Run.S3
+-import Mehiri2.Run.S4
+-import Mehiri2.Run.S5
++import Mehiri2.RunI1
++import Mehiri2.RunI2
++import Mehiri2.RunI3
++import Split.I4
++import Split.I5
++import Split.I6
++import Split.I7
++import Split.I8
++import Split.I9
++import Split.I10
++import Split.I11
++import Split.I12
++import Split.I13
++import Split.S0
++import Split.S1
++import Split.S2
++import Split.S3
++import Split.S4
++import Split.S5
+ 
+ namespace Mehiri
+ 

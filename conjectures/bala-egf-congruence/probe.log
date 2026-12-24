@@ -1,0 +1,6 @@
+m=2: ok for 2 <= n <= 400; failures of mod n(n-1): exactly the odd n
+m=3: ok for 2 <= n <= 400; failures of mod n(n-1): none
+m=4: ok for 2 <= n <= 400; failures of mod n(n-1): none
+m=5: ok for 2 <= n <= 400; failures of mod n(n-1): none
+m=6: ok for 2 <= n <= 400; failures of mod n(n-1): none
+m=7: ok for 2 <= n <= 400; failures of mod n(n-1): none

@@ -1,0 +1,10 @@
+diameter_conjecture : ∀ (n : ℕ), 1 ≤ n → (graph n).diam = A n ∧ A n = HanoiParityDiameter.a n
+def HanoiParityDiameter.State : ℕ → Type :=
+fun n => { s // ∀ (i : Fin n), (Even (↑i + 1) → s i ≠ Peg.O) ∧ (Odd (↑i + 1) → s i ≠ Peg.E) }
+def HanoiParityDiameter.Adj : {n : ℕ} → State n → State n → Prop :=
+fun {n} s t => ∃ d, ↑s d ≠ ↑t d ∧ (∀ (k : Fin n), k ≠ d → ↑s k = ↑t k) ∧ ∀ k < d, ↑s k ≠ ↑s d ∧ ↑s k ≠ ↑t d
+def HanoiParityDiameter.A : ℕ → ℕ :=
+fun n => (graph n).dist (tower1 n) (tower2 n)
+'HanoiParityDiameter.diameter_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mehiri.conjecture2' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc 0 wall 10s peakMB 5864

@@ -1,0 +1,30 @@
+zenodo "1501.04750":
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(sys.stdin);print(d['hits']['total']);[print(' ',h['metadata']['title'][:120]) for h in d['hits']['hits']]
+                                                 ~^^^^^^^^
+KeyError: 'hits'
+zenodo Cigler%20strip%20Hankel:
+10140
+  Hankel determinants of Motzkin path generating functions and the Hirota–Miwa equation
+  Trypanosomiasis: An emerging disease in Alpine swift (Tachymarptis melba) nestlings in Switzerland?
+  An integrated diagnostic support system approach to fault isolation in the operational environment
+  Ueber die Magnetisirung der Stahlnadeln durch den Entladungsfunken einer elektrischen Batterie
+  Ueber die Construction eines Elektrometers
+  Ueber Thermoelektricität und Krystallgestalt des neutralen weinsauren Kalis, nebst einigen Bemerkungen
+  Ueber die Thermoelektricität einiger Krystalle in Beziehung auf die Anzahl und die Lage der Pole, und den Wechsel der da
+  Ueber die Krystallform des wasserhaltigen Kochsalzes
+  On the electricity developed in the manufacture of machine-made paper
+  Ueber die Stärke der thermoelektrischen Ströme zwischen Metallen
+zenodo Cigler%20lattice%20paths%20strips:
+61506
+  STEM4you(th) project: The Astronomy course
+  Rasch data evaluating an astronomy course
+  Rasch analysis of a collection of Astronomy items
+  Closing strip ends: a classification for paths and circles
+  INFINITY Image and Public Presence (D14.1)
+  Trypanosomiasis: An emerging disease in Alpine swift (Tachymarptis melba) nestlings in Switzerland?
+  Performance-based assessment of a steel lattice power-transmission tower: A case study in Germany
+  Modular modeling and risk assessment of power transmission lines under extreme weather hazards
+  Optimization of Manufacturing Processes in Steel Industry: An Industrial Case-study
+  A mass gap for the planar sine-Gordon field for 0 < β² < 8π

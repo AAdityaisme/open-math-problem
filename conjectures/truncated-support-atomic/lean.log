@@ -1,0 +1,14 @@
+Wed Dec 23 07:55:12 PM PST 2026
+lake env lean Conj/TruncatedSupportAtomic.lean
+'TruncatedSupport.formula_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSupport.conjecture_of_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSupport.atomicWeight_ts_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSupport.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSupport.not_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedSupport.atomicWeight_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m25.130s
+user	0m24.705s
+sys	0m9.937s
+exit 0
+051789fd68d5cc68c53e73b1886724f6e9040442cbfa4b489cfa08905d8f911a  Conj/TruncatedSupportAtomic.lean

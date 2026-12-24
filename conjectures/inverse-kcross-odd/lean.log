@@ -1,0 +1,5 @@
+Wed Dec 23 02:08:32 PM PST 2026
+e8e98c620b51a62de59d8bcb4f6bc5232d9ddb0fa0ae2be2eb7c12901c20d5e4  Conj/InverseKcrossOdd.lean
+'InverseKcrossOdd.inverse_kcross_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseKcrossOdd.sg_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

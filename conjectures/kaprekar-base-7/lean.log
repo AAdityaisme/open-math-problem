@@ -1,0 +1,12 @@
+$ lake env lean Conj/KaprekarBase7.lean
+aa6179d05ddeb6ae7c85e3b0a476ab6d6a211e379b5271b40c22e76124adcf88  Conj/KaprekarBase7.lean
+start 2026-12-23 13:02:52
+Conj/KaprekarBase7.lean:346:19: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Conj/KaprekarBase7.lean:346:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'KaprekarBase7.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+end 2026-12-23 13:05:02

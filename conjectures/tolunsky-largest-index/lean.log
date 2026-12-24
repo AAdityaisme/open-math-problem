@@ -1,0 +1,9 @@
+Wed Dec 23 12:32:42 PM PST 2026
+ff317136d1969c995dbe95fa921619a19f935424f998588a3f296f921066896d  Conj/TolunskyLargestIndex.lean
+'TolunskyLargestIndex.tolunsky_A367039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TolunskyLargestIndex.values_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TolunskyLargestIndex.isA367039' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TolunskyLargestIndex.exists_hannaPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TolunskyLargestIndex.hannaPair_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TolunskyLargestIndex.A367039_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

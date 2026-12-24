@@ -1,0 +1,6 @@
+'WallisLeastK.A247971_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WallisLeastK.A247973_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WallisLeastK.A247971_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WallisLeastK.A247973_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WallisLeastK.v_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

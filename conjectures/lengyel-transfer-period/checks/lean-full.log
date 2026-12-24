@@ -1,0 +1,13 @@
+Conj/LengyelTransferPeriod.lean:123:37: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Conj/LengyelTransferPeriod.lean:123:37: warning: Unused tactic linter: `(refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> assumption)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'LengyelTransferPeriod.horizontal_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LengyelTransferPeriod.isHorizontalPeriod_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LengyelTransferPeriod.exists_isNimValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	1m5.888s
+user	1m2.759s
+sys	0m21.498s

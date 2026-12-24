@@ -1,0 +1,33 @@
+zenodo "1501.04750":
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(sys.stdin);print(d['hits']['total']);[print(' ',h['metadata']['title'][:120]) for h in d['hits']['hits']]
+                                                 ~^^^^^^^^
+KeyError: 'hits'
+zenodo Cigler+strip+Hankel:
+10141
+  Hankel determinants of Motzkin path generating functions and the Hirota–Miwa equation
+  Trypanosomiasis: An emerging disease in Alpine swift (Tachymarptis melba) nestlings in Switzerland?
+  An integrated diagnostic support system approach to fault isolation in the operational environment
+  Ueber die Magnetisirung der Stahlnadeln durch den Entladungsfunken einer elektrischen Batterie
+  Ueber die Construction eines Elektrometers
+  Ueber Thermoelektricität und Krystallgestalt des neutralen weinsauren Kalis, nebst einigen Bemerkungen
+  Ueber die Thermoelektricität einiger Krystalle in Beziehung auf die Anzahl und die Lage der Pole, und den Wechsel der da
+  Ueber die Krystallform des wasserhaltigen Kochsalzes
+  On the electricity developed in the manufacture of machine-made paper
+  Planned missing data
+zenodo "lattice+paths+in+strips":
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;d=json.load(sys.stdin);print(d['hits']['total']);[print(' ',h['metadata']['title'][:120]) for h in d['hits']['hits']]
+                                                 ~^^^^^^^^
+KeyError: 'hits'
+
+S2 citations:
+  2026 2608.03363 Some sequences and number triangles which are related to Narayana polynomials and to q-Narayana poly
+  2025 2511.03082 Polynomials Arising from Sorted Binomial Coefficients
+  2022 2205.15554 Combinatorics on Bounded Free Motzkin Paths and its Applications
+  2020 2006.06516 Between Broadway and the Hudson
+  2020 2004.00684 Combinatorics on lattice paths in strips
+  2021 None A Bijection of Corridor Paths
+  2019 None Some Tilings, Colorings and Lattice Paths via Stern Polynomials

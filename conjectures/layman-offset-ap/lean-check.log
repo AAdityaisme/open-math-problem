@@ -1,0 +1,5 @@
+Wed Dec 23 11:47:16 AM PST 2026
+'LaymanOffsetAp.layman_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaymanOffsetAp.layman_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+Wed Dec 23 11:48:05 AM PST 2026

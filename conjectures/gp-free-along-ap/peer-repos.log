@@ -1,0 +1,67 @@
+FAIL augusto-rehfeldt_seqforge-results
+OK Asood-CS_lean-oeis-proofs 2026-12-19 hits: 
+OK augusto-rehfeldt_seqforge 2026-10-03 hits: 
+OK 1khvled_oeis-conjectures-lean 2026-11-28 hits: 
+OK apoorvlathey_oeis-proofs 2026-12-19 hits: 
+OK ahaankallat_congruence-phenomena-higher-order-lean 2026-10-15 hits: 
+OK 0xbyt4_oeis-proofs 2026-11-28 hits: 
+OK braun-systems_oeis-lean 2026-08-25 hits: 
+OK bueltmmj_oeis-lean-proofs 2026-12-01 hits: 
+OK david0041887_OeisProofs 2026-12-08 hits: 
+OK dongxuelian2_oeis-papers 2026-12-23 hits: 
+OK d26521082_saw-polynomials 2026-08-20 hits: 
+OK dumbjack_oeis-conjecture-equivalences-lean4 2026-12-21 hits: 
+OK google-deepmind_alphaproof-nexus-results 2026-06-05 hits: 
+OK Eppie_oeis-proofs 2026-08-16 hits: 
+OK esracummings31-blip_left-to-solve-contributions 2026-12-08 hits: 
+OK HorneSci_oeis-proofs 2026-11-28 hits: 
+OK IvanGrigin_oeis-lean-proofs 2026-11-29 hits: 
+OK isaack31_oeis-lean-proofs 2026-12-13 hits: 
+OK jewoo-suh_oeis-lean 2026-10-14 hits: 
+OK joaquinkeonimenendez-ops_oeis-conjecture-proofs 2026-12-10 hits: 
+OK dvgyl_oeis-proofs 2026-10-28 hits: 
+OK krabduke_proved-conjectures 2026-11-28 hits: 
+OK hbakkaoui-hash_recherche 2026-10-18 hits: 
+OK l4rp7_l4rp7.github.io 2026-12-15 hits: 
+OK laurits-rognerud_oeis-conjecture-notes 2026-12-22 hits: 
+OK levzzz5154_open-problems-lean 2026-11-27 hits: 
+OK joaquimmj_oeis-conjectures 2026-12-15 hits: 
+OK dpreil-ydlp_open-problems 2026-10-22 hits: 
+OK legendcapital45_lean-proofs 2026-12-06 hits: 
+OK londonrancher_oeis-lean-proofs 2026-12-23 hits: 
+OK nishanth83_oeis-lean-proofs 2026-12-20 hits: 
+OK oniondas_electronics-oeis-conjectures 2026-11-28 hits: 
+OK oniondas_matrices-mod-n-conjectures 2026-11-28 hits: 
+OK otoi-lab_oeis-lean-proofs 2026-10-13 hits: 
+OK markprizmic1-source_oeis-conjecture-proofs 2026-12-20 hits: 
+OK pandolfonicolo_oeis-proofs 2026-11-29 hits: 
+OK qcheng-cbot_oeis-lean-proofs 2026-12-23 hits: 
+OK QuantQJ_oeis-proofs 2026-12-08 hits: 
+OK QuinnSavitt_bala-oeis-conjectures 2026-12-16 hits: 
+OK arhancanli_quantavane-oeis-lean 2026-12-12 hits: 
+OK rajay5672_oeis-lean-proofs 2026-12-15 hits: 
+OK PalomarArchive_dvgyl--oeis-proofs--bfcab5911989 2026-10-25 hits: 
+OK Solitude1312_oeis-lean4-proofs 2026-11-28 hits: 
+OK snapss-dev_discoveries 2026-11-12 hits: 
+OK VictorLiwentao_lean-oeis-proofs 2026-10-28 hits: 
+OK Smart-turtle_oeis-lean-proofs 2026-12-12 hits: 
+OK wj2007123_oeis-walnut-proofs 2026-12-16 hits: 
+OK vtrzns-ux_lean-oeis-proofs 2026-12-13 hits: 
+OK wuyoumo666_oeis-lean4-proofs 2026-12-08 hits: 
+OK wxhbjsdfz-cell_enumeration-proofs 2026-12-14 hits: 
+OK wray-lee_oeis-conjectures-lean 2026-12-24 hits: 
+OK zabolotskii_oeis-lean 2026-07-19 hits: 
+OK ZhaoYiwei2005_oeis-conjectures-lean 2026-11-26 hits: 
+FAIL cdev9_oeis-proof-notes
+OK Volkopat_math 2026-12-11 hits: 
+OK 1337isnot1337_solved-conjectures 2026-12-23 hits: 
+OK bigdegenenergy_solves 2026-12-23 hits: 
+OK kolinhuang0427_open-math-results 2026-12-23 hits: 
+OK vexpaer_justsomepaper 2026-12-23 hits: 
+OK twentyseventhllc-lgtm_OEIS-Settled 2026-09-16 hits: 
+OK blakestone-x_math 2026-12-23 hits: 
+OK google-deepmind_formal-papers-2026 2026-12-23 hits: 
+
+real	1m17.967s
+user	0m36.490s
+sys	0m33.406s

@@ -1,0 +1,66 @@
+Tue Dec 22 05:26:32 AM UTC 2026
+trureturing FETCH_HEAD 6b4749660 (2026-12-22 12:59 +0800): A192245/A192313/A192337/A192339/A192345/A192374 all 0 hits (git grep -il over whole tree)
+LtS tree paths: 70770
+A192313 lts_tree:0
+A192313 lefttosolve2/open-math-agents issues/prs: []
+A192313 google-deepmind/formal-conjectures issues/prs: []
+A192313 cdev9/oeis-proof-notes issues/prs: Invalid search query "( A192313 ) repo:cdev9/oeis-proof-notes".
+The listed users and repositories cannot be searched either because the resources do not exist or you do not have permission to view them.
+A192313 google-deepmind/formal-papers-2026 issues/prs: []
+A192313 code(all GH): archmageirvine/joeis:src/irvine/oeis/a192/A192313.java loda-lang/loda-programs:oeis/192/A192313.asm africamonkey/OEIS-Spider:prepare/data/data/A192313.txt africamonkey/OEIS-Spider:prepare/data/data/A192339.txt africamonkey/OEIS-Spider:prepare/data/data/A192337.txt Anon52MI4/oeis-alien:run1/exp161-chk/names.md FMXExpress/Firemonkey:Embarcadero/XE6/ObjectPascal/HamptonMaze/Hampton_U.fmx irisong980912/polaris:Assets/UI Components/Maddie UI Buttons/menu.png kevinnbass/ice_violent_confrontations:data/sources/VERIFICATION_STATUS.md rpietrantuono/CCOP:RESULTS/CCOP3-TUMOR/MyStandardStudyCOP-20000-3min
+A192313 prs(all GH): https://github.com/kiteco/kite-api-js/pull/6 
+A192313 repos: 
+A192337 lts_tree:0
+A192337 lefttosolve2/open-math-agents issues/prs: []
+A192337 google-deepmind/formal-conjectures issues/prs: []
+A192337 cdev9/oeis-proof-notes issues/prs: Invalid search query "( A192337 ) repo:cdev9/oeis-proof-notes".
+The listed users and repositories cannot be searched either because the resources do not exist or you do not have permission to view them.
+A192337 google-deepmind/formal-papers-2026 issues/prs: []
+A192337 code(all GH): archmageirvine/joeis:src/irvine/oeis/a192/A192337.java loda-lang/loda-programs:oeis/192/A192337.asm scripting/Scripting-News:blog/pages/2026/07/05.html africamonkey/OEIS-Spider:prepare/data/data/A192313.txt scripting/markdownWeb:examples/scriptingInMarkdown/archive/2026/07/06/134045.md scripting/markdownWeb:examples/scriptingInMarkdown/archive/2026/07/05/a193243.md scripting/markdownWeb:examples/scriptingInMarkdown/archive/2017/09/25/a161710.md scripting/markdownWeb:examples/scriptingInMarkdown/archive/2017/09/25/a212445.md Anon52MI4/oeis-alien:run1/exp145-chk/names.md scripting/markdownWeb:ex
+A192337 prs(all GH): 
+A192337 repos: 
+A192339 lts_tree:0
+A192339 lefttosolve2/open-math-agents issues/prs: []
+A192339 google-deepmind/formal-conjectures issues/prs: []
+A192339 cdev9/oeis-proof-notes issues/prs: Invalid search query "( A192339 ) repo:cdev9/oeis-proof-notes".
+The listed users and repositories cannot be searched either because the resources do not exist or you do not have permission to view them.
+A192339 google-deepmind/formal-papers-2026 issues/prs: []
+A192339 code(all GH): archmageirvine/joeis:src/irvine/oeis/a192/A192339.java loda-lang/loda-programs:oeis/192/A192339.asm highphysicist/oeis-A192338-A192339-proof:A192338_A192339_complete.lean scripting/Scripting-News:blog/pages/2022/06/19.html africamonkey/OEIS-Spider:prepare/data/data/A192338.txt scripting/markdownWeb:examples/scriptingInMarkdown/archive/2022/06/19/a220934.md scripting/markdownWeb:examples/scriptingInMarkdown/archive/2022/06/20/a200115.md highphysicist/oeis-A192338-A192339-proof:README.md Anon52MI4/oeis-alien:run1/exp59-chk/names.md scripting/markdownWeb:examples/scriptingInMarkdown/archive/2022/
+A192339 prs(all GH): 
+A192339 repos: highphysicist/oeis-A192338-A192339-proof 
+A192345 lts_tree:0
+A192345 lefttosolve2/open-math-agents issues/prs: []
+A192345 google-deepmind/formal-conjectures issues/prs: []
+A192345 cdev9/oeis-proof-notes issues/prs: Invalid search query "( A192345 ) repo:cdev9/oeis-proof-notes".
+The listed users and repositories cannot be searched either because the resources do not exist or you do not have permission to view them.
+A192345 google-deepmind/formal-papers-2026 issues/prs: []
+A192345 code(all GH): archmageirvine/joeis:src/irvine/oeis/a192/A192345.java loda-lang/loda-programs:oeis/192/A192345.asm mkiser/WTFJHT:_posts/2025-02-19-day-1492.markdown blacktop/ipsw-diffs:iOS/26_3_23D5103d__vs_26_3_23D5114d/DYLIBS/VoiceTrigger.md kherrick/hacker-news:archives/2025/2025-02-15/2a64e5fe9d611badccd5cf029bc43b59.md rumca-js/RSS-Link-Database-2025:2025/02/2025-02-15/https...www.nbcnews.com.feed_entries.md kherrick/hacker-news:archives/2025/2025-02-15/index.md the-aerospace-corporation/satcat5:sim/data/random_macsec.txt rumca-js/RSS-Link-Database-2025:2025/02/2025-02-15/https...www.reddit.com.r.politi
+A192345 prs(all GH): https://github.com/iris-hep/func_adl/pull/204 https://github.com/Sovereign-Labs/sovereign-sdk/pull/482 
+A192345 repos: 
+A192374 lts_tree:0
+A192374 lefttosolve2/open-math-agents issues/prs: []
+A192374 google-deepmind/formal-conjectures issues/prs: []
+A192374 cdev9/oeis-proof-notes issues/prs: Invalid search query "( A192374 ) repo:cdev9/oeis-proof-notes".
+The listed users and repositories cannot be searched either because the resources do not exist or you do not have permission to view them.
+A192374 google-deepmind/formal-papers-2026 issues/prs: []
+A192374 code(all GH): archmageirvine/joeis:src/irvine/oeis/a192/A192374.java loda-lang/loda-programs:oeis/192/A192374.asm africamonkey/OEIS-Spider:prepare/data/data/A192374.txt archmageirvine/joeis:src/irvine/oeis/a192/A192375.java loda-lang/loda-programs:oeis/192/A192375.asm africamonkey/OEIS-Spider:prepare/data/data/A192375.txt Anon52MI4/oeis-alien:run1/exp161-chk/names.md Anon52MI4/oeis-alien:run1/exp159-chk/names.md dchad/malware-detection:vs/data/html-file-list-vs252.txt gfis/joeis-lite:internal/fischer/aman/2025-03-02.ack.man blacktop/ipsw-diffs:iOS/26_6_23G5028e_vs_26_6_23G5043d/DYLIBS/System/Library/Private
+A192374 prs(all GH): 
+A192374 repos: 
+A192245 lts_tree:0
+A192245 lefttosolve2/open-math-agents issues/prs: []
+A192245 google-deepmind/formal-conjectures issues/prs: []
+A192245 cdev9/oeis-proof-notes issues/prs: Invalid search query "( A192245 ) repo:cdev9/oeis-proof-notes".
+The listed users and repositories cannot be searched either because the resources do not exist or you do not have permission to view them.
+A192245 google-deepmind/formal-papers-2026 issues/prs: []
+A192245 code(all GH): archmageirvine/joeis:src/irvine/oeis/a192/A192245.java loda-lang/loda-programs:oeis/192/A192245.asm ai4reason/oeis-atp-benchmark:pb/A192245.smt2 africamonkey/OEIS-Spider:prepare/data/data/A192244.txt barakeel/oeis-synthesis:src/benchsem_goodanum Anon52MI4/oeis-alien:run0/exp9-chk/names.md blakestone-x/math:A192250/sources/A192232.seq ai4reason/oeis-atp-benchmark:aind_sem ai4reason/oeis-atp-benchmark:aind_syn microsoft/Oryx:platforms/dotnet/versions/bookworm/versionsToBuild.txt microsoft/Oryx:platforms/dotnet/versions/stretch/versionsToBuild.txt ai4reason/oeis-atp-benchmark:all_verified100 micr
+A192245 prs(all GH): 
+A192245 repos: 
+A192313 draft-missing-markers:0 history:      5 approved       2 editing       4 proposed 
+A192337 draft-missing-markers:0 history:      5 approved       2 editing       4 proposed 
+A192345 draft-missing-markers:0 history:      5 approved       2 editing       4 proposed 
+A192374 draft-missing-markers:0 history:      6 approved       4 editing       6 proposed 
+A192339 draft-missing-markers:0 history:      5 approved       2 editing       4 proposed 
+web: WebSearch x2 2026-12-22 (A192313/A192337/A192345/A192374 proof; A157751 reduction proof Lean): no derivation found; arXiv 2101.02131 checked below
+snapss-dev/discoveries @044a89a (2026-11-12): grep of the 11 A-numbers: 0 relevant hits (only b-file number coincidences) — 2026-12-22
+LtS: sibling lane's untruncated per-dir listings (statements/proofs/reductions/evidence/research, 2026-12-22 04:44 UTC): a192313/a192337/a192339/a192345/a192374/a192245 0 files; a192338, a192344, a192373 proved there (not ours). My own HEAD?recursive tree was truncated (70,770 paths): not used.
+highphysicist/oeis-A192338-A192339-proof (Shreyas Samir Kolte, 2026-11-23): Lean recurrence a(n+4)=4a(n+3)+a(n+2)-10a(n+1)-4a(n) for A192339 => Barker g.f. => A192339 already settled

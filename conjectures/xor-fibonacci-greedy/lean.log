@@ -1,0 +1,5 @@
+'XorFibonacciGreedy.IsGreedy.bijective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorFibonacciGreedy.A340447_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorFibonacciGreedy.A340447_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorFibonacciGreedy.A340406_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorFibonacciGreedy.A340446_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]

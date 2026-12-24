@@ -1,0 +1,3 @@
+'SumsAvoidK2k1.layman_A202024' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsAvoidK2k1.existsUnique_isLexEarliest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsAvoidK2k1.isLexEarliest_iff_isGreedy' depends on axioms: [propext, Classical.choice, Quot.sound]

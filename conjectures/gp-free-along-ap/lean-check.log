@@ -1,0 +1,54 @@
+Wed Dec 23 11:20:39 AM PST 2026
+97109c6837e92038307aa818005011bd2af9fdc4160311a1348238e052abb788  Conj/GpFreeAlongAp.lean
+leanprover/lean4:v4.35.0-rc2
+Conj/GpFreeAlongAp.lean:81:53: warning: Variable name `H2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _H2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Conj/GpFreeAlongAp.lean:135:39: warning: Variable name `H1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _H1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Conj/GpFreeAlongAp.lean:162:53: warning: Variable name `H2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _H2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Conj/GpFreeAlongAp.lean:189:53: warning: Variable name `H2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _H2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Conj/GpFreeAlongAp.lean:259:39: warning: Variable name `H1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _H1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Conj/GpFreeAlongAp.lean:275:39: warning: Variable name `H1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _H1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Conj/GpFreeAlongAp.lean:659:27: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'GpFreeAlongAp.A268811_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GpFreeAlongAp.A268811_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GpFreeAlongAp.A268811_printed_index_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	2m47.059s
+user	2m38.206s
+sys	0m32.115s
+exit 0
+Wed Dec 23 11:23:26 AM PST 2026

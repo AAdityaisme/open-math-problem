@@ -1,0 +1,9 @@
+Wed Dec 23 04:01:49 PM PST 2026
+c941705e44f2afd58a35942a760ab42bfeeca5abf831d184599cc6483f99ffd6  Conj/FibbinaryReciprocal.lean
+'FibbinaryReciprocal.fibbinary_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FibbinaryReciprocal.fibbinary_inter_A300630' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m40.732s
+user	0m7.448s
+sys	0m15.013s
+exit 0

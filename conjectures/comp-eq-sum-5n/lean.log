@@ -1,0 +1,6 @@
+'CompEqSum5n.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompEqSum5n.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompEqSum5n.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompEqSum5n.sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompEqSum5n.r_eq_goldenRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

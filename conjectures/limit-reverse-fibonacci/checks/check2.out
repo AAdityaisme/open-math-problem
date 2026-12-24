@@ -1,0 +1,8 @@
+A245920 data match True 86
+ index match True diffs True
+ c in 0.421458114351723 0.421498970700731
+A245977 data match True 86
+ index match True diffs True
+ c in 0.854061109900676 0.854127216862027
+A082389 1 first mismatch in data None 86
+A059426 0 first mismatch in data None 60

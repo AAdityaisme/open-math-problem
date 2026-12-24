@@ -1,0 +1,8 @@
+closed form = greedy for n <= 88573
+fixed [0, 1, 2, 5, 14, 41, 122, 365, 1094, 3281, 9842, 29525]
+digit counts kept
+b-file terms matched 9843
+
+real	0m6.707s
+user	0m5.617s
+sys	0m0.466s

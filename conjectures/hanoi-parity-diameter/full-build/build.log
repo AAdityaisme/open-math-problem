@@ -1,0 +1,125 @@
+FormsT1 rc 0 wall 43s cpu 22s peakMB 6542 errors=0
+FormsT2 rc 0 wall 33s cpu 20s peakMB 6882 errors=0
+FormsK0 rc 0 wall 15s cpu 10s peakMB 5813 errors=0
+FormsK1 rc 0 wall 12s cpu 7s peakMB 5631 errors=0
+FormsK2 rc 0 wall 17s cpu 10s peakMB 5719 errors=0
+FormsK3 rc 0 wall 23s cpu 15s peakMB 5640 errors=0
+FormsK4 rc 0 wall 43s cpu 15s peakMB 5502 errors=0
+Forms rc 1 wall 96s cpu 8s peakMB 4879 errors=1
+RunI1 rc 0 wall 12s cpu 5s peakMB 5555 errors=0
+RunI2 rc 0 wall 9s cpu 5s peakMB 5595 errors=0
+RunI3 rc 0 wall 16s cpu 11s peakMB 6055 errors=0
+SymInst rc 0 wall 10s cpu 5s peakMB 5580 errors=0
+E3a rc 0 wall 11s cpu 7s peakMB 5612 errors=0
+E3b rc 0 wall 15s cpu 12s peakMB 5632 errors=0
+E3c rc 0 wall 11s cpu 7s peakMB 5613 errors=0
+E3 rc 0 wall 9s cpu 5s peakMB 5549 errors=0
+CompInv rc 0 wall 11s cpu 6s peakMB 5578 errors=0
+SymOK rc 0 wall 13s cpu 10s peakMB 5656 errors=0
+Final rc 0 wall 10s cpu 6s peakMB 5608 errors=0
+PEBasic rc 0 wall 17s cpu 12s peakMB 5638 errors=0
+PEIndex rc 0 wall 12s cpu 9s peakMB 5621 errors=0
+PEFinish rc 0 wall 10s cpu 7s peakMB 5636 errors=0
+PEStep rc 0 wall 11s cpu 7s peakMB 5627 errors=0
+PELegs rc 0 wall 11s cpu 8s peakMB 5637 errors=0
+PEBranch rc 0 wall 14s cpu 11s peakMB 5683 errors=0
+StepSound rc 0 wall 12s cpu 12s peakMB 5665 errors=0
+END RunI1 RunI2 RunI3 SymInst E3a E3b E3c E3 CompInv SymOK Final PEBasic PEIndex PEFinish PEStep PELegs PEBranch StepSound
+I4p0 rc 0 wall 163s peakMB 5933 errors=0
+I4p1 rc 0 wall 211s peakMB 6529 errors=0
+I4p2 rc 0 wall 404s peakMB 7068 errors=0
+I4 rc 0 wall 17s peakMB 5948 errors=0
+END I4p0 I4p1 I4p2 I4
+S0p0 rc 0 wall 378s peakMB 4390 errors=0
+S0p1 rc 0 wall 471s peakMB 5775 errors=0
+S0p2 rc 0 wall 557s peakMB 8419 errors=0
+S0 rc 0 wall 11s peakMB 5312 errors=0
+END S0p0 S0p1 S0p2 S0
+S1p0 rc 0 wall 238s peakMB 6174 errors=0
+S1p1 rc 0 wall 331s peakMB 7421 errors=0
+S1p2 rc 0 wall 489s peakMB 8591 errors=0
+S1 rc 0 wall 43s peakMB 5752 errors=0
+END S1p0 S1p1 S1p2 S1
+S2p0 rc 0 wall 272s peakMB 6473 errors=0
+S2p1 rc 0 wall 563s peakMB 6914 errors=0
+S2p2 rc 0 wall 1093s peakMB 5612 errors=0
+S2 rc 0 wall 17s peakMB 5575 errors=0
+END S2p0 S2p1 S2p2 S2
+S3p0 rc 0 wall 610s peakMB 6395 errors=0
+S3p1 rc 0 wall 424s peakMB 6955 errors=0
+END RunI1 RunI2 RunI3 SymInst E3a E3b E3c E3 CompInv SymOK Final PEBasic PEIndex PEFinish PEStep PELegs PEBranch StepSound
+END I4p0 I4p1 I4p2 I4
+END S0p0 S0p1 S0p2 S0
+END S1p0 S1p1 S1p2 S1
+END S2p0 S2p1 S2p2 S2
+S3p2 rc 0 wall 582s peakMB 7347 errors=0
+S3 rc 0 wall 19s peakMB 5980 errors=0
+END S3p0 S3p1 S3p2 S3
+S4p0 rc 0 wall 255s peakMB 6921 errors=0
+S4p1 rc 0 wall 543s peakMB 7525 errors=0
+S4p2 rc 0 wall 2506s peakMB 6140 errors=0
+S4 rc 0 wall 10s peakMB 6019 errors=0
+END S4p0 S4p1 S4p2 S4
+S5p0 rc 0 wall 228s peakMB 6659 errors=0
+S5p1 rc 0 wall 477s peakMB 7392 errors=0
+S5p2 rc 0 wall 702s peakMB 7545 errors=0
+S5 rc 0 wall 51s peakMB 5671 errors=0
+END S5p0 S5p1 S5p2 S5
+I5p0 rc 0 wall 371s peakMB 4096 errors=0
+I5p1 rc 0 wall 1120s peakMB 4222 errors=0
+I5p2 rc 0 wall 288s peakMB 7729 errors=0
+END RunI1 RunI2 RunI3 SymInst E3a E3b E3c E3 CompInv SymOK Final PEBasic PEIndex PEFinish PEStep PELegs PEBranch StepSound
+END I4p0 I4p1 I4p2 I4
+END S0p0 S0p1 S0p2 S0
+END S1p0 S1p1 S1p2 S1
+END S2p0 S2p1 S2p2 S2
+END S3p0 S3p1 S3p2 S3
+END S4p0 S4p1 S4p2 S4
+END S5p0 S5p1 S5p2 S5
+I5 rc 0 wall 74s peakMB 5912 errors=0
+END I5p0 I5p1 I5p2 I5
+I6p0 rc 0 wall 154s peakMB 6307 errors=0
+I6p1 rc 0 wall 229s peakMB 6615 errors=0
+I6p2 rc 0 wall 346s peakMB 7624 errors=0
+I6 rc 0 wall 13s peakMB 5509 errors=0
+END I6p0 I6p1 I6p2 I6
+I7p0 rc 0 wall 144s peakMB 6213 errors=0
+I7p1 rc 0 wall 194s peakMB 7103 errors=0
+I7p2 rc 0 wall 292s peakMB 8404 errors=0
+I7 rc 0 wall 12s peakMB 5676 errors=0
+END I7p0 I7p1 I7p2 I7
+I8p0 rc 0 wall 156s peakMB 6280 errors=0
+I8p1 rc 0 wall 191s peakMB 7057 errors=0
+I8p2 rc 0 wall 260s peakMB 8351 errors=0
+I8 rc 0 wall 9s peakMB 5698 errors=0
+END I8p0 I8p1 I8p2 I8
+I9p0 rc 0 wall 143s peakMB 6262 errors=0
+I9p1 rc 0 wall 202s peakMB 7169 errors=0
+I9p2 rc 0 wall 277s peakMB 8506 errors=0
+I9 rc 0 wall 9s peakMB 5700 errors=0
+END I9p0 I9p1 I9p2 I9
+I10p0 rc 0 wall 158s peakMB 6323 errors=0
+I10p1 rc 0 wall 193s peakMB 7063 errors=0
+I10p2 rc 0 wall 284s peakMB 7800 errors=0
+I10 rc 0 wall 10s peakMB 5737 errors=0
+END I10p0 I10p1 I10p2 I10
+I11p0 rc 0 wall 147s peakMB 6333 errors=0
+I11p1 rc 0 wall 208s peakMB 7221 errors=0
+I11p2 rc 0 wall 298s peakMB 7748 errors=0
+I11 rc 0 wall 9s peakMB 5828 errors=0
+END I11p0 I11p1 I11p2 I11
+I12p0 rc 0 wall 158s peakMB 6468 errors=0
+I12p1 rc 0 wall 199s peakMB 7194 errors=0
+I12p2 rc 0 wall 267s peakMB 8488 errors=0
+I12 rc 0 wall 9s peakMB 5833 errors=0
+END I12p0 I12p1 I12p2 I12
+I13p0 rc 0 wall 143s peakMB 6431 errors=0
+I13p1 rc 0 wall 201s peakMB 7306 errors=0
+I13p2 rc 0 wall 286s peakMB 8709 errors=0
+I13 rc 0 wall 10s peakMB 5831 errors=0
+END I13p0 I13p1 I13p2 I13
+ALLDONE
+Main2 rc 0 wall 10s cpu 7s peakMB 5911 errors=0
+END Main2
+Full rc 0 wall 9s peakMB 5858 errors=0
+END Full

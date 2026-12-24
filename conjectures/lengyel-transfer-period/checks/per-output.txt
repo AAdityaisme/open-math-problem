@@ -1,0 +1,8 @@
+==> a.txt <==
+b1-6 X24 n=8166 bad=0 und=0
+
+==> b.txt <==
+b7-10 X18 n=8088 bad=0 und=0
+
+==> c.txt <==
+b11-13 X14 n=6570 bad=0 und=0

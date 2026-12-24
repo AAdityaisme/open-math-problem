@@ -1,0 +1,58 @@
+Wed Dec 23 05:10:21 PM PST 2026
+Conj/ShortestBinarySuperstring.lean:216:5: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Conj/ShortestBinarySuperstring.lean:1551:15: warning: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_singleton] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/ShortestBinarySuperstring.lean:1554:15: warning: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_singleton] at hw
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/ShortestBinarySuperstring.lean:1820:19: warning: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_singleton]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/ShortestBinarySuperstring.lean:1826:15: warning: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_singleton] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/ShortestBinarySuperstring.lean:1830:17: warning: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_singleton] at hw
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/ShortestBinarySuperstring.lean:3046:29: warning: `Nat.digits_len` has been deprecated: Use `Nat.length_digits` instead
+
+Hint: Replace the deprecated name:
+  N̵a̵t̵.̵d̵i̵g̵i̵t̵s̵_̵l̵e̵n̵N̲a̲t̲.̲l̲e̲n̲g̲t̲h̲_̲d̲i̲g̲i̲t̲s̲
+'ShortestBinarySuperstring.smith_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortestBinarySuperstring.smith_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortestBinarySuperstring.schoenfield_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortestBinarySuperstring.smith_prefix_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	2m23.811s
+user	5m17.680s
+sys	0m33.112s
+exit 0
+Wed Dec 23 05:12:45 PM PST 2026
+fb4dbc5a21bf96a2b6bb10daafed07b8c38d0cf5aa3ea47be822ab4816375e5a  Conj/ShortestBinarySuperstring.lean
+leanprover/lean4:v4.35.0-rc2

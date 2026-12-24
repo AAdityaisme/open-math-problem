@@ -1,0 +1,55 @@
+Conj/XorPfaffian.lean:289:19: warning: This simp argument is unused:
+  mul_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, sg, ← pow_mul, mul_comm _ 2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/XorPfaffian.lean:289:28: warning: This simp argument is unused:
+  ← pow_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, sg, mul_pow, mul_comm _ 2]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/XorPfaffian.lean:289:39: warning: This simp argument is unused:
+  mul_comm _ 2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, sg, mul_pow, ← pow_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/XorPfaffian.lean:337:65: warning: This simp argument is unused:
+  Matrix.neg_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.one_mul, Matrix.mul_one, Matrix.mul_neg, Matrix.mul_zero, Matrix.add_apply,
+    Matrix.sub_apply, Matrix.neg_apply, Matrix.smul_apply, smul_eq_mul, Matrix.zero_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/XorPfaffian.lean:484:39: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [p, δ, hll]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/XorPfaffian.lean:513:19: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, dite_eq_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conj/XorPfaffian.lean:577:18: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [chi, δ, h0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'XorPfaffian.a359335' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorPfaffian.a_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorPfaffian.a_values' depends on axioms: [propext, Classical.choice, Quot.sound]

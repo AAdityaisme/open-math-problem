@@ -1,0 +1,35 @@
+[
+	{
+		"number": 229830,
+		"data": "1,2,1,2,3,2,1,2,1,2,3,2,1,2,3,4,3,2,1,2,3,2,1,2,1,2,3,2,1,2,1,2,3,2,1,2,3,4,3,2,1,2,3,2,1,2,1,2,3,2,1,2,3,4,3,2,1,2,3,4,5,4,3,2,1,2,3,4,3,2,1,2,3,2,1,2,1,2,3,2,1,2,3,4,3,2,1",
+		"name": "Trajectory of 1 under the morphism 1 -\u003e 12, 2 -\u003e 1232, 3 -\u003e 123432, 4 -\u003e 12345432, etc.",
+		"comment": [
+			"It appears that records occur at A000111. [This is false. - _Rémy Sigrist_, Nov 15 2018]",
+			"The n-th local maximum equals a(n) + 1. - _Rémy Sigrist_, Nov 13 2018",
+			"Records at {1, 2, 5, 16, 61, 258, 1161, 5440, 26233, 129282, 648141, 3294864, ...}, which seems to match A104858. - _Michael De Vlieger_, Nov 13 2018"
+		],
+		"link": [
+			"Rémy Sigrist, \u003ca href=\"/A229830/b229830.txt\"\u003eTable of n, a(n) for n = 1..8558\u003c/a\u003e (7 iterations)",
+			"\u003ca href=\"/index/Fi#FIXEDPOINTS\"\u003eIndex entries for sequences that are fixed points of mappings\u003c/a\u003e"
+		],
+		"mathematica": [
+			"With[{n = 5}, Take[#, LengthWhile[#, # \u003c= n \u0026] + 1] \u0026@ Nest[Flatten[# /. Array[Last@ # - 1 -\u003e Most[#~Join~Reverse@ Most@ #] \u0026@ Range@ # \u0026, Max@ #, 2]] \u0026, {1}, n]] (* _Michael De Vlieger_, Nov 13 2018 *)"
+		],
+		"program": [
+			"(PARI) my(a = vector(87), n=0); a[1]=1; for (p=1, oo, my(h=1+a[p]); for (v=1, h, a[n++]=v; print1 (v \", \"); if (n==#a, break (2))); forstep (v=h-1, 2, -1, a[n++]=v; print1 (v \", \"); if (n==#a, break (2)))) \\\\ _Rémy Sigrist_, Nov 13 2018"
+		],
+		"xref": [
+			"Cf. A007001, A000111."
+		],
+		"keyword": "nonn",
+		"offset": "1,2",
+		"author": "_Franklin T. Adams-Watters_, Dec 08 2013",
+		"ext": [
+			"Data corrected by _Rémy Sigrist_, Nov 13 2018"
+		],
+		"references": 1,
+		"revision": 31,
+		"time": "2024-10-16T21:20:45-04:00",
+		"created": "2013-12-10T14:22:33-05:00"
+	}
+]
