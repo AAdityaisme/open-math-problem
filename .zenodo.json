@@ -1,0 +1,20 @@
+{
+  "title": "Open Math Problem: Lean 4 proofs of open conjectures from the OEIS and recent arXiv papers",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Sharma, Aaditya"
+    }
+  ],
+  "description": "Machine-checked proofs (Lean 4 with Mathlib, standard axioms only) of published open conjectures: Clark Kimberling's 21 OEIS gap conjectures (guide entry A325417), plus 22 conjecture families and 31 further OEIS and arXiv results settled in December 2026, including Mehiri's Hanoi parity-diameter conjecture (joint with F. Norris's lower bound) and Suetsugu-Abuku's all-but nim period conjecture (Games of No Chance 6, Conjecture A.10). The index is conjectures/CLAIMS-2026-12-24.md; every folder credits the prior work it builds on. Aaditya Sharma directed the work; the proofs were found, formalised and cross-checked by AI models (Claude, Gemini, Codex). Not yet reviewed by a mathematician.",
+  "access_right": "open",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "OEIS",
+    "conjectures",
+    "combinatorics",
+    "combinatorial game theory"
+  ]
+}
